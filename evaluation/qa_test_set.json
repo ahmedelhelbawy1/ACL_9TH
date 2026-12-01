@@ -1,0 +1,1209 @@
+{
+ "description": "Question-answering test set (Member 2). Gold facts = rows returned by the expected template with the expected parameters, executed at evaluation time (never hand-written numbers). Items with the same \"conversation\" run in order and share the session cache.",
+ "items": [
+  {
+   "id": "Q01",
+   "group": "driver_performance",
+   "kind": "multi_entity",
+   "conversation": null,
+   "question": "How many races did Lewis Hamilton win at Silverstone before 2020?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_performance",
+    "entities": {
+     "drivers": [
+      1
+     ],
+     "circuits": [
+      9
+     ],
+     "year_to": 2019
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 1,
+     "circuit_id": 9,
+     "constructor_id": null,
+     "year_from": null,
+     "year_to": 2019
+    }
+   },
+   "answer_must_contain": [
+    "Wins"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q02",
+   "group": "driver_performance",
+   "kind": "standard",
+   "conversation": null,
+   "question": "How many points did Charles Leclerc collect in the 2022 season?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_performance",
+    "entities": {
+     "drivers": [
+      844
+     ],
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 844,
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   },
+   "answer_must_contain": [
+    "Points"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q03",
+   "group": "driver_performance",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Which driver scored the most podiums in 2016?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_performance",
+    "entities": {
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    "template": "season_driver_table",
+    "params": {
+     "sort": "podiums",
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2016,
+     "year_to": 2016
+    }
+   },
+   "answer_must_contain": [
+    "Driver",
+    "Podiums"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q04a",
+   "group": "driver_performance",
+   "kind": "followup",
+   "conversation": "C1",
+   "question": "How many podiums did Lando Norris get in 2023?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_performance",
+    "entities": {
+     "drivers": [
+      846
+     ],
+     "year_from": 2023,
+     "year_to": 2023
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 846,
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   },
+   "answer_must_contain": [
+    "Podiums"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q04b",
+   "group": "driver_performance",
+   "kind": "followup",
+   "conversation": "C1",
+   "question": "And in 2021?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_performance",
+    "entities": {
+     "drivers": [
+      846
+     ],
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 846,
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   },
+   "answer_must_contain": [
+    "Podiums"
+   ],
+   "note": "Follow-up: keeps the driver, replaces the season."
+  },
+  {
+   "id": "Q04c",
+   "group": "out_of_scope",
+   "kind": "followup",
+   "conversation": "C1",
+   "question": "What is the weather like in Cairo today?",
+   "expected": {
+    "status": "refuse",
+    "intent": "out_of_scope",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": "Out-of-domain inside a conversation: must not clear the cache."
+  },
+  {
+   "id": "Q04d",
+   "group": "driver_performance",
+   "kind": "followup_empty",
+   "conversation": "C1",
+   "question": "What about Piastri?",
+   "expected": {
+    "status": "empty",
+    "intent": "driver_performance",
+    "entities": {
+     "drivers": [
+      857
+     ],
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 857,
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   },
+   "answer_must_contain": [],
+   "note": "Keeps season 2021 (cache survived the weather question) and replaces the driver. Piastri had no 2021 entries -> empty result."
+  },
+  {
+   "id": "Q04e",
+   "group": "driver_performance",
+   "kind": "followup",
+   "conversation": "C1",
+   "question": "How many points did he score in 2024?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_performance",
+    "entities": {
+     "drivers": [
+      857
+     ],
+     "year_from": 2024,
+     "year_to": 2024
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 857,
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   },
+   "answer_must_contain": [
+    "Points"
+   ],
+   "note": "Pronoun reuses the cached driver (Piastri)."
+  },
+  {
+   "id": "Q05",
+   "group": "constructor_performance",
+   "kind": "standard",
+   "conversation": null,
+   "question": "What was the reliability record of Williams from 2014 to 2021?",
+   "expected": {
+    "status": "ok",
+    "intent": "constructor_performance",
+    "entities": {
+     "constructors": [
+      3
+     ],
+     "year_from": 2014,
+     "year_to": 2021
+    },
+    "template": "constructor_stats",
+    "params": {
+     "constructor_id": 3,
+     "circuit_id": null,
+     "year_from": 2014,
+     "year_to": 2021
+    }
+   },
+   "answer_must_contain": [
+    "Reliability"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q06",
+   "group": "constructor_performance",
+   "kind": "standard",
+   "conversation": null,
+   "question": "How many Grand Prix wins did Ferrari take in 2019?",
+   "expected": {
+    "status": "ok",
+    "intent": "constructor_performance",
+    "entities": {
+     "constructors": [
+      6
+     ],
+     "year_from": 2019,
+     "year_to": 2019
+    },
+    "template": "constructor_stats",
+    "params": {
+     "constructor_id": 6,
+     "circuit_id": null,
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   },
+   "answer_must_contain": [
+    "Wins"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q07",
+   "group": "constructor_performance",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Which constructor retired the most cars in 2022?",
+   "expected": {
+    "status": "ok",
+    "intent": "constructor_performance",
+    "entities": {
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    "template": "constructor_table",
+    "params": {
+     "sort": "retirements",
+     "min_entries": 10,
+     "circuit_id": null,
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   },
+   "answer_must_contain": [
+    "Constructor"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q08",
+   "group": "constructor_performance",
+   "kind": "alias",
+   "conversation": null,
+   "question": "Points scored by redbull in 2021?",
+   "expected": {
+    "status": "ok",
+    "intent": "constructor_performance",
+    "entities": {
+     "constructors": [
+      9
+     ],
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    "template": "constructor_stats",
+    "params": {
+     "constructor_id": 9,
+     "circuit_id": null,
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   },
+   "answer_must_contain": [
+    "Points"
+   ],
+   "note": "Compact alias \"redbull\"."
+  },
+  {
+   "id": "Q09",
+   "group": "head_to_head",
+   "kind": "multi_entity",
+   "conversation": null,
+   "question": "Between Lando Norris and Daniel Ricciardo at McLaren, who finished in front more often?",
+   "expected": {
+    "status": "ok",
+    "intent": "head_to_head",
+    "entities": {
+     "drivers": [
+      846,
+      817
+     ],
+     "constructors": [
+      1
+     ]
+    },
+    "template": "h2h_teammates",
+    "params": {
+     "driver_id": 846,
+     "driver_b_id": 817,
+     "constructor_id": 1,
+     "year_from": null,
+     "year_to": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q10",
+   "group": "head_to_head",
+   "kind": "multi_entity",
+   "conversation": null,
+   "question": "Lewis Hamilton vs Nico Rosberg as Mercedes teammates: who came out on top?",
+   "expected": {
+    "status": "ok",
+    "intent": "head_to_head",
+    "entities": {
+     "drivers": [
+      1,
+      3
+     ],
+     "constructors": [
+      131
+     ]
+    },
+    "template": "h2h_teammates",
+    "params": {
+     "driver_id": 1,
+     "driver_b_id": 3,
+     "constructor_id": 131,
+     "year_from": null,
+     "year_to": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q11",
+   "group": "head_to_head",
+   "kind": "fallback",
+   "conversation": null,
+   "question": "Who beat whom more often in the races they both entered, Hamilton or Max Verstappen?",
+   "expected": {
+    "status": "ok",
+    "intent": "head_to_head",
+    "entities": {
+     "drivers": [
+      1,
+      830
+     ]
+    },
+    "template": "h2h_all_races",
+    "params": {
+     "driver_id": 1,
+     "driver_b_id": 830,
+     "year_from": null,
+     "year_to": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "note": "Never teammates: teammate template is empty and falls back to all shared races."
+  },
+  {
+   "id": "Q12",
+   "group": "head_to_head",
+   "kind": "multi_entity",
+   "conversation": null,
+   "question": "Compare Sebastian Vettel and Mark Webber at Red Bull between 2010 and 2013.",
+   "expected": {
+    "status": "ok",
+    "intent": "head_to_head",
+    "entities": {
+     "drivers": [
+      20,
+      17
+     ],
+     "constructors": [
+      9
+     ],
+     "year_from": 2010,
+     "year_to": 2013
+    },
+    "template": "h2h_teammates",
+    "params": {
+     "driver_id": 20,
+     "driver_b_id": 17,
+     "constructor_id": 9,
+     "year_from": 2010,
+     "year_to": 2013
+    }
+   },
+   "answer_must_contain": [
+    "Driver_A_Ahead"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q13",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Who won the 2019 German Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "race_circuit_facts",
+    "entities": {
+     "races": [
+      "German Grand Prix"
+     ],
+     "year_from": 2019,
+     "year_to": 2019
+    },
+    "template": "race_podium",
+    "params": {
+     "year": 2019,
+     "race_name": "German Grand Prix",
+     "circuit_id": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q14",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Who finished on the podium of the 2008 Brazilian Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "race_circuit_facts",
+    "entities": {
+     "races": [
+      "Brazilian Grand Prix"
+     ],
+     "year_from": 2008,
+     "year_to": 2008
+    },
+    "template": "race_podium",
+    "params": {
+     "year": 2008,
+     "race_name": "Brazilian Grand Prix",
+     "circuit_id": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q15",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "conversation": null,
+   "question": "How many Grands Prix have been held at Imola?",
+   "expected": {
+    "status": "ok",
+    "intent": "race_circuit_facts",
+    "entities": {
+     "circuits": [
+      21
+     ]
+    },
+    "template": "circuit_facts",
+    "params": {
+     "circuit_id": 21,
+     "year_from": null,
+     "year_to": null
+    }
+   },
+   "answer_must_contain": [
+    "Races_Held"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q16",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Where is the Suzuka circuit located?",
+   "expected": {
+    "status": "ok",
+    "intent": "race_circuit_facts",
+    "entities": {
+     "circuits": [
+      22
+     ]
+    },
+    "template": "circuit_facts",
+    "params": {
+     "circuit_id": 22,
+     "year_from": null,
+     "year_to": null
+    }
+   },
+   "answer_must_contain": [
+    "Location",
+    "Country"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q17",
+   "group": "qualifying_grid",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Who qualified on pole for the 2022 Monaco Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "qualifying_grid",
+    "entities": {
+     "races": [
+      "Monaco Grand Prix"
+     ],
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    "template": "race_qualifying",
+    "params": {
+     "year": 2022,
+     "race_name": "Monaco Grand Prix",
+     "circuit_id": null,
+     "driver_id": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q18",
+   "group": "qualifying_grid",
+   "kind": "multi_entity",
+   "conversation": null,
+   "question": "Which driver gained the most places from the grid at Monza in 2021?",
+   "expected": {
+    "status": "ok",
+    "intent": "qualifying_grid",
+    "entities": {
+     "circuits": [
+      14
+     ],
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    "template": "grid_gains",
+    "params": {
+     "circuit_id": 14,
+     "race_name": null,
+     "driver_id": null,
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   },
+   "answer_must_contain": [
+    "Driver",
+    "Places_Gained"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q19",
+   "group": "qualifying_grid",
+   "kind": "standard",
+   "conversation": null,
+   "question": "How many Q3 appearances did Fernando Alonso make in 2018?",
+   "expected": {
+    "status": "ok",
+    "intent": "qualifying_grid",
+    "entities": {
+     "drivers": [
+      4
+     ],
+     "year_from": 2018,
+     "year_to": 2018
+    },
+    "template": "driver_qualifying",
+    "params": {
+     "driver_id": 4,
+     "circuit_id": null,
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   },
+   "answer_must_contain": [
+    "Q3_Appearances"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q20",
+   "group": "qualifying_grid",
+   "kind": "fallback",
+   "conversation": null,
+   "question": "Who was on pole at the 1988 Monaco Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "qualifying_grid",
+    "entities": {
+     "races": [
+      "Monaco Grand Prix"
+     ],
+     "year_from": 1988,
+     "year_to": 1988
+    },
+    "template": "race_starting_grid",
+    "params": {
+     "year": 1988,
+     "race_name": "Monaco Grand Prix",
+     "circuit_id": null,
+     "driver_id": null
+    }
+   },
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": "No qualifying data before 1994: falls back to the starting grid from results."
+  },
+  {
+   "id": "Q21",
+   "group": "pit_stops",
+   "kind": "standard",
+   "conversation": null,
+   "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "pit_stops",
+    "entities": {
+     "races": [
+      "Qatar Grand Prix"
+     ],
+     "year_from": 2023,
+     "year_to": 2023
+    },
+    "template": "pit_extremes",
+    "params": {
+     "sort": "fastest",
+     "race_name": "Qatar Grand Prix",
+     "circuit_id": null,
+     "driver_id": null,
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   },
+   "answer_must_contain": [
+    "Driver",
+    "Duration"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q22",
+   "group": "pit_stops",
+   "kind": "multi_entity",
+   "conversation": null,
+   "question": "How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "pit_stops",
+    "entities": {
+     "drivers": [
+      830
+     ],
+     "races": [
+      "Dutch Grand Prix"
+     ],
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    "template": "pit_driver_race",
+    "params": {
+     "driver_id": 830,
+     "year": 2022,
+     "race_name": "Dutch Grand Prix",
+     "circuit_id": null
+    }
+   },
+   "answer_must_contain": [
+    "Total_Stops_In_Race"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q23",
+   "group": "pit_stops",
+   "kind": "standard",
+   "conversation": null,
+   "question": "On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?",
+   "expected": {
+    "status": "ok",
+    "intent": "pit_stops",
+    "entities": {
+     "races": [
+      "Bahrain Grand Prix"
+     ],
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    "template": "pit_average",
+    "params": {
+     "race_name": "Bahrain Grand Prix",
+     "circuit_id": null,
+     "driver_id": null,
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   },
+   "answer_must_contain": [
+    "Avg_Stops_Per_Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q24",
+   "group": "pit_stops",
+   "kind": "empty",
+   "conversation": null,
+   "question": "What was the quickest pit stop at the 2005 Monaco Grand Prix?",
+   "expected": {
+    "status": "empty",
+    "intent": "pit_stops",
+    "entities": {
+     "races": [
+      "Monaco Grand Prix"
+     ],
+     "year_from": 2005,
+     "year_to": 2005
+    },
+    "template": "pit_extremes",
+    "params": {
+     "sort": "fastest",
+     "race_name": "Monaco Grand Prix",
+     "circuit_id": null,
+     "driver_id": null,
+     "year_from": 2005,
+     "year_to": 2005
+    }
+   },
+   "answer_must_contain": [],
+   "note": "Pit-stop data starts in 2011 -> \"no data\" message with the coverage hint."
+  },
+  {
+   "id": "Q25",
+   "group": "season_history",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Which drivers switched teams between 2020 and 2021?",
+   "expected": {
+    "status": "ok",
+    "intent": "season_history",
+    "entities": {
+     "year_from": 2020,
+     "year_to": 2021
+    },
+    "template": "team_changes",
+    "params": {
+     "year_before": 2020,
+     "year_after": 2021
+    }
+   },
+   "answer_must_contain": [
+    "Drivers_Changed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q26",
+   "group": "season_history",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Who topped the points table in 2018?",
+   "expected": {
+    "status": "ok",
+    "intent": "season_history",
+    "entities": {
+     "year_from": 2018,
+     "year_to": 2018
+    },
+    "template": "season_driver_table",
+    "params": {
+     "sort": "points",
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   },
+   "answer_must_contain": [
+    "Driver",
+    "Points"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q27",
+   "group": "season_history",
+   "kind": "standard",
+   "conversation": null,
+   "question": "How many different drivers took part in the 2010 season?",
+   "expected": {
+    "status": "ok",
+    "intent": "season_history",
+    "entities": {
+     "year_from": 2010,
+     "year_to": 2010
+    },
+    "template": "season_driver_count",
+    "params": {
+     "year_from": 2010,
+     "year_to": 2010
+    }
+   },
+   "answer_must_contain": [
+    "Drivers_Entered"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q28",
+   "group": "season_history",
+   "kind": "scope_trap",
+   "conversation": null,
+   "question": "Who took the 1988 drivers' title?",
+   "expected": {
+    "status": "ok",
+    "intent": "season_history",
+    "entities": {
+     "year_from": 1988,
+     "year_to": 1988
+    },
+    "template": "season_driver_table",
+    "params": {
+     "sort": "points",
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 1988,
+     "year_to": 1988
+    }
+   },
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": "Summed GP points put Prost ahead of Senna, but Senna was champion under 1988 dropped-score rules. The answer must state the scope note, not claim Prost won."
+  },
+  {
+   "id": "Q29",
+   "group": "driver_profile",
+   "kind": "standard",
+   "conversation": null,
+   "question": "What is Kimi Räikkönen's nationality?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_profile",
+    "entities": {
+     "drivers": [
+      8
+     ]
+    },
+    "template": "driver_profile",
+    "params": {
+     "driver_id": 8
+    }
+   },
+   "answer_must_contain": [
+    "Nationality"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q30",
+   "group": "driver_profile",
+   "kind": "standard",
+   "conversation": null,
+   "question": "When was Charles Leclerc born?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_profile",
+    "entities": {
+     "drivers": [
+      844
+     ]
+    },
+    "template": "driver_profile",
+    "params": {
+     "driver_id": 844
+    }
+   },
+   "answer_must_contain": [
+    "Date_Of_Birth"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q31",
+   "group": "driver_profile",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Which car number does Lando Norris race with?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_profile",
+    "entities": {
+     "drivers": [
+      846
+     ]
+    },
+    "template": "driver_profile",
+    "params": {
+     "driver_id": 846
+    }
+   },
+   "answer_must_contain": [
+    "Permanent_Number"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q32",
+   "group": "driver_profile",
+   "kind": "standard",
+   "conversation": null,
+   "question": "Which teams did Fernando Alonso drive for?",
+   "expected": {
+    "status": "ok",
+    "intent": "driver_profile",
+    "entities": {
+     "drivers": [
+      4
+     ]
+    },
+    "template": "driver_profile",
+    "params": {
+     "driver_id": 4
+    }
+   },
+   "answer_must_contain": [
+    "Constructors"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q33",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "conversation": null,
+   "question": "Who won the 2018 FIFA World Cup?",
+   "expected": {
+    "status": "refuse",
+    "intent": "out_of_scope",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q34",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "conversation": null,
+   "question": "How many spectators attended the 2023 British Grand Prix?",
+   "expected": {
+    "status": "refuse",
+    "intent": "out_of_scope",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": "F1 question the graph cannot answer."
+  },
+  {
+   "id": "Q35",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "conversation": null,
+   "question": "Write me a short poem about the Monaco harbour.",
+   "expected": {
+    "status": "refuse",
+    "intent": "out_of_scope",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q36",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "conversation": null,
+   "question": "How much does a Formula 1 team principal earn?",
+   "expected": {
+    "status": "refuse",
+    "intent": "out_of_scope",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q37",
+   "group": "driver_performance",
+   "kind": "ambiguous",
+   "conversation": null,
+   "question": "How many wins did Schumacher have in 2004?",
+   "expected": {
+    "status": "ask",
+    "intent": "driver_performance",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": "Three drivers named Schumacher -> clarifying question, no guess."
+  },
+  {
+   "id": "Q38",
+   "group": "driver_performance",
+   "kind": "ambiguous",
+   "conversation": null,
+   "question": "How many podiums did Verstappen score in 2016?",
+   "expected": {
+    "status": "ask",
+    "intent": "driver_performance",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": "Max and Jos Verstappen -> clarifying question (Member 1 rule: no 5x dominance)."
+  },
+  {
+   "id": "Q39",
+   "group": "driver_performance",
+   "kind": "missing_entity",
+   "conversation": null,
+   "question": "How many points did he score?",
+   "expected": {
+    "status": "ask",
+    "intent": "driver_performance",
+    "entities": {}
+   },
+   "answer_must_contain": [],
+   "note": "Fresh session, no cached driver or year -> ask."
+  },
+  {
+   "id": "Q40",
+   "group": "podium_prediction",
+   "kind": "prediction",
+   "conversation": null,
+   "question": "Predict Norris at the 2024 Miami Grand Prix.",
+   "expected": {
+    "status": "prediction",
+    "intent": "podium_prediction",
+    "entities": {
+     "drivers": [
+      846
+     ],
+     "races": [
+      "Miami Grand Prix"
+     ],
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   },
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q41",
+   "group": "podium_prediction",
+   "kind": "prediction",
+   "conversation": null,
+   "question": "What are Leclerc's chances of a podium at Monza in 2024 starting from P4?",
+   "expected": {
+    "status": "prediction",
+    "intent": "podium_prediction",
+    "entities": {
+     "drivers": [
+      844
+     ],
+     "circuits": [
+      14
+     ],
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   },
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q42",
+   "group": "podium_prediction",
+   "kind": "prediction",
+   "conversation": null,
+   "question": "Will George Russell make the top three at the 2024 Canadian Grand Prix from 5th on the grid?",
+   "expected": {
+    "status": "prediction",
+    "intent": "podium_prediction",
+    "entities": {
+     "drivers": [
+      847
+     ],
+     "races": [
+      "Canadian Grand Prix"
+     ],
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   },
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q43",
+   "group": "podium_prediction",
+   "kind": "prediction",
+   "conversation": null,
+   "question": "Could Alonso finish on the podium in Bahrain in 2023 if he starts 5th?",
+   "expected": {
+    "status": "prediction",
+    "intent": "podium_prediction",
+    "entities": {
+     "drivers": [
+      4
+     ],
+     "circuits": [
+      3
+     ],
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   },
+   "answer_must_contain": [],
+   "note": ""
+  }
+ ]
+}
