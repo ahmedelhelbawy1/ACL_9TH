@@ -1,0 +1,5 @@
+config.txt
+.env
+data/
+__pycache__/
+evaluation/results/

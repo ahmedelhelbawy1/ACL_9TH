@@ -1,1 +1,139 @@
-# ACL_9TH
+# ACL_9TH — Milestone 3: Formula 1 Graph-RAG assistant
+
+An assistant that answers Formula 1 questions **only from the Milestone 2 Neo4j knowledge graph**, and runs the **saved Milestone 1 podium model** with a plain-language explanation of each prediction. The knowledge graph and the podium model supply the facts; the language model only turns them into sentences.
+
+```mermaid
+flowchart LR
+    U[User message] --> P["1 · Preprocessing (Member 1)<br/>intent + entities + session cache"]
+    P -->|question intent| R["2 · Graph retrieval (Member 2)<br/>parameterised Cypher templates"]
+    P -->|out_of_scope| X[Refusal, no retrieval]
+    P -->|podium_prediction| PR["4 · Prediction (Member 2)<br/>pre-fill → saved M1 model → live SHAP/LIME"]
+    KG[(Neo4j graph<br/>Milestone 2 schema)] --> R
+    KG -->|facts before the race| PR
+    CSV[(Milestone 1 CSVs)] --> PR
+    R --> L["3 · LLM layer (Member 3)<br/>grounded answer · fallback reading"]
+    PR --> L
+    L --> UI["5 · Streamlit app (Member 4)<br/>chat · trace · prediction view · log"]
+```
+
+| Part | Owner | Code |
+|---|---|---|
+| Intent classification, entity extraction | Member 1 | `intent_entities.py`, `ms3-f1-graphrag-project.ipynb` |
+| Graph retrieval, podium explainer, QA test set, error analysis | Member 2 | `retrieval/`, `prediction/`, `evaluation/`, `tests/` — details in [docs/MEMBER2.md](docs/MEMBER2.md) |
+| LLM layer | Member 3 | *(to be added)* |
+| Session state, integration, Streamlit app | Member 4 | *(to be added)* — see `member2_integration_example.py` for how the parts connect |
+
+---
+
+## 1. Setup (every team member, once)
+
+### 1.1 Python environment
+Use **Python 3.11** (Milestone 2 needs ≥ 3.11). With Anaconda (Windows: open **Anaconda Prompt**):
+```bat
+conda create -n f1 python=3.11 -y
+conda activate f1
+python -m pip install -r requirements_member2.txt
+```
+
+> **scikit-learn is pinned to 1.7.2 — keep it.** It reproduces the Milestone 1 model exactly (validation PR-AUC 0.716, threshold **0.79**, Verstappen / 2023 Saudi GP = 0.786). scikit-learn 1.9 trains a slightly different model (0.718, threshold 0.80), and a saved model file only loads reliably with the version that saved it. The app warns if the installed version differs.
+
+### 1.2 Neo4j with the Milestone 2 graph
+1. Start a Neo4j server: **Neo4j Desktop** (create a local instance, set a password, Start) or Docker with `MS2/compose.yaml`. Neo4j 5.26 and 2026.x both work (tested on 2026.10.2 with Cypher 25).
+2. Import the graph with Milestone 2's importer, from the Milestone 2 repository's `MS2` folder:
+   ```bat
+   python -m pip install -r requirements.txt
+   python download_data.py
+   copy config.example.txt config.txt          &REM  edit: URI, USERNAME, PASSWORD of your instance
+   python Create_kg.py
+   python Create_kg.py --verify-only
+   ```
+   In Neo4j Browser, `MATCH (n) RETURN count(n)` must give **51,113** (relationships: **163,510**).
+
+### 1.3 Data folder
+The podium model also needs `driver_standings.csv` (not part of the graph). From the `MS2` folder, take it from the same pinned Kaggle **version 24** archive:
+```bat
+python -c "import json,io,zipfile,urllib.request as u; m=json.load(open('data_manifest.json')); z=zipfile.ZipFile(io.BytesIO(u.urlopen(u.Request(m['download_url'],headers={'User-Agent':'ACL-MS2/1.0'}),timeout=120).read())); open('driver_standings.csv','wb').write(z.read('driver_standings.csv')); print('saved driver_standings.csv')"
+```
+
+### 1.4 Connect this repository
+In this repository's root:
+```bat
+copy <path to MS2>\config.txt .
+set "F1_DATA_PATH=<path to MS2>\"
+```
+macOS/Linux: `cp <MS2>/config.txt .` and `export F1_DATA_PATH="<MS2>/"`. Keep the trailing slash. `set`/`export` lasts for the current terminal only, so repeat it in every new terminal (after `conda activate f1`).
+
+`config.txt` is git-ignored. **Never commit credentials or API keys.** Instead of `config.txt` you can set `F1_NEO4J_URI`, `F1_NEO4J_USERNAME`, `F1_NEO4J_PASSWORD` (and optionally `F1_NEO4J_DATABASE`).
+
+Check:
+```bat
+python -c "from retrieval import connect; print(connect().run('MATCH (n) RETURN count(n) AS n', {}))"
+```
+→ `[{'n': 51113}]`
+
+### 1.5 The saved podium model
+`prediction/artifacts/` holds the saved Milestone 1 model, its threshold, and its SHAP/LIME setup. If it's missing, create it once (takes ~1–2 min; **the app never trains**):
+```bat
+python -m prediction.export_model
+```
+It must end with `OK: identical to the Milestone 1 model (validation PR-AUC 0.716, threshold 0.79).`
+
+## 2. Run
+
+| What | Command |
+|---|---|
+| All unit tests (needs Neo4j) | `python -m unittest tests.test_db tests.test_templates tests.test_prediction -v` |
+| Exhaustive template check (~10k queries vs pandas) | `python -m tests.sweep_templates` |
+| Question-type table for the report | `python -m evaluation.make_intent_table` |
+| QA evaluation + error analysis | `python -m evaluation.run_qa_eval` (embedding classifier) and `--intent rule` |
+| … with an answer function (Member 3) | `python -m evaluation.run_qa_eval --answer module:function` |
+| Explanation cases (+ SHAP plots) | `python -m evaluation.run_explanation_cases` |
+| One chat turn + one prediction, end to end | `python member2_integration_example.py` |
+| Streamlit application | *(Member 4 — to be added)* |
+
+Results are written to `evaluation/results/` (git-ignored; regenerate them anytime). The outputs of the real run used for the report (Neo4j 2026.10.2, Kaggle v24, embedding classifier) are committed in [`evaluation/report_outputs/`](evaluation/report_outputs/): 32/32 tests, 9,940 template checks with 0 mismatches, and the QA error analysis.
+
+## 3. Statements required by the assignment
+
+**The graph schema is unchanged.** The Milestone 2 labels (Driver, Constructor, Circuit, Season, Status, Race, Result, Qualifying, PitStop), relationship types and directions are used exactly as built. Every Cypher template is read-only (`tests.test_templates` checks that none contains CREATE / MERGE / SET / DELETE / REMOVE), parameterised (no user text is ever concatenated into Cypher), and ends with `LIMIT`.
+
+**How the pre-race features are computed.** The podium model uses the 11 Milestone 1 features (qualifying position and gap, grid position, pit-lane start, grid penalty, driver and team form, championship rank and points share before the race).
+- `prediction/m1_features.py` is the Milestone 1 feature code copied unchanged, run on the Milestone 1 CSVs.
+- **Leakage rules:** form uses only earlier races (shift by one race), and standings come from the previous round of the same season.
+- **Standings stay outside the graph:** they come from `driver_standings.csv`, which is not in the graph, as the assignment requires.
+- **From chat:** the row for an existing entry is exactly Milestone 1's row. For any other driver or race, the form and standings use races strictly before the race date, with the same windows. Values typed in the message ("from P3") are applied. Values not supplied are shown in gray, as training-median defaults or as "not available before this race".
+- **Graph facts:** the explanation also receives pre-race facts from the graph, restricted to races strictly before the scored race's date.
+
+**Which questions are refused.** The assistant answers only the 8 question types below from the graph, plus podium predictions. It refuses, with "Sorry, I don't have the knowledge to answer that question." and no retrieval trace:
+- questions outside Formula 1 (weather, other sports, general chat);
+- Formula 1 questions the graph cannot answer, such as attendance, salaries, weather, tyres, lap-by-lap data, sprint races, or anything after the 2024 season.
+
+When a supported question finds no rows (e.g. pit stops before 2011), it answers "The knowledge graph has no data for that question." and never asks the language model to fill the gap.
+
+## 4. Question types (intents)
+
+| Intent | Examples |
+|---|---|
+| driver_performance | "How many wins did Hamilton have at Silverstone before 2020?" · "Who scored the most podiums in 2016?" |
+| constructor_performance | "How reliable was Williams between 2014 and 2021?" · "Which team had the most retirements in 2022?" |
+| head_to_head | "Who finished ahead more often, Norris or Ricciardo at McLaren?" |
+| race_circuit_facts | "Who won the 2019 German Grand Prix?" · "How many Grands Prix were held at Imola?" · "Where is Suzuka?" |
+| qualifying_grid | "Who took pole at the 2022 Monaco GP?" · "Which driver gained the most places at Monza in 2021?" · "Q3 appearances for Alonso in 2018?" |
+| pit_stops | "Fastest pit stop at the 2023 Qatar GP?" · "Average stops per driver at the 2021 Bahrain GP?" |
+| season_history | "Which drivers changed teams between 2020 and 2021?" · "How many drivers raced in 2010?" |
+| driver_profile (extra intent) | "What nationality is Räikkönen?" · "Which teams did Alonso drive for?" |
+| out_of_scope | refused (see above) |
+| podium_prediction | "Predict Norris at the 2024 Miami Grand Prix" → prediction view |
+
+The full table, with entities, Cypher path, and the live result of each template, is generated by `python -m evaluation.make_intent_table`. Template details, interfaces for Members 3 and 4, verification, and known limitations are in [docs/MEMBER2.md](docs/MEMBER2.md).
+
+## 5. Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `'pip' is not recognized` / `conda` not found | Use **Anaconda Prompt** (not the plain Command Prompt), then `conda activate f1`; use `python -m pip` |
+| `ModuleNotFoundError: retrieval` | Run from the repository root and use `python -m …` |
+| `FileNotFoundError` for a CSV | `F1_DATA_PATH` is not set in this terminal, lacks the trailing slash, or `driver_standings.csv` is missing |
+| Neo4j authentication / connection error | Instance not started, or `config.txt` doesn't match it (URI port, password) |
+| `MATCH (n) RETURN count(n)` returns 0 | The graph isn't imported into this database: run `Create_kg.py` with a `config.txt` pointing to it |
+| Export prints a WARNING (not 0.716 / 0.79) | Wrong scikit-learn: `python -m pip install scikit-learn==1.7.2`, then re-export |

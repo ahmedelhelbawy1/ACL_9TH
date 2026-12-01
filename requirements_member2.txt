@@ -1,0 +1,10 @@
+neo4j>=5.20
+pandas>=2.0
+numpy>=1.24
+scikit-learn==1.7.2    # PINNED: reproduces Milestone 1 exactly (val PR-AUC 0.716, threshold 0.79); 1.9 gives 0.718 / 0.80
+joblib>=1.3
+shap>=0.44
+lime>=0.2.0.1
+matplotlib>=3.7
+sentence-transformers>=2.2   # Member 1's embedding classifier (used by the evaluation scripts)
+# dev only (offline testing without Neo4j): falkordblite
