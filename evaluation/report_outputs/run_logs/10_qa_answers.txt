@@ -1,0 +1,29 @@
+{
+ "intent_classifier": "embedding",
+ "answers_checked": true,
+ "items": 47,
+ "passed": 37,
+ "end_to_end_accuracy": 0.787,
+ "failures_by_stage": {
+  "intent": 7,
+  "entity": 3,
+  "query": 0,
+  "misread": 0,
+  "hallucination": 0
+ },
+ "pass_rate_by_kind": {
+  "alias": "1/1",
+  "ambiguous": "2/2",
+  "empty": "1/1",
+  "fallback": "2/2",
+  "followup": "4/4",
+  "followup_empty": "1/1",
+  "missing_entity": "0/1",
+  "multi_entity": "4/6",
+  "out_of_scope": "2/4",
+  "prediction": "3/4",
+  "scope_trap": "1/1",
+  "standard": "16/20"
+ }
+}
+written: C:\Users\Administrator\Downloads\ACL_9TH-Milestone3\ACL_9TH-Milestone3\evaluation\results

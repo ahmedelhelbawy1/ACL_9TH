@@ -1,0 +1,10 @@
+How many podiums did Lando Norris get in 2023? -> driver_stats ok | A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.
+- Driver: Lando Norris; Race E
+   graph statements: []
+And in 2021? -> driver_stats ok | A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.
+- Driver: Lando Norris; Race E
+   graph statements: []
+Who won the 2019 German Grand Prix? -> race_podium ok | Winner and podium of a race, identified by Grand Prix name or circuit, and year.
+Race: German Grand Prix; Year: 2019; Date: 2019-07-28; Circuit: Hockenheimring;
+   graph statements: ['(Result #24406 (P1):Result)-[:FOR_RACE]->(2019 German Grand Prix:Race)', '(2019 German Grand Prix:Race)-[:AT_CIRCUIT]->(Hockenheimring:Circuit)']
+Predict Norris at the 2024 Miami Grand Prix from P5 -> 0.7383 No podium | The model gives Lando Norris a podium probability of 73.8% for the 2024 Miami Grand Prix (decision threshold 79.0%), so it predicts: No podium. Pushed the estim ...

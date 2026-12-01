@@ -1,0 +1,39 @@
+test_clean_neo4j_values (tests.test_db.DbLayer.test_clean_neo4j_values) ... ok
+test_config_ms2_format (tests.test_db.DbLayer.test_config_ms2_format) ... ok
+test_numpy_params (tests.test_db.DbLayer.test_numpy_params) ... ok
+test_run_uses_read_transaction_and_cleans (tests.test_db.Neo4jPath.test_run_uses_read_transaction_and_cleans) ... ok
+test_empty_and_fallback (tests.test_templates.RetrieverBehaviour.test_empty_and_fallback) ... ok
+test_graph_trace (tests.test_templates.RetrieverBehaviour.test_graph_trace) ... ok
+test_statuses (tests.test_templates.RetrieverBehaviour.test_statuses) ... ok
+test_two_drivers_one_template (tests.test_templates.RetrieverBehaviour.test_two_drivers_one_template) ... ok
+test_clarifications (tests.test_templates.SelectorRouting.test_clarifications) ... ok
+test_followup_keeps_sub_question (tests.test_templates.SelectorRouting.test_followup_keeps_sub_question) ... ok
+test_paraphrases (tests.test_templates.SelectorRouting.test_paraphrases) ... ok
+test_routes (tests.test_templates.SelectorRouting.test_routes) ... ok
+test_static_rules (tests.test_templates.StaticChecks.test_static_rules) ... ok
+test_constructor_stats (tests.test_templates.TemplatesVsPandas.test_constructor_stats) ... ok
+test_constructor_table_matches_ms2_query2 (tests.test_templates.TemplatesVsPandas.test_constructor_table_matches_ms2_query2) ... ok
+test_driver_stats_empty (tests.test_templates.TemplatesVsPandas.test_driver_stats_empty) ... ok
+test_driver_stats_random (tests.test_templates.TemplatesVsPandas.test_driver_stats_random) ... ok
+test_grid_gains (tests.test_templates.TemplatesVsPandas.test_grid_gains) ... ok
+test_h2h (tests.test_templates.TemplatesVsPandas.test_h2h) ... ok
+test_pit_stops (tests.test_templates.TemplatesVsPandas.test_pit_stops) ... ok
+test_pre_race_facts_respect_cutoff (tests.test_templates.TemplatesVsPandas.test_pre_race_facts_respect_cutoff) ... ok
+test_qualifying (tests.test_templates.TemplatesVsPandas.test_qualifying) ... ok
+test_race_podium_and_circuit (tests.test_templates.TemplatesVsPandas.test_race_podium_and_circuit) ... ok
+test_season_driver_table (tests.test_templates.TemplatesVsPandas.test_season_driver_table) ... ok
+test_season_history (tests.test_templates.TemplatesVsPandas.test_season_history) ... ok
+ok
+test_history_builder_matches_m1_table (tests.test_prediction.Prediction.test_history_builder_matches_m1_table)
+Form and standings computed 'before the race' equal M1's shifted features. ... ok
+test_m1_demo_row (tests.test_prediction.Prediction.test_m1_demo_row)
+Verstappen, 2023 Saudi GP: the pre-filled row equals the row printed in M1.ipynb. ... ok
+test_message_parsing_and_defaults (tests.test_prediction.Prediction.test_message_parsing_and_defaults) ... ok
+test_refuses_missing_or_out_of_range (tests.test_prediction.Prediction.test_refuses_missing_or_out_of_range) ... ok
+test_round_one_keeps_m1_missing_semantics (tests.test_prediction.Prediction.test_round_one_keeps_m1_missing_semantics) ... ok
+test_threshold_and_shap_additivity (tests.test_prediction.Prediction.test_threshold_and_shap_additivity) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 29.842s
+
+OK

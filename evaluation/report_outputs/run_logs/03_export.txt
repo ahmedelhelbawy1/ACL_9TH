@@ -1,0 +1,7 @@
+rows train/val/test: 6827 780 1359 (M1: 6827 / 780 / 1359)
+  default                      validation PR-AUC 0.676
+  depth 3                      validation PR-AUC 0.707
+  depth 3 + slower learning    validation PR-AUC 0.716
+chosen: depth 3 + slower learning | threshold 0.79 | metrics {'validation_pr_auc': 0.7157, 'test_roc_auc': 0.9385, 'test_pr_auc': 0.717, 'test_f1': 0.6746} (M1: 0.716, 0.79)
+OK: identical to the Milestone 1 model (validation PR-AUC 0.716, threshold 0.79).
+saved to C:\Users\Administrator\Downloads\ACL_9TH-Milestone3\ACL_9TH-Milestone3\prediction\artifacts

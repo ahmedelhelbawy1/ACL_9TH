@@ -1,0 +1,31 @@
+races done (56s)
+drivers done (77s)
+seasons done (90s)
+
+template                  checked  mismatch
+circuit_facts                  77         0  
+constructor_stats             478         0  
+constructor_table             150         0  
+driver_profile                861         0  
+driver_qualifying             861         0  
+driver_stats                  861         0  
+grid_gains                   1125         0  
+h2h_all_races                 122         0  
+h2h_teammates                 122         0  
+pit_average                   286         0  
+pit_driver_race               797         0  
+pit_extremes                  572         0  
+pre_constructor_reliability      200         0  
+pre_driver_at_circuit         400         0  
+pre_driver_season             200         0  
+race_history                   54         0  
+race_podium                  1125         0  
+race_qualifying               577         0  
+race_starting_grid            548         0  
+season_driver_count            75         0  
+season_driver_table           225         0  
+season_grid_poles              44         0  
+season_poles                   31         0  
+season_race_winners            75         0  
+team_changes                   74         0  
+TOTAL 9940 checks, 0 mismatches, 119s
