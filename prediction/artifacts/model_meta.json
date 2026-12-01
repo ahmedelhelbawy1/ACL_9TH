@@ -1,0 +1,174 @@
+{
+  "features": [
+    "quali_position",
+    "quali_gap_pct",
+    "grid_pos",
+    "pit_lane_start",
+    "grid_penalty",
+    "driver_avg_finish_3",
+    "driver_podium_rate_5",
+    "team_avg_finish_3",
+    "team_podium_rate_5",
+    "rank_before",
+    "points_share_before"
+  ],
+  "threshold": 0.79,
+  "chosen_setting": "depth 3 + slower learning",
+  "seed": 42,
+  "model": "HistGradientBoostingClassifier (class_weight=balanced) in Pipeline(impute median + missing indicators, standard scaling)",
+  "split": {
+    "train": "2003-2019",
+    "validation": "2020-2021",
+    "test": "2022-2024"
+  },
+  "metrics": {
+    "validation_pr_auc": 0.7157,
+    "test_roc_auc": 0.9385,
+    "test_pr_auc": 0.717,
+    "test_f1": 0.6746
+  },
+  "feature_stats": {
+    "quali_position": {
+      "min": 1.0,
+      "max": 24.0,
+      "p01": 1.0,
+      "p99": 23.0,
+      "median": 11.0,
+      "missing_rate": 0.0034
+    },
+    "quali_gap_pct": {
+      "min": 0.0,
+      "max": 7.0,
+      "p01": 0.0,
+      "p99": 7.0,
+      "median": 1.3429858490124256,
+      "missing_rate": 0.0185
+    },
+    "grid_pos": {
+      "min": 1.0,
+      "max": 24.0,
+      "p01": 1.0,
+      "p99": 23.0,
+      "median": 11.0,
+      "missing_rate": 0.0
+    },
+    "pit_lane_start": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 0.0,
+      "median": 0.0,
+      "missing_rate": 0.0
+    },
+    "grid_penalty": {
+      "min": -7.0,
+      "max": 23.0,
+      "p01": -3.0,
+      "p99": 8.0,
+      "median": 0.0,
+      "missing_rate": 0.0034
+    },
+    "driver_avg_finish_3": {
+      "min": 1.0,
+      "max": 24.0,
+      "p01": 1.3333333333333333,
+      "p99": 20.666666666666668,
+      "median": 11.333333333333334,
+      "missing_rate": 0.011
+    },
+    "driver_podium_rate_5": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "missing_rate": 0.011
+    },
+    "team_avg_finish_3": {
+      "min": 1.5,
+      "max": 22.166666666666668,
+      "p01": 1.8333333333333333,
+      "p99": 20.166666666666668,
+      "median": 11.5,
+      "missing_rate": 0.0053
+    },
+    "team_podium_rate_5": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 0.9,
+      "median": 0.0,
+      "missing_rate": 0.0053
+    },
+    "rank_before": {
+      "min": 1.0,
+      "max": 27.0,
+      "p01": 1.0,
+      "p99": 24.0,
+      "median": 11.0,
+      "missing_rate": 0.0718
+    },
+    "points_share_before": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0,
+      "median": 0.10331143951833607,
+      "missing_rate": 0.0116
+    },
+    "_max_field_size": 24
+  },
+  "shap_global_importance": [
+    {
+      "feature": "quali_position",
+      "mean_abs_shap": 0.0896
+    },
+    {
+      "feature": "grid_pos",
+      "mean_abs_shap": 0.051
+    },
+    {
+      "feature": "team_podium_rate_5",
+      "mean_abs_shap": 0.0408
+    },
+    {
+      "feature": "points_share_before",
+      "mean_abs_shap": 0.0317
+    },
+    {
+      "feature": "driver_podium_rate_5",
+      "mean_abs_shap": 0.0278
+    },
+    {
+      "feature": "team_avg_finish_3",
+      "mean_abs_shap": 0.025
+    },
+    {
+      "feature": "driver_avg_finish_3",
+      "mean_abs_shap": 0.0184
+    },
+    {
+      "feature": "quali_gap_pct",
+      "mean_abs_shap": 0.0155
+    },
+    {
+      "feature": "rank_before",
+      "mean_abs_shap": 0.0152
+    },
+    {
+      "feature": "grid_penalty",
+      "mean_abs_shap": 0.0011
+    },
+    {
+      "feature": "pit_lane_start",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "shap_base_value": 0.2268,
+  "versions": {
+    "python": "3.11.18",
+    "sklearn": "1.7.2",
+    "shap": "0.51.0",
+    "pandas": "3.1.2"
+  }
+}
