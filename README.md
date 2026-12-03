@@ -20,7 +20,7 @@ flowchart LR
 |---|---|---|
 | Intent classification, entity extraction | Member 1 | `intent_entities.py`, `ms3-f1-graphrag-project.ipynb` |
 | Graph retrieval, podium explainer, QA test set, error analysis | Member 2 | `retrieval/`, `prediction/`, `evaluation/`, `tests/` — details in [docs/MEMBER2.md](docs/MEMBER2.md) |
-| LLM layer | Member 3 | *(to be added)* |
+| LLM layer: grounded answers, model comparison, evaluation | Member 3 | `llm_layer/`, `evaluation/run_llm_eval.py`, `evaluation/capture_llm_contexts.py` — details in [docs/MEMBER3.md](docs/MEMBER3.md) |
 | Session state, integration, Streamlit app | Member 4 | *(to be added)* — see `member2_integration_example.py` for how the parts connect |
 
 ---
@@ -88,6 +88,9 @@ It must end with `OK: identical to the Milestone 1 model (validation PR-AUC 0.71
 | QA evaluation + error analysis | `python -m evaluation.run_qa_eval` (embedding classifier) and `--intent rule` |
 | … with an answer function (Member 3) | `python -m evaluation.run_qa_eval --answer module:function` |
 | Explanation cases (+ SHAP plots) | `python -m evaluation.run_explanation_cases` |
+| Check the language models answer (Member 3) | `python -m llm_layer.check` |
+| LLM comparison: models, zero vs few-shot, v1 vs v2 (Member 3) | `python -m evaluation.run_llm_eval --styles zero_shot few_shot --versions v1 v2` |
+| Qualitative fluency sheet (Member 3) | `python -m evaluation.run_llm_eval --sheet` |
 | One chat turn + one prediction, end to end | `python member2_integration_example.py` |
 | Streamlit application | *(Member 4 — to be added)* |
 

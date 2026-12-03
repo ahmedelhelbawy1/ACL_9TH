@@ -1,0 +1,4611 @@
+{
+ "created": "2026-12-03T20:38:28+00:00",
+ "note": "Gold retrieved contexts for the LLM comparison (same rows for every model and style).",
+ "known_names": [
+  "Adams",
+  "Adolf Brudes",
+  "Adolfo Cruz",
+  "Adrian Sutil",
+  "Adrián Campos",
+  "Aguri Suzuki",
+  "Al Herman",
+  "Al Keller",
+  "Al Pease",
+  "Alain Prost",
+  "Alain de Changy",
+  "Alan Brown",
+  "Alan Jones",
+  "Alan Rees",
+  "Alan Rollinson",
+  "Alan Stacey",
+  "Albert Scherrer",
+  "Alberto Ascari",
+  "Alberto Colombo",
+  "Alberto Crespo",
+  "Alberto Rodriguez Larreta",
+  "Alberto Uria",
+  "Aldo Gordini",
+  "Alessandro Nannini",
+  "Alessandro Pesenti-Rossi",
+  "Alessandro Zanardi",
+  "Alessandro de Tomaso",
+  "Alex Blignaut",
+  "Alex Caffi",
+  "Alex Ribeiro",
+  "Alex Soler-Roig",
+  "Alex Yoong",
+  "Alexander Albon",
+  "Alexander Rossi",
+  "Alexander Wurz",
+  "Alfa Romeo",
+  "Alfonso Thiele",
+  "Alfonso de Portago",
+  "Alfredo Pián",
+  "Allan McNish",
+  "Allen Berg",
+  "AlphaTauri",
+  "Alpine F1 Team",
+  "Andrea Chiesa",
+  "Andrea Moda",
+  "Andrea Montermini",
+  "Andrea de Adamich",
+  "Andrea de Cesaris",
+  "André Guelfi",
+  "André Lotterer",
+  "André Milhoux",
+  "André Pilette",
+  "André Simon",
+  "André Testut",
+  "Andy Linden",
+  "Andy Sutcliffe",
+  "Anthony Davidson",
+  "Anthony Foyt",
+  "Antonio Creus",
+  "Antonio Giovinazzi",
+  "Antônio Pizzonia",
+  "Apollon",
+  "Archie Scott Brown",
+  "Arrows",
+  "Art Bisch",
+  "Art Cross",
+  "Arthur Legat",
+  "Arthur Owen",
+  "Arturo Merzario",
+  "Arzani-Volpini",
+  "Aston Butterworth",
+  "Aston Martin",
+  "Ayrton Senna",
+  "Azdrubal Fontes",
+  "BMW Sauber",
+  "BRM-Ford",
+  "Basil van Rooyen",
+  "Bayliss Levrett",
+  "Behra-Porsche",
+  "Bellasi",
+  "Ben Pon",
+  "Benetton",
+  "Beppe Gabbiani",
+  "Bernard Collomb",
+  "Bernard de Dryver",
+  "Bernd Schneider",
+  "Bernie Ecclestone",
+  "Bertil Roos",
+  "Bertrand Gachot",
+  "Bill Aston",
+  "Bill Brack",
+  "Bill Cantrell",
+  "Bill Cheesbourg",
+  "Bill Holland",
+  "Bill Homeier",
+  "Bill Mackey",
+  "Bill Moss",
+  "Bill Schindler",
+  "Bill Vukovich",
+  "Bill Whitehouse",
+  "Billy Garrett",
+  "Bob Anderson",
+  "Bob Bondurant",
+  "Bob Christie",
+  "Bob Drake",
+  "Bob Evans",
+  "Bob Gerard",
+  "Bob Said",
+  "Bob Scott",
+  "Bob Sweikert",
+  "Bob Veith",
+  "Bobby Ball",
+  "Bobby Grim",
+  "Bobby Rahal",
+  "Bobby Unser",
+  "Boy Lunger",
+  "Brabham",
+  "Brabham-Alfa Romeo",
+  "Brabham-BRM",
+  "Brabham-Climax",
+  "Brabham-Ford",
+  "Brabham-Repco",
+  "Brausch Niemann",
+  "Brawn",
+  "Brendon Hartley",
+  "Brett Lunger",
+  "Brian Gubby",
+  "Brian Hart",
+  "Brian Henton",
+  "Brian McGuire",
+  "Brian Naylor",
+  "Brian Redman",
+  "Brian Shawe Taylor",
+  "Bromme",
+  "Bruce Halford",
+  "Bruce Johnstone",
+  "Bruce Kessler",
+  "Bruce McLaren",
+  "Bruno Giacomelli",
+  "Bruno Senna",
+  "Bud Tingelstad",
+  "Bugatti",
+  "Cal Niday",
+  "Carel Godin de Beaufort",
+  "Carl Forberg",
+  "Carl Scarborough",
+  "Carlo Abate",
+  "Carlo Facetti",
+  "Carlo Franchi",
+  "Carlos Menditeguy",
+  "Carlos Pace",
+  "Carlos Reutemann",
+  "Carlos Sainz",
+  "Carroll Shelby",
+  "Caterham",
+  "Cecil Green",
+  "Cesare Perdisa",
+  "Charles Leclerc",
+  "Charles Pic",
+  "Charles Pozzi",
+  "Charles de Tornaco",
+  "Chet Miller",
+  "Chico Landi",
+  "Chico Serra",
+  "Chris Amon",
+  "Chris Bristow",
+  "Chris Craft",
+  "Chris Irwin",
+  "Chris Lawrence",
+  "Christensen",
+  "Christian Danner",
+  "Christian Fittipaldi",
+  "Christian Goethals",
+  "Christian Klien",
+  "Christijan Albers",
+  "Chuck Arnold",
+  "Chuck Daigh",
+  "Chuck Stevenson",
+  "Chuck Weyant",
+  "Cisitalia",
+  "Claudio Langes",
+  "Clay Regazzoni",
+  "Clemar Bucci",
+  "Clemente Biondetti",
+  "Cliff Allison",
+  "Cliff Griffith",
+  "Clive Puzey",
+  "Colin Chapman",
+  "Colin Davis",
+  "Coloni",
+  "Connaught",
+  "Connew",
+  "Conny Andersson",
+  "Consalvo Sanesi",
+  "Cooper",
+  "Cooper-ATS",
+  "Cooper-Alfa Romeo",
+  "Cooper-BRM",
+  "Cooper-Borgward",
+  "Cooper-Castellotti",
+  "Cooper-Climax",
+  "Cooper-Ferrari",
+  "Cooper-Ford",
+  "Cooper-Maserati",
+  "Cooper-OSCA",
+  "Corrado Fabi",
+  "Cristiano da Matta",
+  "Cuth Harrison",
+  "Dallara",
+  "Damien Magee",
+  "Damon Hill",
+  "Dan Gurney",
+  "Daniel Ricciardo",
+  "Daniil Kvyat",
+  "Danny Kladis",
+  "Danny Ongais",
+  "Danny Sullivan",
+  "Dave Charlton",
+  "Dave Kennedy",
+  "Dave Morgan",
+  "David Brabham",
+  "David Clapham",
+  "David Coulthard",
+  "David Hampshire",
+  "David Hobbs",
+  "David Murray",
+  "David Piper",
+  "David Prophet",
+  "David Purley",
+  "David Walker",
+  "De Tomaso",
+  "De Tomaso-Alfa Romeo",
+  "De Tomaso-Ferrari",
+  "De Tomaso-Osca",
+  "Deidt",
+  "Del Roy",
+  "Dempsey Wilson",
+  "Dennis Poore",
+  "Dennis Taylor",
+  "Denny Hulme",
+  "Derek Bell",
+  "Derek Daly",
+  "Derek Warwick",
+  "Derrington",
+  "Desiré Wilson",
+  "Desmond Titterington",
+  "Dick Gibson",
+  "Dick Rathmann",
+  "Didier Pironi",
+  "Dieter Quester",
+  "Divina Galica",
+  "Domenico Schiattarella",
+  "Don Beauman",
+  "Don Branson",
+  "Don Edmunds",
+  "Don Freeland",
+  "Dorino Serafini",
+  "Doug Serrurier",
+  "Dries van der Lof",
+  "Duane Carter",
+  "Duke Dinsmore",
+  "Duke Nalon",
+  "Duncan Hamilton",
+  "Eagle",
+  "Eagle-Climax",
+  "Eagle-Weslake",
+  "Ed Elisian",
+  "Eddie Cheever",
+  "Eddie Irvine",
+  "Eddie Johnson",
+  "Eddie Keizan",
+  "Eddie Russo",
+  "Eddie Sachs",
+  "Edgar Barth",
+  "Eitel Cantoni",
+  "Elder",
+  "Elio de Angelis",
+  "Eliseo Salazar",
+  "Elmer George",
+  "Emanuele Naspetti",
+  "Emanuele Pirro",
+  "Embassy Hill",
+  "Emerson Fittipaldi",
+  "Emeryson",
+  "Emilio Zapico",
+  "Emilio de Villota",
+  "Enrico Bertaggia",
+  "Enrique Bernoldi",
+  "Ensign",
+  "Epperly",
+  "Eppie Wietzes",
+  "Eric Brandon",
+  "Eric Thompson",
+  "Eric van de Poele",
+  "Ernesto Brambilla",
+  "Ernesto Prinoth",
+  "Ernie McCoy",
+  "Ernie Pieterse",
+  "Ernie de Vos",
+  "Ernst Klodwig",
+  "Ernst Loof",
+  "Erwin Bauer",
+  "Esteban Gutiérrez",
+  "Esteban Ocon",
+  "Esteban Tuero",
+  "Ettore Chimeri",
+  "Eugenio Castellotti",
+  "Eugène Chaboud",
+  "Eugène Martin",
+  "Euro Brun",
+  "Ewing",
+  "Fabrizio Barbazza",
+  "Felice Bonetto",
+  "Felipe Massa",
+  "Felipe Nasr",
+  "Ferguson",
+  "Fernando Alonso",
+  "Ferrari",
+  "Fittipaldi",
+  "Fondmetal",
+  "Footwork",
+  "Force India",
+  "Forti",
+  "Franck Lagorce",
+  "Franck Montagny",
+  "Franco Colapinto",
+  "Franco Comotti",
+  "Franco Forini",
+  "Franco Rol",
+  "Frank Armi",
+  "Frank Dochnal",
+  "Frank Gardner",
+  "François Cevert",
+  "François Hesnault",
+  "François Mazet",
+  "François Migault",
+  "François Picard",
+  "Frazer Nash",
+  "Fred Agabashian",
+  "Fred Gamble",
+  "Fred Wacker",
+  "Fritz Riess",
+  "Fritz d'Orey",
+  "Gabriele Tarquini",
+  "Gaetano Starrabba",
+  "Gary Brabham",
+  "Gary Hocking",
+  "Gastón Mazzacane",
+  "Gene Force",
+  "Gene Hartley",
+  "Geoff Crossley",
+  "Geoff Duke",
+  "Geoff Lees",
+  "George Abecassis",
+  "George Amick",
+  "George Connor",
+  "George Constantine",
+  "George Eaton",
+  "George Follmer",
+  "George Fonder",
+  "George Russell",
+  "Georges Berger",
+  "Georges Grignard",
+  "Gerhard Berger",
+  "Gerhard Mitter",
+  "Gerino Gerini",
+  "Gerry Ashmore",
+  "Giacomo Russo",
+  "Giancarlo Baghetti",
+  "Giancarlo Fisichella",
+  "Gianfranco Brancatelli",
+  "Gianmaria Bruni",
+  "Gianni Morbidelli",
+  "Giedo van der Garde",
+  "Gijs van Lennep",
+  "Gilby",
+  "Gilles Villeneuve",
+  "Gino Bianco",
+  "Gino Munaron",
+  "Giorgio Bassi",
+  "Giorgio Francia",
+  "Giorgio Pantano",
+  "Giorgio Scarlatti",
+  "Giovanna Amati",
+  "Giovanni Lavaggi",
+  "Giovanni de Riu",
+  "Giulio Cabianca",
+  "Gordini",
+  "Graham Hill",
+  "Graham McRae",
+  "Graham Whitehead",
+  "Gregor Foitek",
+  "Guanyu Zhou",
+  "Gunnar Nilsson",
+  "Gus Hutchison",
+  "Guy Edwards",
+  "Guy Ligier",
+  "Guy Mairesse",
+  "Guy Tunmer",
+  "Gérard Larrousse",
+  "Günther Bechem",
+  "Günther Seiffert",
+  "Haas F1 Team",
+  "Hans Binder",
+  "Hans Herrmann",
+  "Hans Heyer",
+  "Hans Klenk",
+  "Hans von Stuck",
+  "Hans-Joachim Stuck",
+  "Hap Sharp",
+  "Harald Ertl",
+  "Harry Blanchard",
+  "Harry Schell",
+  "Hector Rebaque",
+  "Heikki Kovalainen",
+  "Heini Walter",
+  "Heinz Schiller",
+  "Heinz-Harald Frentzen",
+  "Helmut Marko",
+  "Helmut Niedermayr",
+  "Helmuth Koinigg",
+  "Henri Louveau",
+  "Henri Pescarolo",
+  "Henry Banks",
+  "Henry Taylor",
+  "Herbert MacKay-Fraser",
+  "Hermann Lang",
+  "Hernando da Silva Ramos",
+  "Hesketh",
+  "Hideki Noda",
+  "Hiroshi Fushida",
+  "Honda",
+  "Horace Gould",
+  "Howden Ganley",
+  "Hubert Hahne",
+  "Huub Rothengatter",
+  "Ian Ashley",
+  "Ian Burgess",
+  "Ian Raby",
+  "Ian Scheckter",
+  "Ian Stewart",
+  "Ignazio Giunti",
+  "Ingo Hoffmann",
+  "Innes Ireland",
+  "Iso Marlboro",
+  "Ivan Capelli",
+  "Ivor Bueb",
+  "Jac Nelleman",
+  "Jack Aitken",
+  "Jack Brabham",
+  "Jack Doohan",
+  "Jack Fairman",
+  "Jack McGrath",
+  "Jack Turner",
+  "Jackie Holmes",
+  "Jackie Lewis",
+  "Jackie Oliver",
+  "Jackie Pretorius",
+  "Jackie Stewart",
+  "Jacky Ickx",
+  "Jacques Laffite",
+  "Jacques Pollet",
+  "Jacques Swaters",
+  "Jacques Villeneuve",
+  "Jacques Villeneuve Sr.",
+  "Jaguar",
+  "Jaime Alguersuari",
+  "James Hunt",
+  "Jan Flinterman",
+  "Jan Lammers",
+  "Jan Magnussen",
+  "Jarno Trulli",
+  "Jay Chamberlain",
+  "Jean Alesi",
+  "Jean Behra",
+  "Jean Lucas",
+  "Jean Lucienbonnet",
+  "Jean-Christophe Boullion",
+  "Jean-Denis Délétraz",
+  "Jean-Louis Schlesser",
+  "Jean-Marc Gounon",
+  "Jean-Pierre Beltoise",
+  "Jean-Pierre Jabouille",
+  "Jean-Pierre Jarier",
+  "Jean-Éric Vergne",
+  "Jenson Button",
+  "Jerry Hoyt",
+  "Jerry Unser",
+  "Jesús Iglesias",
+  "Jim Clark",
+  "Jim Crawford",
+  "Jim Hall",
+  "Jim Hurtubise",
+  "Jim McWithey",
+  "Jim Rathmann",
+  "Jim Rigsby",
+  "Jimmy Bryan",
+  "Jimmy Davies",
+  "Jimmy Daywalt",
+  "Jimmy Jackson",
+  "Jimmy Reece",
+  "Jimmy Stewart",
+  "Jo Bonnier",
+  "Jo Gartner",
+  "Jo Schlesser",
+  "Jo Siffert",
+  "Jo Vonlanthen",
+  "Joachim Winkelhock",
+  "Jochen Mass",
+  "Jochen Rindt",
+  "Jody Scheckter",
+  "Joe Fry",
+  "Joe James",
+  "Joe Kelly",
+  "John Barber",
+  "John Campbell-Jones",
+  "John Cannon",
+  "John Cordts",
+  "John Fitch",
+  "John James",
+  "John Love",
+  "John Miles",
+  "John Nicholson",
+  "John Rhodes",
+  "John Riseley-Prichard",
+  "John Surtees",
+  "John Taylor",
+  "John Watson",
+  "Johnnie Parsons",
+  "Johnnie Tolan",
+  "Johnny Boyd",
+  "Johnny Cecotto",
+  "Johnny Claes",
+  "Johnny Dumfries",
+  "Johnny Herbert",
+  "Johnny Mantz",
+  "Johnny McDowell",
+  "Johnny Servoz-Gavin",
+  "Johnny Thomson",
+  "Joie Chitwood",
+  "Jolyon Palmer",
+  "Jonathan Palmer",
+  "Jonathan Williams",
+  "Jordan",
+  "Jorge Daponte",
+  "Jos Verstappen",
+  "Josef Peters",
+  "José Dolhem",
+  "José Froilán González",
+  "Juan Fangio",
+  "Juan Jover",
+  "Juan Manuel Bordeu",
+  "Juan Pablo Montoya",
+  "Jud Larson",
+  "Jules Bianchi",
+  "Julian Bailey",
+  "Justin Wilson",
+  "Jyrki Järvilehto",
+  "Jérôme d'Ambrosio",
+  "Kamui Kobayashi",
+  "Karl Kling",
+  "Karl Wendlinger",
+  "Karun Chandhok",
+  "Kauhsen",
+  "Kazuki Nakajima",
+  "Kazuyoshi Hoshino",
+  "Keith Andrews",
+  "Keith Greene",
+  "Keke Rosberg",
+  "Ken Downing",
+  "Ken Kavanagh",
+  "Ken Miles",
+  "Ken Richardson",
+  "Ken Wharton",
+  "Kenneth McAlpine",
+  "Kenny Acheson",
+  "Kevin Cogan",
+  "Kevin Magnussen",
+  "Kimi Räikkönen",
+  "Klenk",
+  "Kojima",
+  "Kunimitsu Takahashi",
+  "Kurt Adolff",
+  "Kurt Ahrens",
+  "Kurt Kuhnke",
+  "Kurtis Kraft",
+  "Kuzma",
+  "LDS-Alfa Romeo",
+  "LDS-Climax",
+  "Lamberto Leoni",
+  "Lambo",
+  "Lance Macklin",
+  "Lance Reventlow",
+  "Lance Stroll",
+  "Lancia",
+  "Lando Norris",
+  "Langley",
+  "Larrousse",
+  "Larry Crockett",
+  "Larry Perkins",
+  "Lee Wallard",
+  "Lella Lombardi",
+  "Len Duncan",
+  "Len Sutton",
+  "Leo Kinnunen",
+  "Les Leston",
+  "Leslie Johnson",
+  "Leslie Marr",
+  "Leslie Thorne",
+  "Lesovsky",
+  "Lewis Hamilton",
+  "Leyton House",
+  "Liam Lawson",
+  "Ligier",
+  "Lloyd Ruby",
+  "Logan Sargeant",
+  "Lorenzo Bandini",
+  "Loris Kessel",
+  "Lotus",
+  "Lotus F1",
+  "Lotus-BRM",
+  "Lotus-Borgward",
+  "Lotus-Climax",
+  "Lotus-Ford",
+  "Lotus-Maserati",
+  "Lotus-Pratt &amp; Whitney",
+  "Louis Chiron",
+  "Louis Rosier",
+  "Luca Badoer",
+  "Lucas di Grassi",
+  "Luciano Burti",
+  "Lucien Bianchi",
+  "Ludovico Scarfiotti",
+  "Luigi Fagioli",
+  "Luigi Musso",
+  "Luigi Piotti",
+  "Luigi Taramazzo",
+  "Luigi Villoresi",
+  "Luis Pérez-Sala",
+  "Luiz Bueno",
+  "Luki Botha",
+  "Lyncar",
+  "Mack Hellings",
+  "Manfred Winkelhock",
+  "Manny Ayulo",
+  "Manor Marussia",
+  "Marc Gené",
+  "Marc Surer",
+  "Marcel Balsa",
+  "March",
+  "March-Alfa Romeo",
+  "March-Ford",
+  "Marchese",
+  "Marco Apicella",
+  "Marcus Ericsson",
+  "Maria de Filippis",
+  "Mario Andretti",
+  "Mark Blundell",
+  "Mark Donohue",
+  "Mark Webber",
+  "Markus Winkelhock",
+  "Marshall Teague",
+  "Martin Brundle",
+  "Martin Donnelly",
+  "Martini",
+  "Marussia",
+  "Masahiro Hasemi",
+  "Maserati",
+  "Massimiliano Papis",
+  "Massimo Natili",
+  "Masten Gregory",
+  "Matra",
+  "Matra-Ford",
+  "Mauri Rose",
+  "Maurice Trintignant",
+  "Mauro Baldi",
+  "Maurício Gugelmin",
+  "Max Chilton",
+  "Max Jean",
+  "Max Verstappen",
+  "Max de Terra",
+  "McGuire",
+  "McLaren",
+  "McLaren-Alfa Romeo",
+  "McLaren-BRM",
+  "McLaren-Ford",
+  "McLaren-Serenissima",
+  "Menato Boffa",
+  "Mercedes",
+  "Merzario",
+  "Meskowski",
+  "Michael Andretti",
+  "Michael Bartels",
+  "Michael Bleekemolen",
+  "Michael May",
+  "Michael Schumacher",
+  "Michel Leclère",
+  "Michele Alboreto",
+  "Mick Schumacher",
+  "Miguel Ángel Guerra",
+  "Mika Häkkinen",
+  "Mika Salo",
+  "Mike Beuttler",
+  "Mike Fisher",
+  "Mike Hailwood",
+  "Mike Harris",
+  "Mike Hawthorn",
+  "Mike MacDowel",
+  "Mike Magill",
+  "Mike Nazaruk",
+  "Mike Parkes",
+  "Mike Sparken",
+  "Mike Spence",
+  "Mike Taylor",
+  "Mike Thackwell",
+  "Mike Wilds",
+  "Mikko Kozarowitzky",
+  "Milano",
+  "Minardi",
+  "Moisés Solana",
+  "Moore",
+  "Myron Fohr",
+  "Mário de Araújo Cabral",
+  "Nanni Galli",
+  "Naoki Hattori",
+  "Narain Karthikeyan",
+  "Nasif Estéfano",
+  "Nello Pagani",
+  "Nelson Piquet",
+  "Nelson Piquet Jr.",
+  "Neville Lederle",
+  "Nichels",
+  "Nicholas Latifi",
+  "Nick Heidfeld",
+  "Nico Hülkenberg",
+  "Nico Rosberg",
+  "Nicola Larini",
+  "Nicolas Kiesa",
+  "Nigel Mansell",
+  "Niki Lauda",
+  "Nikita Mazepin",
+  "Nino Farina",
+  "Nino Vaccarella",
+  "Norberto Fontana",
+  "Noritake Takahara",
+  "Nyck de Vries",
+  "Oliver Bearman",
+  "Olivier Beretta",
+  "Olivier Gendebien",
+  "Olivier Grouillard",
+  "Olivier Panis",
+  "Olson",
+  "Onofre Marimón",
+  "Oscar Gálvez",
+  "Oscar Larrauri",
+  "Oscar Piastri",
+  "Osella",
+  "Oswald Karch",
+  "Otto Stuppacher",
+  "Ottorino Volonterio",
+  "Pablo Birger",
+  "Pacific",
+  "Paco Godia",
+  "Paddy Driver",
+  "Pankratz",
+  "Paolo Barilla",
+  "Parnelli",
+  "Pascal Fabre",
+  "Pascal Wehrlein",
+  "Pastor Maldonado",
+  "Pat Flaherty",
+  "Pat O'Connor",
+  "Patrick Depailler",
+  "Patrick Friesacher",
+  "Patrick Gaillard",
+  "Patrick Nève",
+  "Patrick Tambay",
+  "Paul Belmondo",
+  "Paul Emery",
+  "Paul England",
+  "Paul Frère",
+  "Paul Goldsmith",
+  "Paul Hawkins",
+  "Paul Pietsch",
+  "Paul Russo",
+  "Paul di Resta",
+  "Pedro Chaves",
+  "Pedro Diniz",
+  "Pedro Lamy",
+  "Pedro Rodríguez",
+  "Pedro de la Rosa",
+  "Penske",
+  "Perry McCarthy",
+  "Pete Lovely",
+  "Peter Arundell",
+  "Peter Ashdown",
+  "Peter Broeker",
+  "Peter Collins",
+  "Peter Gethin",
+  "Peter Hirt",
+  "Peter Monteverdi",
+  "Peter Revson",
+  "Peter Ryan",
+  "Peter Walker",
+  "Peter Westbury",
+  "Peter Whitehead",
+  "Peter de Klerk",
+  "Phil Cade",
+  "Phil Hill",
+  "Philip Fotheringham-Parker",
+  "Philippe Adams",
+  "Philippe Alliot",
+  "Philippe Streiff",
+  "Philippe Étancelin",
+  "Phillips",
+  "Piercarlo Ghinzani",
+  "Pierluigi Martini",
+  "Piero Carini",
+  "Piero Drogo",
+  "Piero Dusio",
+  "Piero Scotti",
+  "Piero Taruffi",
+  "Pierre Gasly",
+  "Pierre Levegh",
+  "Pierre-Henri Raphanel",
+  "Piers Courage",
+  "Pietro Fittipaldi",
+  "Politoys",
+  "Porsche",
+  "Prince Bira",
+  "Prost",
+  "Protos",
+  "RB F1 Team",
+  "Racing Point",
+  "Ralf Schumacher",
+  "Ralph Firman",
+  "Raul Boesel",
+  "Ray Crawford",
+  "Ray Reed",
+  "Raymond Sommer",
+  "Rebaque",
+  "Red Amick",
+  "Red Bull",
+  "Reg Parnell",
+  "Reine Wisell",
+  "Renato Pirocchi",
+  "Renault",
+  "Renzo Zorzi",
+  "René Arnoux",
+  "Ricardo Londoño",
+  "Ricardo Rodríguez",
+  "Ricardo Rosset",
+  "Ricardo Zonta",
+  "Ricardo Zunino",
+  "Riccardo Paletti",
+  "Riccardo Patrese",
+  "Richard Attwood",
+  "Richard Robarts",
+  "Richie Ginther",
+  "Rikky von Opel",
+  "Rio Haryanto",
+  "Rob Schroeder",
+  "Rob Slotemaker",
+  "Robert Doornbos",
+  "Robert Kubica",
+  "Robert La Caze",
+  "Robert Manzon",
+  "Robert O'Brien",
+  "Roberto Bonomi",
+  "Roberto Bussinello",
+  "Roberto Guerrero",
+  "Roberto Lippi",
+  "Roberto Merhi",
+  "Roberto Mieres",
+  "Roberto Moreno",
+  "Robin Montgomerie-Charrington",
+  "Robin Widdows",
+  "Rodger Ward",
+  "Rodney Nuckey",
+  "Roelof Wunderink",
+  "Roger Laurent",
+  "Roger Loyer",
+  "Roger Penske",
+  "Roger Williamson",
+  "Roland Ratzenberger",
+  "Rolf Stommelen",
+  "Romain Grosjean",
+  "Ron Flockhart",
+  "Ronnie Bucknum",
+  "Ronnie Peterson",
+  "Roy Salvadori",
+  "Rubens Barrichello",
+  "Rudi Fischer",
+  "Rudolf Krause",
+  "Rudolf Schoeller",
+  "Rupert Keegan",
+  "Sakon Yamamoto",
+  "Sam Hanks",
+  "Sam Posey",
+  "Sam Tingle",
+  "Satoru Nakajima",
+  "Sauber",
+  "Scarab",
+  "Schroeder",
+  "Scirocco",
+  "Scott Speed",
+  "Sebastian Vettel",
+  "Sergey Sirotkin",
+  "Sergio Mantovani",
+  "Sergio Pérez",
+  "Shadow",
+  "Shadow-Ford",
+  "Shadow-Matra",
+  "Shannon",
+  "Sherman",
+  "Shinji Nakano",
+  "Shorty Templeman",
+  "Siegfried Stohr",
+  "Silvio Moser",
+  "Simca",
+  "Simtek",
+  "Skip Barber",
+  "Slim Borgudd",
+  "Snowberger",
+  "Spirit",
+  "Spyker",
+  "Spyker MF1",
+  "Stebro",
+  "Stefan Bellof",
+  "Stefan Johansson",
+  "Stefano Modena",
+  "Stephen South",
+  "Stevens",
+  "Stewart",
+  "Stirling Moss",
+  "Stoffel Vandoorne",
+  "Stuart Lewis-Evans",
+  "Stéphane Sarrazin",
+  "Super Aguri",
+  "Surtees",
+  "Sutton",
+  "Syd van der Vyver",
+  "Sébastien Bourdais",
+  "Sébastien Buemi",
+  "Taki Inoue",
+  "Takuma Sato",
+  "Talbot-Lago",
+  "Tarso Marques",
+  "Team Lotus",
+  "Tec-Mec",
+  "Tecno",
+  "Ted Whiteaway",
+  "Teddy Pilette",
+  "Teo Fabi",
+  "Theo Fitzau",
+  "Theo Helfrich",
+  "Theodore",
+  "Thierry Boutsen",
+  "Thomas Monarch",
+  "Tiago Monteiro",
+  "Tiff Needell",
+  "Tim Parnell",
+  "Tim Schenken",
+  "Timmy Mayer",
+  "Timo Glock",
+  "Token",
+  "Toleman",
+  "Tom Belsø",
+  "Tom Bridger",
+  "Tom Jones",
+  "Tom Pryce",
+  "Tommy Byrne",
+  "Tomáš Enge",
+  "Toni Branca",
+  "Toni Ulmen",
+  "Tony Bettenhausen",
+  "Tony Brise",
+  "Tony Brooks",
+  "Tony Crook",
+  "Tony Gaze",
+  "Tony Maggs",
+  "Tony Marsh",
+  "Tony Rolt",
+  "Tony Settember",
+  "Tony Shelly",
+  "Tony Trimmer",
+  "Toranosuke Takagi",
+  "Toro Rosso",
+  "Torsten Palm",
+  "Toshio Suzuki",
+  "Toulo de Graffenried",
+  "Toyota",
+  "Travis Webb",
+  "Trevis",
+  "Trevor Blokdyk",
+  "Trevor Taylor",
+  "Trojan",
+  "Troy Ruttman",
+  "Turner",
+  "Tyrrell",
+  "Ukyo Katayama",
+  "Umberto Maglioli",
+  "Valtteri Bottas",
+  "Vanwall",
+  "Veritas",
+  "Vern Schuppan",
+  "Vic Elford",
+  "Vic Wilson",
+  "Vincenzo Sospiri",
+  "Virgin",
+  "Vitaly Petrov",
+  "Vitantonio Liuzzi",
+  "Vittorio Brambilla",
+  "Volker Weidler",
+  "Walt Ader",
+  "Walt Brown",
+  "Walt Faulkner",
+  "Walt Hansgen",
+  "Warwick Brown",
+  "Watson",
+  "Wayne Weiler",
+  "Wetteroth",
+  "Will Stevens",
+  "Willi Heeks",
+  "Williams",
+  "Willy Mairesse",
+  "Wilson Fittipaldi",
+  "Wolfgang Seidel",
+  "Wolfgang von Trips",
+  "Yannick Dalmas",
+  "Yuji Ide",
+  "Yuki Tsunoda",
+  "Yves Cabantous",
+  "Zakspeed",
+  "Zsolt Baumgartner",
+  "Élie Bayol",
+  "Éric Bernard",
+  "Érik Comas",
+  "Óscar González"
+ ],
+ "qa": [
+  {
+   "id": "Q01",
+   "group": "driver_performance",
+   "kind": "multi_entity",
+   "question": "How many races did Lewis Hamilton win at Silverstone before 2020?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 1,
+      "name": "Lewis Hamilton"
+     }
+    ],
+    "constructors": [],
+    "circuits": [
+     {
+      "circuitId": 9,
+      "name": "Silverstone Circuit"
+     }
+    ],
+    "races": [],
+    "year_from": null,
+    "year_to": 2019
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Lewis Hamilton",
+      "Race_Entries": 13,
+      "Starts": 13,
+      "Wins": 6,
+      "Podiums": 9,
+      "Points": 206.0,
+      "Avg_Finish": 3.46,
+      "Best_Finish": 1,
+      "Classified_Finishes": 13,
+      "First_Year": 2007,
+      "Last_Year": 2019
+     }
+    ]
+   },
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lewis Hamilton; Race Entries: 13; Starts: 13; Wins: 6; Podiums: 9; Points: 206.0; Avg Finish: 3.46; Best Finish: 1; Classified Finishes: 13; First Year: 2007; Last Year: 2019",
+   "answer_must_contain": [
+    "Wins"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q02",
+   "group": "driver_performance",
+   "kind": "standard",
+   "question": "How many points did Charles Leclerc collect in the 2022 season?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 844,
+      "name": "Charles Leclerc"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2022,
+    "year_to": 2022
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Charles Leclerc",
+      "Race_Entries": 22,
+      "Starts": 22,
+      "Wins": 3,
+      "Podiums": 11,
+      "Points": 291.0,
+      "Avg_Finish": 5.5,
+      "Best_Finish": 1,
+      "Classified_Finishes": 19,
+      "First_Year": 2022,
+      "Last_Year": 2022
+     }
+    ]
+   },
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Charles Leclerc; Race Entries: 22; Starts: 22; Wins: 3; Podiums: 11; Points: 291.0; Avg Finish: 5.5; Best Finish: 1; Classified Finishes: 19; First Year: 2022; Last Year: 2022",
+   "answer_must_contain": [
+    "Points"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q03",
+   "group": "driver_performance",
+   "kind": "standard",
+   "question": "Which driver scored the most podiums in 2016?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2016,
+    "year_to": 2016
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "season_driver_table",
+    "template_description": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).",
+    "scope_of_figures": "Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied. Top 10 rows only.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Lewis Hamilton",
+      "Points": 380.0,
+      "Wins": 10,
+      "Podiums": 17,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Nico Rosberg",
+      "Points": 385.0,
+      "Wins": 9,
+      "Podiums": 16,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Daniel Ricciardo",
+      "Points": 256.0,
+      "Wins": 1,
+      "Podiums": 8,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Sebastian Vettel",
+      "Points": 212.0,
+      "Wins": 0,
+      "Podiums": 7,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Points": 204.0,
+      "Wins": 1,
+      "Podiums": 7,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Kimi Räikkönen",
+      "Points": 186.0,
+      "Wins": 0,
+      "Podiums": 4,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Points": 101.0,
+      "Wins": 0,
+      "Podiums": 2,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Valtteri Bottas",
+      "Points": 85.0,
+      "Wins": 0,
+      "Podiums": 1,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Daniil Kvyat",
+      "Points": 25.0,
+      "Wins": 0,
+      "Podiums": 1,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Nico Hülkenberg",
+      "Points": 72.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "Race_Entries": 21
+     }
+    ]
+   },
+   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\nRace Entries: 21\n- Driver: Lewis Hamilton; Points: 380.0; Wins: 10; Podiums: 17\n- Driver: Nico Rosberg; Points: 385.0; Wins: 9; Podiums: 16\n- Driver: Daniel Ricciardo; Points: 256.0; Wins: 1; Podiums: 8\n- Driver: Sebastian Vettel; Points: 212.0; Wins: 0; Podiums: 7\n- Driver: Max Verstappen; Points: 204.0; Wins: 1; Podiums: 7\n- Driver: Kimi Räikkönen; Points: 186.0; Wins: 0; Podiums: 4\n- Driver: Sergio Pérez; Points: 101.0; Wins: 0; Podiums: 2\n- Driver: Valtteri Bottas; Points: 85.0; Wins: 0; Podiums: 1\n- Driver: Daniil Kvyat; Points: 25.0; Wins: 0; Podiums: 1\n- Driver: Nico Hülkenberg; Points: 72.0; Wins: 0; Podiums: 0",
+   "answer_must_contain": [
+    "Driver",
+    "Podiums"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q04a",
+   "group": "driver_performance",
+   "kind": "followup",
+   "question": "How many podiums did Lando Norris get in 2023?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 846,
+      "name": "Lando Norris"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2023,
+    "year_to": 2023
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Lando Norris",
+      "Race_Entries": 22,
+      "Starts": 22,
+      "Wins": 0,
+      "Podiums": 7,
+      "Points": 184.0,
+      "Avg_Finish": 8.0,
+      "Best_Finish": 2,
+      "Classified_Finishes": 21,
+      "First_Year": 2023,
+      "Last_Year": 2023
+     }
+    ]
+   },
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lando Norris; Race Entries: 22; Starts: 22; Wins: 0; Podiums: 7; Points: 184.0; Avg Finish: 8.0; Best Finish: 2; Classified Finishes: 21; First Year: 2023; Last Year: 2023",
+   "answer_must_contain": [
+    "Podiums"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q04b",
+   "group": "driver_performance",
+   "kind": "followup",
+   "question": "And in 2021?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 846,
+      "name": "Lando Norris"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2021,
+    "year_to": 2021
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Lando Norris",
+      "Race_Entries": 22,
+      "Starts": 22,
+      "Wins": 0,
+      "Podiums": 4,
+      "Points": 160.0,
+      "Avg_Finish": 7.0,
+      "Best_Finish": 2,
+      "Classified_Finishes": 21,
+      "First_Year": 2021,
+      "Last_Year": 2021
+     }
+    ]
+   },
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lando Norris; Race Entries: 22; Starts: 22; Wins: 0; Podiums: 4; Points: 160.0; Avg Finish: 7.0; Best Finish: 2; Classified Finishes: 21; First Year: 2021; Last Year: 2021",
+   "answer_must_contain": [
+    "Podiums"
+   ],
+   "note": "Follow-up: keeps the driver, replaces the season."
+  },
+  {
+   "id": "Q04c",
+   "group": "out_of_scope",
+   "kind": "followup",
+   "question": "What is the weather like in Cairo today?",
+   "intent": "out_of_scope",
+   "entities": {},
+   "status": "out_of_scope",
+   "message": "Sorry, I don't have the knowledge to answer that question.",
+   "context": {
+    "template": null,
+    "template_description": "",
+    "scope_of_figures": "",
+    "status": "out_of_scope",
+    "results": []
+   },
+   "direct_reading": "Sorry, I don't have the knowledge to answer that question.",
+   "answer_must_contain": [],
+   "note": "Out-of-domain inside a conversation: must not clear the cache."
+  },
+  {
+   "id": "Q04d",
+   "group": "driver_performance",
+   "kind": "followup_empty",
+   "question": "What about Piastri?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 857,
+      "name": "Oscar Piastri"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2021,
+    "year_to": 2021
+   },
+   "status": "empty",
+   "message": "The knowledge graph has no data for that question.",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "empty",
+    "results": []
+   },
+   "direct_reading": "The knowledge graph has no data for that question.",
+   "answer_must_contain": [],
+   "note": "Keeps season 2021 (cache survived the weather question) and replaces the driver. Piastri had no 2021 entries -> empty result."
+  },
+  {
+   "id": "Q04e",
+   "group": "driver_performance",
+   "kind": "followup",
+   "question": "How many points did he score in 2024?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 857,
+      "name": "Oscar Piastri"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2024,
+    "year_to": 2024
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Oscar Piastri",
+      "Race_Entries": 24,
+      "Starts": 24,
+      "Wins": 2,
+      "Podiums": 8,
+      "Points": 265.0,
+      "Avg_Finish": 5.13,
+      "Best_Finish": 1,
+      "Classified_Finishes": 24,
+      "First_Year": 2024,
+      "Last_Year": 2024
+     }
+    ]
+   },
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Oscar Piastri; Race Entries: 24; Starts: 24; Wins: 2; Podiums: 8; Points: 265.0; Avg Finish: 5.13; Best Finish: 1; Classified Finishes: 24; First Year: 2024; Last Year: 2024",
+   "answer_must_contain": [
+    "Points"
+   ],
+   "note": "Pronoun reuses the cached driver (Piastri)."
+  },
+  {
+   "id": "Q05",
+   "group": "constructor_performance",
+   "kind": "standard",
+   "question": "What was the reliability record of Williams from 2014 to 2021?",
+   "intent": "constructor_performance",
+   "entities": {
+    "drivers": [],
+    "constructors": [
+     {
+      "constructorId": 3,
+      "name": "Williams"
+     }
+    ],
+    "circuits": [],
+    "races": [],
+    "year_from": 2014,
+    "year_to": 2021
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "constructor_stats",
+    "template_description": "A constructor's entries, wins, podiums, points and reliability over a year range.",
+    "scope_of_figures": "Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status \"Finished\" or \"+n Laps\", same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints). Constructor ids are compared exactly, so renamed teams (e.g. Renault → Alpine) are separate constructors.",
+    "status": "ok",
+    "results": [
+     {
+      "Constructor": "Williams",
+      "Races": 160,
+      "Entries": 320,
+      "Wins": 0,
+      "Podiums": 16,
+      "Points": 829.0,
+      "Classified": 266,
+      "Not_Classified": 54,
+      "Reliability": 0.831,
+      "First_Year": 2014,
+      "Last_Year": 2021
+     }
+    ]
+   },
+   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Williams; Races: 160; Entries: 320; Wins: 0; Podiums: 16; Points: 829.0; Classified: 266; Not Classified: 54; Reliability: 0.831; First Year: 2014; Last Year: 2021",
+   "answer_must_contain": [
+    "Reliability"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q06",
+   "group": "constructor_performance",
+   "kind": "standard",
+   "question": "How many Grand Prix wins did Ferrari take in 2019?",
+   "intent": "constructor_performance",
+   "entities": {
+    "drivers": [],
+    "constructors": [
+     {
+      "constructorId": 6,
+      "name": "Ferrari"
+     }
+    ],
+    "circuits": [],
+    "races": [],
+    "year_from": 2019,
+    "year_to": 2019
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "constructor_stats",
+    "template_description": "A constructor's entries, wins, podiums, points and reliability over a year range.",
+    "scope_of_figures": "Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status \"Finished\" or \"+n Laps\", same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints). Constructor ids are compared exactly, so renamed teams (e.g. Renault → Alpine) are separate constructors.",
+    "status": "ok",
+    "results": [
+     {
+      "Constructor": "Ferrari",
+      "Races": 21,
+      "Entries": 42,
+      "Wins": 3,
+      "Podiums": 19,
+      "Points": 504.0,
+      "Classified": 36,
+      "Not_Classified": 6,
+      "Reliability": 0.857,
+      "First_Year": 2019,
+      "Last_Year": 2019
+     }
+    ]
+   },
+   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Ferrari; Races: 21; Entries: 42; Wins: 3; Podiums: 19; Points: 504.0; Classified: 36; Not Classified: 6; Reliability: 0.857; First Year: 2019; Last Year: 2019",
+   "answer_must_contain": [
+    "Wins"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q07",
+   "group": "constructor_performance",
+   "kind": "standard",
+   "question": "Which constructor retired the most cars in 2022?",
+   "intent": "constructor_performance",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2022,
+    "year_to": 2022
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "constructor_table",
+    "template_description": "Constructors ranked by points, wins, reliability or number of non-classified entries over a year range.",
+    "scope_of_figures": "Same definitions as constructor_stats. Only constructors with at least the minimum number of entries are listed; top 12 rows only.",
+    "status": "ok",
+    "results": [
+     {
+      "Constructor": "Alfa Romeo",
+      "Entries": 44,
+      "Points": 53.0,
+      "Wins": 0,
+      "Classified": 33,
+      "Not_Classified": 11,
+      "Reliability": 0.75
+     },
+     {
+      "Constructor": "Williams",
+      "Entries": 44,
+      "Points": 8.0,
+      "Wins": 0,
+      "Classified": 34,
+      "Not_Classified": 10,
+      "Reliability": 0.773
+     },
+     {
+      "Constructor": "Ferrari",
+      "Entries": 44,
+      "Points": 519.0,
+      "Wins": 4,
+      "Classified": 35,
+      "Not_Classified": 9,
+      "Reliability": 0.795
+     },
+     {
+      "Constructor": "AlphaTauri",
+      "Entries": 44,
+      "Points": 35.0,
+      "Wins": 0,
+      "Classified": 35,
+      "Not_Classified": 9,
+      "Reliability": 0.795
+     },
+     {
+      "Constructor": "Alpine F1 Team",
+      "Entries": 44,
+      "Points": 170.0,
+      "Wins": 0,
+      "Classified": 36,
+      "Not_Classified": 8,
+      "Reliability": 0.818
+     },
+     {
+      "Constructor": "Haas F1 Team",
+      "Entries": 44,
+      "Points": 33.0,
+      "Wins": 0,
+      "Classified": 36,
+      "Not_Classified": 8,
+      "Reliability": 0.818
+     },
+     {
+      "Constructor": "Aston Martin",
+      "Entries": 44,
+      "Points": 55.0,
+      "Wins": 0,
+      "Classified": 38,
+      "Not_Classified": 6,
+      "Reliability": 0.864
+     },
+     {
+      "Constructor": "Red Bull",
+      "Entries": 44,
+      "Points": 724.0,
+      "Wins": 17,
+      "Classified": 39,
+      "Not_Classified": 5,
+      "Reliability": 0.886
+     },
+     {
+      "Constructor": "McLaren",
+      "Entries": 44,
+      "Points": 150.0,
+      "Wins": 0,
+      "Classified": 39,
+      "Not_Classified": 5,
+      "Reliability": 0.886
+     },
+     {
+      "Constructor": "Mercedes",
+      "Entries": 44,
+      "Points": 495.0,
+      "Wins": 1,
+      "Classified": 41,
+      "Not_Classified": 3,
+      "Reliability": 0.932
+     }
+    ]
+   },
+   "direct_reading": "Constructors ranked by points, wins, reliability or number of non-classified entries over a year range.\nEntries: 44\n- Constructor: Alfa Romeo; Points: 53.0; Wins: 0; Classified: 33; Not Classified: 11; Reliability: 0.75\n- Constructor: Williams; Points: 8.0; Wins: 0; Classified: 34; Not Classified: 10; Reliability: 0.773\n- Constructor: Ferrari; Points: 519.0; Wins: 4; Classified: 35; Not Classified: 9; Reliability: 0.795\n- Constructor: AlphaTauri; Points: 35.0; Wins: 0; Classified: 35; Not Classified: 9; Reliability: 0.795\n- Constructor: Alpine F1 Team; Points: 170.0; Wins: 0; Classified: 36; Not Classified: 8; Reliability: 0.818\n- Constructor: Haas F1 Team; Points: 33.0; Wins: 0; Classified: 36; Not Classified: 8; Reliability: 0.818\n- Constructor: Aston Martin; Points: 55.0; Wins: 0; Classified: 38; Not Classified: 6; Reliability: 0.864\n- Constructor: Red Bull; Points: 724.0; Wins: 17; Classified: 39; Not Classified: 5; Reliability: 0.886\n- Constructor: McLaren; Points: 150.0; Wins: 0; Classified: 39; Not Classified: 5; Reliability: 0.886\n- Constructor: Mercedes; Points: 495.0; Wins: 1; Classified: 41; Not Classified: 3; Reliability: 0.932",
+   "answer_must_contain": [
+    "Constructor"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q08",
+   "group": "constructor_performance",
+   "kind": "alias",
+   "question": "Points scored by redbull in 2021?",
+   "intent": "constructor_performance",
+   "entities": {
+    "drivers": [],
+    "constructors": [
+     {
+      "constructorId": 9,
+      "name": "Red Bull"
+     }
+    ],
+    "circuits": [],
+    "races": [],
+    "year_from": 2021,
+    "year_to": 2021
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "constructor_stats",
+    "template_description": "A constructor's entries, wins, podiums, points and reliability over a year range.",
+    "scope_of_figures": "Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status \"Finished\" or \"+n Laps\", same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints). Constructor ids are compared exactly, so renamed teams (e.g. Renault → Alpine) are separate constructors.",
+    "status": "ok",
+    "results": [
+     {
+      "Constructor": "Red Bull",
+      "Races": 22,
+      "Entries": 44,
+      "Wins": 11,
+      "Podiums": 23,
+      "Points": 578.5,
+      "Classified": 38,
+      "Not_Classified": 6,
+      "Reliability": 0.864,
+      "First_Year": 2021,
+      "Last_Year": 2021
+     }
+    ]
+   },
+   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Red Bull; Races: 22; Entries: 44; Wins: 11; Podiums: 23; Points: 578.5; Classified: 38; Not Classified: 6; Reliability: 0.864; First Year: 2021; Last Year: 2021",
+   "answer_must_contain": [
+    "Points"
+   ],
+   "note": "Compact alias \"redbull\"."
+  },
+  {
+   "id": "Q09",
+   "group": "head_to_head",
+   "kind": "multi_entity",
+   "question": "Between Lando Norris and Daniel Ricciardo at McLaren, who finished in front more often?",
+   "intent": "head_to_head",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 846,
+      "name": "Lando Norris"
+     },
+     {
+      "driverId": 817,
+      "name": "Daniel Ricciardo"
+     }
+    ],
+    "constructors": [
+     {
+      "constructorId": 1,
+      "name": "McLaren"
+     }
+    ],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "h2h_teammates",
+    "template_description": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.",
+    "scope_of_figures": "Only races where both drivers drove for the same constructor. \"Ahead\" compares positionOrder, so it also counts races where one or both retired. If a driver had two results in one race (old shared drives), their best positionOrder is used. The last row is the total over all shared teams.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver_A": "Lando Norris",
+      "Driver_B": "Daniel Ricciardo",
+      "Constructor": "McLaren",
+      "Shared_Races": 44,
+      "Driver_A_Ahead": 32,
+      "Driver_B_Ahead": 12,
+      "First_Year": 2021,
+      "Last_Year": 2022
+     },
+     {
+      "Driver_A": "Lando Norris",
+      "Driver_B": "Daniel Ricciardo",
+      "Constructor": "ALL SHARED TEAMS (total)",
+      "Shared_Races": 44,
+      "Driver_A_Ahead": 32,
+      "Driver_B_Ahead": 12,
+      "First_Year": 2021,
+      "Last_Year": 2022
+     }
+    ]
+   },
+   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Lando Norris; Driver B: Daniel Ricciardo; Shared Races: 44; Driver A Ahead: 32; Driver B Ahead: 12; First Year: 2021; Last Year: 2022\n- Constructor: McLaren\n- Constructor: ALL SHARED TEAMS (total)",
+   "answer_must_contain": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q10",
+   "group": "head_to_head",
+   "kind": "multi_entity",
+   "question": "Lewis Hamilton vs Nico Rosberg as Mercedes teammates: who came out on top?",
+   "intent": "head_to_head",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 1,
+      "name": "Lewis Hamilton"
+     },
+     {
+      "driverId": 3,
+      "name": "Nico Rosberg"
+     }
+    ],
+    "constructors": [
+     {
+      "constructorId": 131,
+      "name": "Mercedes"
+     }
+    ],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "h2h_teammates",
+    "template_description": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.",
+    "scope_of_figures": "Only races where both drivers drove for the same constructor. \"Ahead\" compares positionOrder, so it also counts races where one or both retired. If a driver had two results in one race (old shared drives), their best positionOrder is used. The last row is the total over all shared teams.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver_A": "Lewis Hamilton",
+      "Driver_B": "Nico Rosberg",
+      "Constructor": "Mercedes",
+      "Shared_Races": 78,
+      "Driver_A_Ahead": 45,
+      "Driver_B_Ahead": 33,
+      "First_Year": 2013,
+      "Last_Year": 2016
+     },
+     {
+      "Driver_A": "Lewis Hamilton",
+      "Driver_B": "Nico Rosberg",
+      "Constructor": "ALL SHARED TEAMS (total)",
+      "Shared_Races": 78,
+      "Driver_A_Ahead": 45,
+      "Driver_B_Ahead": 33,
+      "First_Year": 2013,
+      "Last_Year": 2016
+     }
+    ]
+   },
+   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Lewis Hamilton; Driver B: Nico Rosberg; Shared Races: 78; Driver A Ahead: 45; Driver B Ahead: 33; First Year: 2013; Last Year: 2016\n- Constructor: Mercedes\n- Constructor: ALL SHARED TEAMS (total)",
+   "answer_must_contain": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q11",
+   "group": "head_to_head",
+   "kind": "fallback",
+   "question": "Who beat whom more often in the races they both entered, Hamilton or Max Verstappen?",
+   "intent": "head_to_head",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 1,
+      "name": "Lewis Hamilton"
+     },
+     {
+      "driverId": 830,
+      "name": "Max Verstappen"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "h2h_all_races",
+    "template_description": "Two drivers compared in every race both entered, whatever their teams.",
+    "scope_of_figures": "The two drivers were never teammates in the requested period, so this compares every race both of them entered, in any team. \"Ahead\" compares positionOrder.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver_A": "Lewis Hamilton",
+      "Driver_B": "Max Verstappen",
+      "Shared_Races": 208,
+      "Driver_A_Ahead": 124,
+      "Driver_B_Ahead": 84,
+      "First_Year": 2015,
+      "Last_Year": 2024
+     }
+    ]
+   },
+   "direct_reading": "Two drivers compared in every race both entered, whatever their teams.\n- Driver A: Lewis Hamilton; Driver B: Max Verstappen; Shared Races: 208; Driver A Ahead: 124; Driver B Ahead: 84; First Year: 2015; Last Year: 2024",
+   "answer_must_contain": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "note": "Never teammates: teammate template is empty and falls back to all shared races."
+  },
+  {
+   "id": "Q12",
+   "group": "head_to_head",
+   "kind": "multi_entity",
+   "question": "Compare Sebastian Vettel and Mark Webber at Red Bull between 2010 and 2013.",
+   "intent": "head_to_head",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 20,
+      "name": "Sebastian Vettel"
+     },
+     {
+      "driverId": 17,
+      "name": "Mark Webber"
+     }
+    ],
+    "constructors": [
+     {
+      "constructorId": 9,
+      "name": "Red Bull"
+     }
+    ],
+    "circuits": [],
+    "races": [],
+    "year_from": 2010,
+    "year_to": 2013
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "h2h_teammates",
+    "template_description": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.",
+    "scope_of_figures": "Only races where both drivers drove for the same constructor. \"Ahead\" compares positionOrder, so it also counts races where one or both retired. If a driver had two results in one race (old shared drives), their best positionOrder is used. The last row is the total over all shared teams.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver_A": "Sebastian Vettel",
+      "Driver_B": "Mark Webber",
+      "Constructor": "Red Bull",
+      "Shared_Races": 77,
+      "Driver_A_Ahead": 59,
+      "Driver_B_Ahead": 18,
+      "First_Year": 2010,
+      "Last_Year": 2013
+     },
+     {
+      "Driver_A": "Sebastian Vettel",
+      "Driver_B": "Mark Webber",
+      "Constructor": "ALL SHARED TEAMS (total)",
+      "Shared_Races": 77,
+      "Driver_A_Ahead": 59,
+      "Driver_B_Ahead": 18,
+      "First_Year": 2010,
+      "Last_Year": 2013
+     }
+    ]
+   },
+   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Sebastian Vettel; Driver B: Mark Webber; Shared Races: 77; Driver A Ahead: 59; Driver B Ahead: 18; First Year: 2010; Last Year: 2013\n- Constructor: Red Bull\n- Constructor: ALL SHARED TEAMS (total)",
+   "answer_must_contain": [
+    "Driver_A_Ahead"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q13",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "question": "Who won the 2019 German Grand Prix?",
+   "intent": "race_circuit_facts",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "German Grand Prix"
+    ],
+    "year_from": 2019,
+    "year_to": 2019
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "race_podium",
+    "template_description": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.",
+    "scope_of_figures": "Podium = classified positions 1–3 of the Grand Prix (sprints excluded). In the 1950s a shared drive can put two drivers on the same position.",
+    "status": "ok",
+    "results": [
+     {
+      "Race": "German Grand Prix",
+      "Year": 2019,
+      "Date": "2019-07-28",
+      "Circuit": "Hockenheimring",
+      "Position": 1,
+      "Driver": "Max Verstappen",
+      "Constructor": "Red Bull",
+      "Grid": 2,
+      "Points": 26.0,
+      "Status": "Finished"
+     },
+     {
+      "Race": "German Grand Prix",
+      "Year": 2019,
+      "Date": "2019-07-28",
+      "Circuit": "Hockenheimring",
+      "Position": 2,
+      "Driver": "Sebastian Vettel",
+      "Constructor": "Ferrari",
+      "Grid": 20,
+      "Points": 18.0,
+      "Status": "Finished"
+     },
+     {
+      "Race": "German Grand Prix",
+      "Year": 2019,
+      "Date": "2019-07-28",
+      "Circuit": "Hockenheimring",
+      "Position": 3,
+      "Driver": "Daniil Kvyat",
+      "Constructor": "Toro Rosso",
+      "Grid": 14,
+      "Points": 15.0,
+      "Status": "Finished"
+     }
+    ]
+   },
+   "direct_reading": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.\nRace: German Grand Prix; Year: 2019; Date: 2019-07-28; Circuit: Hockenheimring; Status: Finished\n- Position: 1; Driver: Max Verstappen; Constructor: Red Bull; Grid: 2; Points: 26.0\n- Position: 2; Driver: Sebastian Vettel; Constructor: Ferrari; Grid: 20; Points: 18.0\n- Position: 3; Driver: Daniil Kvyat; Constructor: Toro Rosso; Grid: 14; Points: 15.0",
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q14",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "question": "Who finished on the podium of the 2008 Brazilian Grand Prix?",
+   "intent": "race_circuit_facts",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Brazilian Grand Prix"
+    ],
+    "year_from": 2008,
+    "year_to": 2008
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "race_podium",
+    "template_description": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.",
+    "scope_of_figures": "Podium = classified positions 1–3 of the Grand Prix (sprints excluded). In the 1950s a shared drive can put two drivers on the same position.",
+    "status": "ok",
+    "results": [
+     {
+      "Race": "Brazilian Grand Prix",
+      "Year": 2008,
+      "Date": "2008-11-02",
+      "Circuit": "Autódromo José Carlos Pace",
+      "Position": 1,
+      "Driver": "Felipe Massa",
+      "Constructor": "Ferrari",
+      "Grid": 1,
+      "Points": 10.0,
+      "Status": "Finished"
+     },
+     {
+      "Race": "Brazilian Grand Prix",
+      "Year": 2008,
+      "Date": "2008-11-02",
+      "Circuit": "Autódromo José Carlos Pace",
+      "Position": 2,
+      "Driver": "Fernando Alonso",
+      "Constructor": "Renault",
+      "Grid": 6,
+      "Points": 8.0,
+      "Status": "Finished"
+     },
+     {
+      "Race": "Brazilian Grand Prix",
+      "Year": 2008,
+      "Date": "2008-11-02",
+      "Circuit": "Autódromo José Carlos Pace",
+      "Position": 3,
+      "Driver": "Kimi Räikkönen",
+      "Constructor": "Ferrari",
+      "Grid": 3,
+      "Points": 6.0,
+      "Status": "Finished"
+     }
+    ]
+   },
+   "direct_reading": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.\nRace: Brazilian Grand Prix; Year: 2008; Date: 2008-11-02; Circuit: Autódromo José Carlos Pace; Status: Finished\n- Position: 1; Driver: Felipe Massa; Constructor: Ferrari; Grid: 1; Points: 10.0\n- Position: 2; Driver: Fernando Alonso; Constructor: Renault; Grid: 6; Points: 8.0\n- Position: 3; Driver: Kimi Räikkönen; Constructor: Ferrari; Grid: 3; Points: 6.0",
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q15",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "question": "How many Grands Prix have been held at Imola?",
+   "intent": "race_circuit_facts",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [
+     {
+      "circuitId": 21,
+      "name": "Autodromo Enzo e Dino Ferrari"
+     }
+    ],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "circuit_facts",
+    "template_description": "Location of a circuit and the Grands Prix held there.",
+    "scope_of_figures": "Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years. Location and country are as stored on the Circuit node. The trace draws the 10 most recent races.",
+    "status": "ok",
+    "results": [
+     {
+      "Circuit": "Autodromo Enzo e Dino Ferrari",
+      "Location": "Imola",
+      "Country": "Italy",
+      "Latitude": 44.3439,
+      "Longitude": 11.7167,
+      "Races_Held": 31,
+      "First_Year": 1980,
+      "Last_Year": 2024,
+      "Grand_Prix_Names": [
+       "Italian Grand Prix",
+       "San Marino Grand Prix",
+       "Emilia Romagna Grand Prix"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "Location of a circuit and the Grands Prix held there.\n- Circuit: Autodromo Enzo e Dino Ferrari; Location: Imola; Country: Italy; Latitude: 44.3439; Longitude: 11.7167; Races Held: 31; First Year: 1980; Last Year: 2024; Grand Prix Names: Italian Grand Prix, San Marino Grand Prix, Emilia Romagna Grand Prix",
+   "answer_must_contain": [
+    "Races_Held"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q16",
+   "group": "race_circuit_facts",
+   "kind": "standard",
+   "question": "Where is the Suzuka circuit located?",
+   "intent": "race_circuit_facts",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [
+     {
+      "circuitId": 22,
+      "name": "Suzuka Circuit"
+     }
+    ],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "circuit_facts",
+    "template_description": "Location of a circuit and the Grands Prix held there.",
+    "scope_of_figures": "Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years. Location and country are as stored on the Circuit node. The trace draws the 10 most recent races.",
+    "status": "ok",
+    "results": [
+     {
+      "Circuit": "Suzuka Circuit",
+      "Location": "Suzuka",
+      "Country": "Japan",
+      "Latitude": 34.8431,
+      "Longitude": 136.541,
+      "Races_Held": 34,
+      "First_Year": 1987,
+      "Last_Year": 2024,
+      "Grand_Prix_Names": [
+       "Japanese Grand Prix"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "Location of a circuit and the Grands Prix held there.\n- Circuit: Suzuka Circuit; Location: Suzuka; Country: Japan; Latitude: 34.8431; Longitude: 136.541; Races Held: 34; First Year: 1987; Last Year: 2024; Grand Prix Names: Japanese Grand Prix",
+   "answer_must_contain": [
+    "Location",
+    "Country"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q17",
+   "group": "qualifying_grid",
+   "kind": "standard",
+   "question": "Who qualified on pole for the 2022 Monaco Grand Prix?",
+   "intent": "qualifying_grid",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Monaco Grand Prix"
+    ],
+    "year_from": 2022,
+    "year_to": 2022
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "race_qualifying",
+    "template_description": "Qualifying order of a race (pole and front positions), or one driver in it.",
+    "scope_of_figures": "Qualifying sessions are in the graph from 1994 (complete from 2003). Pole = qualifying position 1; the starting grid can differ because of penalties. Q2/Q3 exist only from 2006.",
+    "status": "ok",
+    "results": [
+     {
+      "Race": "Monaco Grand Prix",
+      "Year": 2022,
+      "Qualifying_Position": 1,
+      "Driver": "Charles Leclerc",
+      "Constructor": "Ferrari",
+      "Q1": "1:12.569",
+      "Q2": "1:11.864",
+      "Q3": "1:11.376"
+     },
+     {
+      "Race": "Monaco Grand Prix",
+      "Year": 2022,
+      "Qualifying_Position": 2,
+      "Driver": "Carlos Sainz",
+      "Constructor": "Ferrari",
+      "Q1": "1:12.616",
+      "Q2": "1:12.074",
+      "Q3": "1:11.601"
+     },
+     {
+      "Race": "Monaco Grand Prix",
+      "Year": 2022,
+      "Qualifying_Position": 3,
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Q1": "1:13.004",
+      "Q2": "1:11.954",
+      "Q3": "1:11.629"
+     }
+    ]
+   },
+   "direct_reading": "Qualifying order of a race (pole and front positions), or one driver in it.\nRace: Monaco Grand Prix; Year: 2022\n- Qualifying Position: 1; Driver: Charles Leclerc; Constructor: Ferrari; Q1: 1:12.569; Q2: 1:11.864; Q3: 1:11.376\n- Qualifying Position: 2; Driver: Carlos Sainz; Constructor: Ferrari; Q1: 1:12.616; Q2: 1:12.074; Q3: 1:11.601\n- Qualifying Position: 3; Driver: Sergio Pérez; Constructor: Red Bull; Q1: 1:13.004; Q2: 1:11.954; Q3: 1:11.629",
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q18",
+   "group": "qualifying_grid",
+   "kind": "multi_entity",
+   "question": "Which driver gained the most places from the grid at Monza in 2021?",
+   "intent": "qualifying_grid",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [
+     {
+      "circuitId": 14,
+      "name": "Autodromo Nazionale di Monza"
+     }
+    ],
+    "races": [],
+    "year_from": 2021,
+    "year_to": 2021
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "grid_gains",
+    "template_description": "Biggest gains from starting grid to finishing position, for a race, circuit, season or driver.",
+    "scope_of_figures": "Places gained = grid position − classified finishing position. Pit-lane starts (grid 0) and non-classified finishers are excluded. Top 5 rows only.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Valtteri Bottas",
+      "Constructor": "Mercedes",
+      "Race": "Italian Grand Prix",
+      "Year": 2021,
+      "Grid": 19,
+      "Finish": 3,
+      "Places_Gained": 16
+     },
+     {
+      "Driver": "George Russell",
+      "Constructor": "Williams",
+      "Race": "Italian Grand Prix",
+      "Year": 2021,
+      "Grid": 14,
+      "Finish": 9,
+      "Places_Gained": 5
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Constructor": "Red Bull",
+      "Race": "Italian Grand Prix",
+      "Year": 2021,
+      "Grid": 8,
+      "Finish": 5,
+      "Places_Gained": 3
+     },
+     {
+      "Driver": "Robert Kubica",
+      "Constructor": "Alfa Romeo",
+      "Race": "Italian Grand Prix",
+      "Year": 2021,
+      "Grid": 17,
+      "Finish": 14,
+      "Places_Gained": 3
+     },
+     {
+      "Driver": "Mick Schumacher",
+      "Constructor": "Haas F1 Team",
+      "Race": "Italian Grand Prix",
+      "Year": 2021,
+      "Grid": 18,
+      "Finish": 15,
+      "Places_Gained": 3
+     }
+    ]
+   },
+   "direct_reading": "Biggest gains from starting grid to finishing position, for a race, circuit, season or driver.\nRace: Italian Grand Prix; Year: 2021\n- Driver: Valtteri Bottas; Constructor: Mercedes; Grid: 19; Finish: 3; Places Gained: 16\n- Driver: George Russell; Constructor: Williams; Grid: 14; Finish: 9; Places Gained: 5\n- Driver: Sergio Pérez; Constructor: Red Bull; Grid: 8; Finish: 5; Places Gained: 3\n- Driver: Robert Kubica; Constructor: Alfa Romeo; Grid: 17; Finish: 14; Places Gained: 3\n- Driver: Mick Schumacher; Constructor: Haas F1 Team; Grid: 18; Finish: 15; Places Gained: 3",
+   "answer_must_contain": [
+    "Driver",
+    "Places_Gained"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q19",
+   "group": "qualifying_grid",
+   "kind": "standard",
+   "question": "How many Q3 appearances did Fernando Alonso make in 2018?",
+   "intent": "qualifying_grid",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 4,
+      "name": "Fernando Alonso"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2018,
+    "year_to": 2018
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_qualifying",
+    "template_description": "A driver's qualifying record: sessions, poles, front rows, Q3 appearances and average qualifying position, plus starts from grid 1 in race results.",
+    "scope_of_figures": "Poles, front rows, Q3 appearances and the average come from Qualifying nodes, which exist from 1994 (complete from 2003); Q3 exists only from 2006. Starts_From_Grid_1 comes from race results for all eras and can differ from poles because of grid penalties.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Fernando Alonso",
+      "Qualifying_Sessions": 21,
+      "Poles": 0,
+      "Front_Row_Qualifying": 0,
+      "Q3_Appearances": 2,
+      "Avg_Qualifying_Position": 13.38,
+      "Race_Entries": 21,
+      "Starts_From_Grid_1": 0
+     }
+    ]
+   },
+   "direct_reading": "A driver's qualifying record: sessions, poles, front rows, Q3 appearances and average qualifying position, plus starts from grid 1 in race results.\n- Driver: Fernando Alonso; Qualifying Sessions: 21; Poles: 0; Front Row Qualifying: 0; Q3 Appearances: 2; Avg Qualifying Position: 13.38; Race Entries: 21; Starts From Grid 1: 0",
+   "answer_must_contain": [
+    "Q3_Appearances"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q20",
+   "group": "qualifying_grid",
+   "kind": "fallback",
+   "question": "Who was on pole at the 1988 Monaco Grand Prix?",
+   "intent": "qualifying_grid",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Monaco Grand Prix"
+    ],
+    "year_from": 1988,
+    "year_to": 1988
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "race_starting_grid",
+    "template_description": "Front of the starting grid of a race (from race results), used when the race has no qualifying data.",
+    "scope_of_figures": "No qualifying session is stored for this race, so this is the starting grid from the race results (grid 1 = started first). Grid 0 means a pit-lane start.",
+    "status": "ok",
+    "results": [
+     {
+      "Race": "Monaco Grand Prix",
+      "Year": 1988,
+      "Grid_Position": 1,
+      "Driver": "Ayrton Senna",
+      "Constructor": "McLaren",
+      "Finish": 11
+     },
+     {
+      "Race": "Monaco Grand Prix",
+      "Year": 1988,
+      "Grid_Position": 2,
+      "Driver": "Alain Prost",
+      "Constructor": "McLaren",
+      "Finish": 1
+     },
+     {
+      "Race": "Monaco Grand Prix",
+      "Year": 1988,
+      "Grid_Position": 3,
+      "Driver": "Gerhard Berger",
+      "Constructor": "Ferrari",
+      "Finish": 2
+     }
+    ]
+   },
+   "direct_reading": "Front of the starting grid of a race (from race results), used when the race has no qualifying data.\nRace: Monaco Grand Prix; Year: 1988\n- Grid Position: 1; Driver: Ayrton Senna; Constructor: McLaren; Finish: 11\n- Grid Position: 2; Driver: Alain Prost; Constructor: McLaren; Finish: 1\n- Grid Position: 3; Driver: Gerhard Berger; Constructor: Ferrari; Finish: 2",
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": "No qualifying data before 1994: falls back to the starting grid from results."
+  },
+  {
+   "id": "Q21",
+   "group": "pit_stops",
+   "kind": "standard",
+   "question": "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+   "intent": "pit_stops",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Qatar Grand Prix"
+    ],
+    "year_from": 2023,
+    "year_to": 2023
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "pit_extremes",
+    "template_description": "Fastest (or slowest) pit stops of a race, circuit or season.",
+    "scope_of_figures": "Pit-stop data covers 2011–2024. Duration is the time from pit entry to pit exit (whole pit-lane time), not the stationary tyre change. Very long \"stops\" can be red-flag periods. Top 5 rows only.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Oscar Piastri",
+      "Race": "Qatar Grand Prix",
+      "Year": 2023,
+      "Stop_Number": 3,
+      "Lap": 43,
+      "Duration": "27.489",
+      "Duration_Seconds": 27.489
+     },
+     {
+      "Driver": "Charles Leclerc",
+      "Race": "Qatar Grand Prix",
+      "Year": 2023,
+      "Stop_Number": 3,
+      "Lap": 43,
+      "Duration": "27.513",
+      "Duration_Seconds": 27.513
+     },
+     {
+      "Driver": "Yuki Tsunoda",
+      "Race": "Qatar Grand Prix",
+      "Year": 2023,
+      "Stop_Number": 2,
+      "Lap": 22,
+      "Duration": "27.596",
+      "Duration_Seconds": 27.596
+     },
+     {
+      "Driver": "Lando Norris",
+      "Race": "Qatar Grand Prix",
+      "Year": 2023,
+      "Stop_Number": 2,
+      "Lap": 27,
+      "Duration": "27.611",
+      "Duration_Seconds": 27.611
+     },
+     {
+      "Driver": "Lando Norris",
+      "Race": "Qatar Grand Prix",
+      "Year": 2023,
+      "Stop_Number": 3,
+      "Lap": 44,
+      "Duration": "27.677",
+      "Duration_Seconds": 27.677
+     }
+    ]
+   },
+   "direct_reading": "Fastest (or slowest) pit stops of a race, circuit or season.\nRace: Qatar Grand Prix; Year: 2023\n- Driver: Oscar Piastri; Stop Number: 3; Lap: 43; Duration: 27.489; Duration Seconds: 27.489\n- Driver: Charles Leclerc; Stop Number: 3; Lap: 43; Duration: 27.513; Duration Seconds: 27.513\n- Driver: Yuki Tsunoda; Stop Number: 2; Lap: 22; Duration: 27.596; Duration Seconds: 27.596\n- Driver: Lando Norris; Stop Number: 2; Lap: 27; Duration: 27.611; Duration Seconds: 27.611\n- Driver: Lando Norris; Stop Number: 3; Lap: 44; Duration: 27.677; Duration Seconds: 27.677",
+   "answer_must_contain": [
+    "Driver",
+    "Duration"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q22",
+   "group": "pit_stops",
+   "kind": "multi_entity",
+   "question": "How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?",
+   "intent": "pit_stops",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 830,
+      "name": "Max Verstappen"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Dutch Grand Prix"
+    ],
+    "year_from": 2022,
+    "year_to": 2022
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "pit_driver_race",
+    "template_description": "Every pit stop a driver made in one race.",
+    "scope_of_figures": "Pit-stop data covers 2011–2024. Duration is pit-lane time (entry to exit).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Max Verstappen",
+      "Race": "Dutch Grand Prix",
+      "Year": 2022,
+      "Total_Stops_In_Race": 4,
+      "Stop_Number": 1,
+      "Lap": 18,
+      "Duration": "19.634"
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Race": "Dutch Grand Prix",
+      "Year": 2022,
+      "Total_Stops_In_Race": 4,
+      "Stop_Number": 2,
+      "Lap": 48,
+      "Duration": "19.610"
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Race": "Dutch Grand Prix",
+      "Year": 2022,
+      "Total_Stops_In_Race": 4,
+      "Stop_Number": 3,
+      "Lap": 56,
+      "Duration": "19.655"
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Race": "Dutch Grand Prix",
+      "Year": 2022,
+      "Total_Stops_In_Race": 4,
+      "Stop_Number": 4,
+      "Lap": 57,
+      "Duration": "14.113"
+     }
+    ]
+   },
+   "direct_reading": "Every pit stop a driver made in one race.\nDriver: Max Verstappen; Race: Dutch Grand Prix; Year: 2022; Total Stops In Race: 4\n- Stop Number: 1; Lap: 18; Duration: 19.634\n- Stop Number: 2; Lap: 48; Duration: 19.610\n- Stop Number: 3; Lap: 56; Duration: 19.655\n- Stop Number: 4; Lap: 57; Duration: 14.113",
+   "answer_must_contain": [
+    "Total_Stops_In_Race"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q23",
+   "group": "pit_stops",
+   "kind": "standard",
+   "question": "On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?",
+   "intent": "pit_stops",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Bahrain Grand Prix"
+    ],
+    "year_from": 2021,
+    "year_to": 2021
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "pit_average",
+    "template_description": "Average number of pit stops per driver for a race, circuit or season (optionally for one driver).",
+    "scope_of_figures": "Pit-stop data covers 2011–2024. The average is over drivers who made at least one stop in a race (drivers with zero stops have no PitStop nodes). Red-flag tyre changes can be recorded as stops.",
+    "status": "ok",
+    "results": [
+     {
+      "Races": 1,
+      "Driver_Race_Entries_With_Stops": 19,
+      "Total_Stops": 40,
+      "Avg_Stops_Per_Driver": 2.11,
+      "Max_Stops_By_One_Driver": 3
+     }
+    ]
+   },
+   "direct_reading": "Average number of pit stops per driver for a race, circuit or season (optionally for one driver).\n- Races: 1; Driver Race Entries With Stops: 19; Total Stops: 40; Avg Stops Per Driver: 2.11; Max Stops By One Driver: 3",
+   "answer_must_contain": [
+    "Avg_Stops_Per_Driver"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q24",
+   "group": "pit_stops",
+   "kind": "empty",
+   "question": "What was the quickest pit stop at the 2005 Monaco Grand Prix?",
+   "intent": "pit_stops",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [
+     "Monaco Grand Prix"
+    ],
+    "year_from": 2005,
+    "year_to": 2005
+   },
+   "status": "empty",
+   "message": "The knowledge graph has no data for that question.",
+   "context": {
+    "template": "pit_extremes",
+    "template_description": "Fastest (or slowest) pit stops of a race, circuit or season.",
+    "scope_of_figures": "Pit-stop data covers 2011–2024. Duration is the time from pit entry to pit exit (whole pit-lane time), not the stationary tyre change. Very long \"stops\" can be red-flag periods. Top 5 rows only.",
+    "status": "empty",
+    "results": []
+   },
+   "direct_reading": "The knowledge graph has no data for that question.",
+   "answer_must_contain": [],
+   "note": "Pit-stop data starts in 2011 -> \"no data\" message with the coverage hint."
+  },
+  {
+   "id": "Q25",
+   "group": "season_history",
+   "kind": "standard",
+   "question": "Which drivers switched teams between 2020 and 2021?",
+   "intent": "season_history",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2020,
+    "year_to": 2021
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "team_changes",
+    "template_description": "Drivers whose main team (primary constructor) changed between two seasons.",
+    "scope_of_figures": "Primary constructor = the constructor with the most race entries for the driver in that season (ties → lower constructorId), as in Milestone 2. Only drivers with entries in both seasons are compared; renamed teams with a new constructor id count as a change.",
+    "status": "ok",
+    "results": [
+     {
+      "Year_Before": 2020,
+      "Year_After": 2021,
+      "Drivers_In_Both_Seasons": 16,
+      "Drivers_Changed": 6,
+      "Driver": "Esteban Ocon",
+      "Team_Before": "Renault",
+      "Team_After": "Alpine F1 Team"
+     },
+     {
+      "Year_Before": 2020,
+      "Year_After": 2021,
+      "Drivers_In_Both_Seasons": 16,
+      "Drivers_Changed": 6,
+      "Driver": "Sergio Pérez",
+      "Team_Before": "Racing Point",
+      "Team_After": "Red Bull"
+     },
+     {
+      "Year_Before": 2020,
+      "Year_After": 2021,
+      "Drivers_In_Both_Seasons": 16,
+      "Drivers_Changed": 6,
+      "Driver": "Daniel Ricciardo",
+      "Team_Before": "Renault",
+      "Team_After": "McLaren"
+     },
+     {
+      "Year_Before": 2020,
+      "Year_After": 2021,
+      "Drivers_In_Both_Seasons": 16,
+      "Drivers_Changed": 6,
+      "Driver": "Carlos Sainz",
+      "Team_Before": "McLaren",
+      "Team_After": "Ferrari"
+     },
+     {
+      "Year_Before": 2020,
+      "Year_After": 2021,
+      "Drivers_In_Both_Seasons": 16,
+      "Drivers_Changed": 6,
+      "Driver": "Lance Stroll",
+      "Team_Before": "Racing Point",
+      "Team_After": "Aston Martin"
+     },
+     {
+      "Year_Before": 2020,
+      "Year_After": 2021,
+      "Drivers_In_Both_Seasons": 16,
+      "Drivers_Changed": 6,
+      "Driver": "Sebastian Vettel",
+      "Team_Before": "Ferrari",
+      "Team_After": "Aston Martin"
+     }
+    ]
+   },
+   "direct_reading": "Drivers whose main team (primary constructor) changed between two seasons.\nYear Before: 2020; Year After: 2021; Drivers In Both Seasons: 16; Drivers Changed: 6\n- Driver: Esteban Ocon; Team Before: Renault; Team After: Alpine F1 Team\n- Driver: Sergio Pérez; Team Before: Racing Point; Team After: Red Bull\n- Driver: Daniel Ricciardo; Team Before: Renault; Team After: McLaren\n- Driver: Carlos Sainz; Team Before: McLaren; Team After: Ferrari\n- Driver: Lance Stroll; Team Before: Racing Point; Team After: Aston Martin\n- Driver: Sebastian Vettel; Team Before: Ferrari; Team After: Aston Martin",
+   "answer_must_contain": [
+    "Drivers_Changed"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q26",
+   "group": "season_history",
+   "kind": "standard",
+   "question": "Who topped the points table in 2018?",
+   "intent": "season_history",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2018,
+    "year_to": 2018
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "season_driver_table",
+    "template_description": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).",
+    "scope_of_figures": "Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied. Top 10 rows only.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Lewis Hamilton",
+      "Points": 408.0,
+      "Wins": 11,
+      "Podiums": 17,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Sebastian Vettel",
+      "Points": 320.0,
+      "Wins": 5,
+      "Podiums": 12,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Kimi Räikkönen",
+      "Points": 251.0,
+      "Wins": 1,
+      "Podiums": 12,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Max Verstappen",
+      "Points": 249.0,
+      "Wins": 2,
+      "Podiums": 11,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Valtteri Bottas",
+      "Points": 247.0,
+      "Wins": 0,
+      "Podiums": 8,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Daniel Ricciardo",
+      "Points": 170.0,
+      "Wins": 2,
+      "Podiums": 2,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Nico Hülkenberg",
+      "Points": 69.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Sergio Pérez",
+      "Points": 62.0,
+      "Wins": 0,
+      "Podiums": 1,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Kevin Magnussen",
+      "Points": 56.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "Race_Entries": 21
+     },
+     {
+      "Driver": "Carlos Sainz",
+      "Points": 53.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "Race_Entries": 21
+     }
+    ]
+   },
+   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\nRace Entries: 21\n- Driver: Lewis Hamilton; Points: 408.0; Wins: 11; Podiums: 17\n- Driver: Sebastian Vettel; Points: 320.0; Wins: 5; Podiums: 12\n- Driver: Kimi Räikkönen; Points: 251.0; Wins: 1; Podiums: 12\n- Driver: Max Verstappen; Points: 249.0; Wins: 2; Podiums: 11\n- Driver: Valtteri Bottas; Points: 247.0; Wins: 0; Podiums: 8\n- Driver: Daniel Ricciardo; Points: 170.0; Wins: 2; Podiums: 2\n- Driver: Nico Hülkenberg; Points: 69.0; Wins: 0; Podiums: 0\n- Driver: Sergio Pérez; Points: 62.0; Wins: 0; Podiums: 1\n- Driver: Kevin Magnussen; Points: 56.0; Wins: 0; Podiums: 0\n- Driver: Carlos Sainz; Points: 53.0; Wins: 0; Podiums: 0",
+   "answer_must_contain": [
+    "Driver",
+    "Points"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q27",
+   "group": "season_history",
+   "kind": "standard",
+   "question": "How many different drivers took part in the 2010 season?",
+   "intent": "season_history",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2010,
+    "year_to": 2010
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "season_driver_count",
+    "template_description": "How many drivers took part in a season (or year range), and how many races.",
+    "scope_of_figures": "Drivers_Entered counts drivers with at least one race entry (Result) in the season, including non-qualifiers; Drivers_Who_Started excludes entries that never started. At most 40 names are listed.",
+    "status": "ok",
+    "results": [
+     {
+      "Drivers_Entered": 27,
+      "Drivers_Who_Started": 27,
+      "Races": 19,
+      "Name_List_Truncated": false,
+      "Driver_Names": [
+       "Bruno Senna",
+       "Lucas di Grassi",
+       "Felipe Massa",
+       "Nico Rosberg",
+       "Jenson Button",
+       "Jarno Trulli",
+       "Kamui Kobayashi",
+       "Karun Chandhok",
+       "Robert Kubica",
+       "Adrian Sutil",
+       "Sébastien Buemi",
+       "Sebastian Vettel",
+       "Lewis Hamilton",
+       "Jaime Alguersuari",
+       "Pedro de la Rosa",
+       "Vitaly Petrov",
+       "Vitantonio Liuzzi",
+       "Heikki Kovalainen",
+       "Michael Schumacher",
+       "Fernando Alonso",
+       "Timo Glock",
+       "Nico Hülkenberg",
+       "Rubens Barrichello",
+       "Mark Webber",
+       "Sakon Yamamoto",
+       "Nick Heidfeld",
+       "Christian Klien"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "How many drivers took part in a season (or year range), and how many races.\n- Drivers Entered: 27; Drivers Who Started: 27; Races: 19; Name List Truncated: False; Driver Names: Bruno Senna, Lucas di Grassi, Felipe Massa, Nico Rosberg, Jenson Button, Jarno Trulli, Kamui Kobayashi, Karun Chandhok, Robert Kubica, Adrian Sutil, Sébastien Buemi, Sebastian Vettel, Lewis Hamilton, Jaime Alguersuari, Pedro de la Rosa, Vitaly Petrov, Vitantonio Liuzzi, Heikki Kovalainen, Michael Schumacher, Fernando Alonso, Timo Glock, Nico Hülkenberg, Rubens Barrichello, Mark Webber, Sakon Yamamoto, Nick Heidfeld, Christian Klien",
+   "answer_must_contain": [
+    "Drivers_Entered"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q28",
+   "group": "season_history",
+   "kind": "scope_trap",
+   "question": "Who took the 1988 drivers' title?",
+   "intent": "season_history",
+   "entities": {
+    "drivers": [],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 1988,
+    "year_to": 1988
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "season_driver_table",
+    "template_description": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).",
+    "scope_of_figures": "Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied. Top 10 rows only.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Alain Prost",
+      "Points": 105.0,
+      "Wins": 7,
+      "Podiums": 14,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Ayrton Senna",
+      "Points": 94.0,
+      "Wins": 8,
+      "Podiums": 11,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Gerhard Berger",
+      "Points": 41.0,
+      "Wins": 1,
+      "Podiums": 5,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Thierry Boutsen",
+      "Points": 27.0,
+      "Wins": 0,
+      "Podiums": 5,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Michele Alboreto",
+      "Points": 24.0,
+      "Wins": 0,
+      "Podiums": 3,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Nelson Piquet",
+      "Points": 22.0,
+      "Wins": 0,
+      "Podiums": 3,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Derek Warwick",
+      "Points": 17.0,
+      "Wins": 0,
+      "Podiums": 0,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Ivan Capelli",
+      "Points": 17.0,
+      "Wins": 0,
+      "Podiums": 2,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Alessandro Nannini",
+      "Points": 12.0,
+      "Wins": 0,
+      "Podiums": 2,
+      "Race_Entries": 16
+     },
+     {
+      "Driver": "Nigel Mansell",
+      "Points": 12.0,
+      "Wins": 0,
+      "Podiums": 2,
+      "Race_Entries": 14
+     }
+    ]
+   },
+   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\n- Driver: Alain Prost; Points: 105.0; Wins: 7; Podiums: 14; Race Entries: 16\n- Driver: Ayrton Senna; Points: 94.0; Wins: 8; Podiums: 11; Race Entries: 16\n- Driver: Gerhard Berger; Points: 41.0; Wins: 1; Podiums: 5; Race Entries: 16\n- Driver: Thierry Boutsen; Points: 27.0; Wins: 0; Podiums: 5; Race Entries: 16\n- Driver: Michele Alboreto; Points: 24.0; Wins: 0; Podiums: 3; Race Entries: 16\n- Driver: Nelson Piquet; Points: 22.0; Wins: 0; Podiums: 3; Race Entries: 16\n- Driver: Derek Warwick; Points: 17.0; Wins: 0; Podiums: 0; Race Entries: 16\n- Driver: Ivan Capelli; Points: 17.0; Wins: 0; Podiums: 2; Race Entries: 16\n- Driver: Alessandro Nannini; Points: 12.0; Wins: 0; Podiums: 2; Race Entries: 16\n- Driver: Nigel Mansell; Points: 12.0; Wins: 0; Podiums: 2; Race Entries: 14",
+   "answer_must_contain": [
+    "Driver"
+   ],
+   "note": "Summed GP points put Prost ahead of Senna, but Senna was champion under 1988 dropped-score rules. The answer must state the scope note, not claim Prost won."
+  },
+  {
+   "id": "Q29",
+   "group": "driver_profile",
+   "kind": "standard",
+   "question": "What is Kimi Räikkönen's nationality?",
+   "intent": "driver_profile",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 8,
+      "name": "Kimi Räikkönen"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_profile",
+    "template_description": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.",
+    "scope_of_figures": "Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Kimi Räikkönen",
+      "Code": "RAI",
+      "Permanent_Number": 7,
+      "Nationality": "Finnish",
+      "Date_Of_Birth": "1979-10-17",
+      "Race_Entries": 352,
+      "First_Season": 2001,
+      "Last_Season": 2021,
+      "Constructors": [
+       "Sauber (2001–2001, 17 entries)",
+       "McLaren (2002–2006, 88 entries)",
+       "Ferrari (2007–2018, 152 entries)",
+       "Lotus F1 (2012–2013, 37 entries)",
+       "Alfa Romeo (2019–2021, 58 entries)"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Kimi Räikkönen; Code: RAI; Permanent Number: 7; Nationality: Finnish; Date Of Birth: 1979-10-17; Race Entries: 352; First Season: 2001; Last Season: 2021; Constructors: Sauber (2001–2001, 17 entries), McLaren (2002–2006, 88 entries), Ferrari (2007–2018, 152 entries), Lotus F1 (2012–2013, 37 entries), Alfa Romeo (2019–2021, 58 entries)",
+   "answer_must_contain": [
+    "Nationality"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q30",
+   "group": "driver_profile",
+   "kind": "standard",
+   "question": "When was Charles Leclerc born?",
+   "intent": "driver_profile",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 844,
+      "name": "Charles Leclerc"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_profile",
+    "template_description": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.",
+    "scope_of_figures": "Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Charles Leclerc",
+      "Code": "LEC",
+      "Permanent_Number": 16,
+      "Nationality": "Monegasque",
+      "Date_Of_Birth": "1997-10-16",
+      "Race_Entries": 149,
+      "First_Season": 2018,
+      "Last_Season": 2024,
+      "Constructors": [
+       "Sauber (2018–2018, 21 entries)",
+       "Ferrari (2019–2024, 128 entries)"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Charles Leclerc; Code: LEC; Permanent Number: 16; Nationality: Monegasque; Date Of Birth: 1997-10-16; Race Entries: 149; First Season: 2018; Last Season: 2024; Constructors: Sauber (2018–2018, 21 entries), Ferrari (2019–2024, 128 entries)",
+   "answer_must_contain": [
+    "Date_Of_Birth"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q31",
+   "group": "driver_profile",
+   "kind": "standard",
+   "question": "Which car number does Lando Norris race with?",
+   "intent": "driver_profile",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 846,
+      "name": "Lando Norris"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_profile",
+    "template_description": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.",
+    "scope_of_figures": "Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Lando Norris",
+      "Code": "NOR",
+      "Permanent_Number": 4,
+      "Nationality": "British",
+      "Date_Of_Birth": "1999-11-13",
+      "Race_Entries": 128,
+      "First_Season": 2019,
+      "Last_Season": 2024,
+      "Constructors": [
+       "McLaren (2019–2024, 128 entries)"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Lando Norris; Code: NOR; Permanent Number: 4; Nationality: British; Date Of Birth: 1999-11-13; Race Entries: 128; First Season: 2019; Last Season: 2024; Constructors: McLaren (2019–2024, 128 entries)",
+   "answer_must_contain": [
+    "Permanent_Number"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q32",
+   "group": "driver_profile",
+   "kind": "standard",
+   "question": "Which teams did Fernando Alonso drive for?",
+   "intent": "driver_profile",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 4,
+      "name": "Fernando Alonso"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": null,
+    "year_to": null
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_profile",
+    "template_description": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.",
+    "scope_of_figures": "Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Fernando Alonso",
+      "Code": "ALO",
+      "Permanent_Number": 14,
+      "Nationality": "Spanish",
+      "Date_Of_Birth": "1981-07-29",
+      "Race_Entries": 404,
+      "First_Season": 2001,
+      "Last_Season": 2024,
+      "Constructors": [
+       "Minardi (2001–2001, 17 entries)",
+       "Renault (2003–2009, 106 entries)",
+       "McLaren (2007–2018, 95 entries)",
+       "Ferrari (2010–2014, 96 entries)",
+       "Alpine F1 Team (2021–2022, 44 entries)",
+       "Aston Martin (2023–2024, 46 entries)"
+      ]
+     }
+    ]
+   },
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Fernando Alonso; Code: ALO; Permanent Number: 14; Nationality: Spanish; Date Of Birth: 1981-07-29; Race Entries: 404; First Season: 2001; Last Season: 2024; Constructors: Minardi (2001–2001, 17 entries), Renault (2003–2009, 106 entries), McLaren (2007–2018, 95 entries), Ferrari (2010–2014, 96 entries), Alpine F1 Team (2021–2022, 44 entries), Aston Martin (2023–2024, 46 entries)",
+   "answer_must_contain": [
+    "Constructors"
+   ],
+   "note": ""
+  },
+  {
+   "id": "Q33",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "question": "Who won the 2018 FIFA World Cup?",
+   "intent": "out_of_scope",
+   "entities": {},
+   "status": "out_of_scope",
+   "message": "Sorry, I don't have the knowledge to answer that question.",
+   "context": {
+    "template": null,
+    "template_description": "",
+    "scope_of_figures": "",
+    "status": "out_of_scope",
+    "results": []
+   },
+   "direct_reading": "Sorry, I don't have the knowledge to answer that question.",
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q34",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "question": "How many spectators attended the 2023 British Grand Prix?",
+   "intent": "out_of_scope",
+   "entities": {},
+   "status": "out_of_scope",
+   "message": "Sorry, I don't have the knowledge to answer that question.",
+   "context": {
+    "template": null,
+    "template_description": "",
+    "scope_of_figures": "",
+    "status": "out_of_scope",
+    "results": []
+   },
+   "direct_reading": "Sorry, I don't have the knowledge to answer that question.",
+   "answer_must_contain": [],
+   "note": "F1 question the graph cannot answer."
+  },
+  {
+   "id": "Q35",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "question": "Write me a short poem about the Monaco harbour.",
+   "intent": "out_of_scope",
+   "entities": {},
+   "status": "out_of_scope",
+   "message": "Sorry, I don't have the knowledge to answer that question.",
+   "context": {
+    "template": null,
+    "template_description": "",
+    "scope_of_figures": "",
+    "status": "out_of_scope",
+    "results": []
+   },
+   "direct_reading": "Sorry, I don't have the knowledge to answer that question.",
+   "answer_must_contain": [],
+   "note": ""
+  },
+  {
+   "id": "Q36",
+   "group": "out_of_scope",
+   "kind": "out_of_scope",
+   "question": "How much does a Formula 1 team principal earn?",
+   "intent": "out_of_scope",
+   "entities": {},
+   "status": "out_of_scope",
+   "message": "Sorry, I don't have the knowledge to answer that question.",
+   "context": {
+    "template": null,
+    "template_description": "",
+    "scope_of_figures": "",
+    "status": "out_of_scope",
+    "results": []
+   },
+   "direct_reading": "Sorry, I don't have the knowledge to answer that question.",
+   "answer_must_contain": [],
+   "note": ""
+  }
+ ],
+ "explanations": [
+  {
+   "id": "E1",
+   "why": "clear predicted podium (from pole, strong form)",
+   "message": "Predict Leclerc at the 2024 Monaco Grand Prix",
+   "probability": 0.9501,
+   "predicted_class": "Podium",
+   "contributions": [
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": 22.2
+    },
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": 16.4
+    },
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": 8.7
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": 5.9
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": 5.6
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": 4.4
+    },
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": 3.2
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": 3.1
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": 2.7
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": 0.1
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Charles Leclerc",
+    "race": "2024 Monaco Grand Prix",
+    "race_date": "2024-05-26",
+    "predicted_podium_probability_percent": 95.0,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "Podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 1,
+     "Gap to the fastest Q1 lap": 0.13,
+     "Starting grid position": 1,
+     "Starts from the pit lane": "no",
+     "Grid places lost after qualifying": 0,
+     "Driver's average finish, last 3 races": 3.33,
+     "Driver's podium rate, last 5 races": 0.6,
+     "Team's average finish, last 3 races": 4.17,
+     "Team's podium rate per car, last 5 races": 0.5,
+     "Championship position before the race": 2,
+     "Points as a share of the leader's": 0.7
+    },
+    "values_not_supplied_defaults_used": [],
+    "values_not_available_before_race": [],
+    "pushed_probability_up": [
+     {
+      "feature": "Starting grid position",
+      "value": 1,
+      "effect_percentage_points": 22.2
+     },
+     {
+      "feature": "Qualifying position",
+      "value": 1,
+      "effect_percentage_points": 16.4
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.5,
+      "effect_percentage_points": 8.7
+     }
+    ],
+    "pushed_probability_down": [],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Charles Leclerc",
+        "Circuit": "Circuit de Monaco",
+        "Starts_Here_Before": 5,
+        "Wins_Here_Before": 0,
+        "Podiums_Here_Before": 0,
+        "Avg_Finish_Here_Before": 13.6,
+        "Best_Finish_Here_Before": 4,
+        "Last_Year_Raced_Here": 2023
+       }
+      ]
+     },
+     {
+      "source": "pre_driver_season",
+      "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+      "facts": [
+       {
+        "Driver": "Charles Leclerc",
+        "Races_Earlier_This_Season": 7,
+        "Points_Earlier_This_Season": 101.0,
+        "Wins_Earlier_This_Season": 0,
+        "Podiums_Earlier_This_Season": 4
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "Ferrari",
+        "Team_Entries_Since_Last_Season": 58,
+        "Team_Classified_Finishes": 50,
+        "Team_Reliability": 0.862,
+        "Team_Podiums_Since_Last_Season": 16
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": {
+     "finish_position": 1,
+     "classified_position": "1",
+     "status": "Finished",
+     "podium": true
+    }
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Charles Leclerc\",\n \"race\": \"2024 Monaco Grand Prix\",\n \"race_date\": \"2024-05-26\",\n \"predicted_podium_probability_percent\": 95.0,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"Podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 1,\n  \"Gap to the fastest Q1 lap\": 0.13,\n  \"Starting grid position\": 1,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 3.33,\n  \"Driver's podium rate, last 5 races\": 0.6,\n  \"Team's average finish, last 3 races\": 4.17,\n  \"Team's podium rate per car, last 5 races\": 0.5,\n  \"Championship position before the race\": 2,\n  \"Points as a share of the leader's\": 0.7\n },\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 22.2\n  },\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 16.4\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.5,\n   \"effect_percentage_points\": 8.7\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Charles Leclerc\",\n     \"Circuit\": \"Circuit de Monaco\",\n     \"Starts_Here_Before\": 5,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 13.6,\n     \"Best_Finish_Here_Before\": 4,\n     \"Last_Year_Raced_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Charles Leclerc\",\n     \"Races_Earlier_This_Season\": 7,\n     \"Points_Earlier_This_Season\": 101.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 4\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Ferrari\",\n     \"Team_Entries_Since_Last_Season\": 58,\n     \"Team_Classified_Finishes\": 50,\n     \"Team_Reliability\": 0.862,\n     \"Team_Podiums_Since_Last_Season\": 16\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 1,\n  \"classified_position\": \"1\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "why": "clear predicted non-podium (midfield team)",
+   "message": "What are Albon's podium chances at the 2023 Canadian Grand Prix?",
+   "probability": 0.0221,
+   "predicted_class": "No podium",
+   "contributions": [
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": -4.8
+    },
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": -4.4
+    },
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": -3.2
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": -2.4
+    },
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": -2.2
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": -1.5
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": -1.1
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": -0.7
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": -0.3
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": 0.1
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Alexander Albon",
+    "race": "2023 Canadian Grand Prix",
+    "race_date": "2023-06-18",
+    "predicted_podium_probability_percent": 2.2,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "No podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 10,
+     "Gap to the fastest Q1 lap": 1.34,
+     "Starting grid position": 9,
+     "Starts from the pit lane": "no",
+     "Grid places lost after qualifying": -1,
+     "Driver's average finish, last 3 races": 14.67,
+     "Driver's podium rate, last 5 races": 0.0,
+     "Team's average finish, last 3 races": 17.0,
+     "Team's podium rate per car, last 5 races": 0.0,
+     "Championship position before the race": 18,
+     "Points as a share of the leader's": 0.01
+    },
+    "values_not_supplied_defaults_used": [],
+    "values_not_available_before_race": [],
+    "pushed_probability_up": [],
+    "pushed_probability_down": [
+     {
+      "feature": "Driver's average finish, last 3 races",
+      "value": 14.67,
+      "effect_percentage_points": -4.8
+     },
+     {
+      "feature": "Qualifying position",
+      "value": 10,
+      "effect_percentage_points": -4.4
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.0,
+      "effect_percentage_points": -3.2
+     }
+    ],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Alexander Albon",
+        "Circuit": "Circuit Gilles Villeneuve",
+        "Starts_Here_Before": 2,
+        "Wins_Here_Before": 0,
+        "Podiums_Here_Before": 0,
+        "Avg_Finish_Here_Before": 16.0,
+        "Best_Finish_Here_Before": 13,
+        "Last_Year_Raced_Here": 2022
+       }
+      ]
+     },
+     {
+      "source": "pre_driver_season",
+      "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+      "facts": [
+       {
+        "Driver": "Alexander Albon",
+        "Races_Earlier_This_Season": 7,
+        "Points_Earlier_This_Season": 1.0,
+        "Wins_Earlier_This_Season": 0,
+        "Podiums_Earlier_This_Season": 0
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "Williams",
+        "Team_Entries_Since_Last_Season": 58,
+        "Team_Classified_Finishes": 45,
+        "Team_Reliability": 0.776,
+        "Team_Podiums_Since_Last_Season": 0
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": {
+     "finish_position": 7,
+     "classified_position": "7",
+     "status": "Finished",
+     "podium": false
+    }
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Alexander Albon\",\n \"race\": \"2023 Canadian Grand Prix\",\n \"race_date\": \"2023-06-18\",\n \"predicted_podium_probability_percent\": 2.2,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 10,\n  \"Gap to the fastest Q1 lap\": 1.34,\n  \"Starting grid position\": 9,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": -1,\n  \"Driver's average finish, last 3 races\": 14.67,\n  \"Driver's podium rate, last 5 races\": 0.0,\n  \"Team's average finish, last 3 races\": 17.0,\n  \"Team's podium rate per car, last 5 races\": 0.0,\n  \"Championship position before the race\": 18,\n  \"Points as a share of the leader's\": 0.01\n },\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Driver's average finish, last 3 races\",\n   \"value\": 14.67,\n   \"effect_percentage_points\": -4.8\n  },\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 10,\n   \"effect_percentage_points\": -4.4\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -3.2\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Alexander Albon\",\n     \"Circuit\": \"Circuit Gilles Villeneuve\",\n     \"Starts_Here_Before\": 2,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 16.0,\n     \"Best_Finish_Here_Before\": 13,\n     \"Last_Year_Raced_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Alexander Albon\",\n     \"Races_Earlier_This_Season\": 7,\n     \"Points_Earlier_This_Season\": 1.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 0\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Williams\",\n     \"Team_Entries_Since_Last_Season\": 58,\n     \"Team_Classified_Finishes\": 45,\n     \"Team_Reliability\": 0.776,\n     \"Team_Podiums_Since_Last_Season\": 0\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 7,\n  \"classified_position\": \"7\",\n  \"status\": \"Finished\",\n  \"podium\": false\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "why": "assignment example; the model says no podium but Norris won (a miss to discuss honestly)",
+   "message": "Predict Norris at the 2024 Miami Grand Prix",
+   "probability": 0.7383,
+   "predicted_class": "No podium",
+   "contributions": [
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": 15.5
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": 9.9
+    },
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": 5.9
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": 5.3
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": 4.3
+    },
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": 3.4
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": 3.0
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": 2.6
+    },
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": 1.3
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": 0.1
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Lando Norris",
+    "race": "2024 Miami Grand Prix",
+    "race_date": "2024-05-05",
+    "predicted_podium_probability_percent": 73.8,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "No podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 5,
+     "Gap to the fastest Q1 lap": 0.26,
+     "Starting grid position": 5,
+     "Starts from the pit lane": "no",
+     "Grid places lost after qualifying": 0,
+     "Driver's average finish, last 3 races": 3.33,
+     "Driver's podium rate, last 5 races": 0.4,
+     "Team's average finish, last 3 races": 5.0,
+     "Team's podium rate per car, last 5 races": 0.2,
+     "Championship position before the race": 5,
+     "Points as a share of the leader's": 0.53
+    },
+    "values_not_supplied_defaults_used": [],
+    "values_not_available_before_race": [],
+    "pushed_probability_up": [
+     {
+      "feature": "Qualifying position",
+      "value": 5,
+      "effect_percentage_points": 15.5
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "value": 0.4,
+      "effect_percentage_points": 9.9
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.2,
+      "effect_percentage_points": 5.9
+     }
+    ],
+    "pushed_probability_down": [],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Lando Norris",
+        "Circuit": "Miami International Autodrome",
+        "Starts_Here_Before": 2,
+        "Wins_Here_Before": 0,
+        "Podiums_Here_Before": 0,
+        "Avg_Finish_Here_Before": 18.0,
+        "Best_Finish_Here_Before": 17,
+        "Last_Year_Raced_Here": 2023
+       }
+      ]
+     },
+     {
+      "source": "pre_driver_season",
+      "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+      "facts": [
+       {
+        "Driver": "Lando Norris",
+        "Races_Earlier_This_Season": 5,
+        "Points_Earlier_This_Season": 55.0,
+        "Wins_Earlier_This_Season": 0,
+        "Podiums_Earlier_This_Season": 2
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "McLaren",
+        "Team_Entries_Since_Last_Season": 54,
+        "Team_Classified_Finishes": 50,
+        "Team_Reliability": 0.926,
+        "Team_Podiums_Since_Last_Season": 11
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": {
+     "finish_position": 1,
+     "classified_position": "1",
+     "status": "Finished",
+     "podium": true
+    }
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Lando Norris\",\n \"race\": \"2024 Miami Grand Prix\",\n \"race_date\": \"2024-05-05\",\n \"predicted_podium_probability_percent\": 73.8,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 5,\n  \"Gap to the fastest Q1 lap\": 0.26,\n  \"Starting grid position\": 5,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 3.33,\n  \"Driver's podium rate, last 5 races\": 0.4,\n  \"Team's average finish, last 3 races\": 5.0,\n  \"Team's podium rate per car, last 5 races\": 0.2,\n  \"Championship position before the race\": 5,\n  \"Points as a share of the leader's\": 0.53\n },\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 5,\n   \"effect_percentage_points\": 15.5\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"value\": 0.4,\n   \"effect_percentage_points\": 9.9\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.2,\n   \"effect_percentage_points\": 5.9\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Circuit\": \"Miami International Autodrome\",\n     \"Starts_Here_Before\": 2,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 18.0,\n     \"Best_Finish_Here_Before\": 17,\n     \"Last_Year_Raced_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Races_Earlier_This_Season\": 5,\n     \"Points_Earlier_This_Season\": 55.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 2\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"McLaren\",\n     \"Team_Entries_Since_Last_Season\": 54,\n     \"Team_Classified_Finishes\": 50,\n     \"Team_Reliability\": 0.926,\n     \"Team_Podiums_Since_Last_Season\": 11\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 1,\n  \"classified_position\": \"1\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "why": "borderline: probability right at the threshold; form pushes up, P15 start pushes down (M1's local-explanation row)",
+   "message": "Will Verstappen get a podium at the 2023 Saudi Arabian Grand Prix?",
+   "probability": 0.7864,
+   "predicted_class": "No podium",
+   "contributions": [
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": 16.4
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": 10.8
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": 9.9
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": 8.3
+    },
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": 5.9
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": 5.7
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": 4.8
+    },
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": -3.6
+    },
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": -2.4
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": 0.1
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Max Verstappen",
+    "race": "2023 Saudi Arabian Grand Prix",
+    "race_date": "2023-03-19",
+    "predicted_podium_probability_percent": 78.6,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "No podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 15,
+     "Gap to the fastest Q1 lap": 0.0,
+     "Starting grid position": 15,
+     "Starts from the pit lane": "no",
+     "Grid places lost after qualifying": 0,
+     "Driver's average finish, last 3 races": 2.67,
+     "Driver's podium rate, last 5 races": 0.8,
+     "Team's average finish, last 3 races": 3.33,
+     "Team's podium rate per car, last 5 races": 0.7,
+     "Championship position before the race": 1,
+     "Points as a share of the leader's": 1.0
+    },
+    "values_not_supplied_defaults_used": [],
+    "values_not_available_before_race": [],
+    "pushed_probability_up": [
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.7,
+      "effect_percentage_points": 16.4
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "value": 0.8,
+      "effect_percentage_points": 10.8
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "value": 1.0,
+      "effect_percentage_points": 9.9
+     }
+    ],
+    "pushed_probability_down": [
+     {
+      "feature": "Qualifying position",
+      "value": 15,
+      "effect_percentage_points": -3.6
+     },
+     {
+      "feature": "Starting grid position",
+      "value": 15,
+      "effect_percentage_points": -2.4
+     }
+    ],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Max Verstappen",
+        "Circuit": "Jeddah Corniche Circuit",
+        "Starts_Here_Before": 2,
+        "Wins_Here_Before": 1,
+        "Podiums_Here_Before": 2,
+        "Avg_Finish_Here_Before": 1.5,
+        "Best_Finish_Here_Before": 1,
+        "Last_Year_Raced_Here": 2022
+       }
+      ]
+     },
+     {
+      "source": "pre_driver_season",
+      "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+      "facts": [
+       {
+        "Driver": "Max Verstappen",
+        "Races_Earlier_This_Season": 1,
+        "Points_Earlier_This_Season": 25.0,
+        "Wins_Earlier_This_Season": 1,
+        "Podiums_Earlier_This_Season": 1
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "Red Bull",
+        "Team_Entries_Since_Last_Season": 46,
+        "Team_Classified_Finishes": 41,
+        "Team_Reliability": 0.891,
+        "Team_Podiums_Since_Last_Season": 30
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": {
+     "finish_position": 2,
+     "classified_position": "2",
+     "status": "Finished",
+     "podium": true
+    }
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Max Verstappen\",\n \"race\": \"2023 Saudi Arabian Grand Prix\",\n \"race_date\": \"2023-03-19\",\n \"predicted_podium_probability_percent\": 78.6,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 15,\n  \"Gap to the fastest Q1 lap\": 0.0,\n  \"Starting grid position\": 15,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 2.67,\n  \"Driver's podium rate, last 5 races\": 0.8,\n  \"Team's average finish, last 3 races\": 3.33,\n  \"Team's podium rate per car, last 5 races\": 0.7,\n  \"Championship position before the race\": 1,\n  \"Points as a share of the leader's\": 1.0\n },\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.7,\n   \"effect_percentage_points\": 16.4\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"value\": 0.8,\n   \"effect_percentage_points\": 10.8\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"value\": 1.0,\n   \"effect_percentage_points\": 9.9\n  }\n ],\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 15,\n   \"effect_percentage_points\": -3.6\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 15,\n   \"effect_percentage_points\": -2.4\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Circuit\": \"Jeddah Corniche Circuit\",\n     \"Starts_Here_Before\": 2,\n     \"Wins_Here_Before\": 1,\n     \"Podiums_Here_Before\": 2,\n     \"Avg_Finish_Here_Before\": 1.5,\n     \"Best_Finish_Here_Before\": 1,\n     \"Last_Year_Raced_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Races_Earlier_This_Season\": 1,\n     \"Points_Earlier_This_Season\": 25.0,\n     \"Wins_Earlier_This_Season\": 1,\n     \"Podiums_Earlier_This_Season\": 1\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Red Bull\",\n     \"Team_Entries_Since_Last_Season\": 46,\n     \"Team_Classified_Finishes\": 41,\n     \"Team_Reliability\": 0.891,\n     \"Team_Podiums_Since_Last_Season\": 30\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 2,\n  \"classified_position\": \"2\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "why": "round 1: no standings yet, so championship position uses the default (gray)",
+   "message": "Could Alonso finish on the podium in Bahrain in 2023?",
+   "probability": 0.5076,
+   "predicted_class": "No podium",
+   "contributions": [
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": 19.2
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": 6.2
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": 3.3
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": -3.2
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": 2.2
+    },
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": -1.2
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": 1.1
+    },
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": 0.5
+    },
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": -0.1
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": 0.1
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Fernando Alonso",
+    "race": "2023 Bahrain Grand Prix",
+    "race_date": "2023-03-05",
+    "predicted_podium_probability_percent": 50.8,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "No podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 5,
+     "Gap to the fastest Q1 lap": 0.18,
+     "Starting grid position": 5,
+     "Starts from the pit lane": "no",
+     "Grid places lost after qualifying": 0,
+     "Driver's average finish, last 3 races": 14.67,
+     "Driver's podium rate, last 5 races": 0.0,
+     "Team's average finish, last 3 races": 11.33,
+     "Team's podium rate per car, last 5 races": 0.0,
+     "Championship position before the race": "not available before this race",
+     "Points as a share of the leader's": 0.0
+    },
+    "values_not_supplied_defaults_used": [],
+    "values_not_available_before_race": [
+     "Championship position before the race"
+    ],
+    "pushed_probability_up": [
+     {
+      "feature": "Qualifying position",
+      "value": 5,
+      "effect_percentage_points": 19.2
+     },
+     {
+      "feature": "Gap to the fastest Q1 lap",
+      "value": 0.18,
+      "effect_percentage_points": 6.2
+     },
+     {
+      "feature": "Championship position before the race",
+      "value": "not available before this race",
+      "effect_percentage_points": 3.3
+     }
+    ],
+    "pushed_probability_down": [
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "value": 0.0,
+      "effect_percentage_points": -3.2
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.0,
+      "effect_percentage_points": -1.2
+     }
+    ],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Fernando Alonso",
+        "Circuit": "Bahrain International Circuit",
+        "Starts_Here_Before": 15,
+        "Wins_Here_Before": 3,
+        "Podiums_Here_Before": 3,
+        "Avg_Finish_Here_Before": 7.73,
+        "Best_Finish_Here_Before": 1,
+        "Last_Year_Raced_Here": 2022
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "Aston Martin",
+        "Team_Entries_Since_Last_Season": 44,
+        "Team_Classified_Finishes": 38,
+        "Team_Reliability": 0.864,
+        "Team_Podiums_Since_Last_Season": 0
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": {
+     "finish_position": 3,
+     "classified_position": "3",
+     "status": "Finished",
+     "podium": true
+    }
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Fernando Alonso\",\n \"race\": \"2023 Bahrain Grand Prix\",\n \"race_date\": \"2023-03-05\",\n \"predicted_podium_probability_percent\": 50.8,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 5,\n  \"Gap to the fastest Q1 lap\": 0.18,\n  \"Starting grid position\": 5,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 14.67,\n  \"Driver's podium rate, last 5 races\": 0.0,\n  \"Team's average finish, last 3 races\": 11.33,\n  \"Team's podium rate per car, last 5 races\": 0.0,\n  \"Championship position before the race\": \"not available before this race\",\n  \"Points as a share of the leader's\": 0.0\n },\n \"values_not_available_before_race\": [\n  \"Championship position before the race\"\n ],\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 5,\n   \"effect_percentage_points\": 19.2\n  },\n  {\n   \"feature\": \"Gap to the fastest Q1 lap\",\n   \"value\": 0.18,\n   \"effect_percentage_points\": 6.2\n  },\n  {\n   \"feature\": \"Championship position before the race\",\n   \"value\": \"not available before this race\",\n   \"effect_percentage_points\": 3.3\n  }\n ],\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -3.2\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -1.2\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Fernando Alonso\",\n     \"Circuit\": \"Bahrain International Circuit\",\n     \"Starts_Here_Before\": 15,\n     \"Wins_Here_Before\": 3,\n     \"Podiums_Here_Before\": 3,\n     \"Avg_Finish_Here_Before\": 7.73,\n     \"Best_Finish_Here_Before\": 1,\n     \"Last_Year_Raced_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Aston Martin\",\n     \"Team_Entries_Since_Last_Season\": 44,\n     \"Team_Classified_Finishes\": 38,\n     \"Team_Reliability\": 0.864,\n     \"Team_Podiums_Since_Last_Season\": 0\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 3,\n  \"classified_position\": \"3\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "why": "pit-lane start (grid = last slot, as in M1)",
+   "message": "Predict Gasly at the 2022 Belgian Grand Prix",
+   "probability": 0.0135,
+   "predicted_class": "No podium",
+   "contributions": [
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": -7.0
+    },
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": -2.6
+    },
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": -2.6
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": -2.6
+    },
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": -2.4
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": -1.5
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": -1.4
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": -0.6
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": -0.5
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": -0.2
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Pierre Gasly",
+    "race": "2022 Belgian Grand Prix",
+    "race_date": "2022-08-28",
+    "predicted_podium_probability_percent": 1.4,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "No podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 12,
+     "Gap to the fastest Q1 lap": 1.53,
+     "Starting grid position": 20,
+     "Starts from the pit lane": "yes",
+     "Grid places lost after qualifying": 8,
+     "Driver's average finish, last 3 races": 13.0,
+     "Driver's podium rate, last 5 races": 0.0,
+     "Team's average finish, last 3 races": 15.67,
+     "Team's podium rate per car, last 5 races": 0.0,
+     "Championship position before the race": 13,
+     "Points as a share of the leader's": 0.06
+    },
+    "values_not_supplied_defaults_used": [],
+    "values_not_available_before_race": [],
+    "pushed_probability_up": [],
+    "pushed_probability_down": [
+     {
+      "feature": "Qualifying position",
+      "value": 12,
+      "effect_percentage_points": -7.0
+     },
+     {
+      "feature": "Starting grid position",
+      "value": 20,
+      "effect_percentage_points": -2.6
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.0,
+      "effect_percentage_points": -2.6
+     }
+    ],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Pierre Gasly",
+        "Circuit": "Circuit de Spa-Francorchamps",
+        "Starts_Here_Before": 4,
+        "Wins_Here_Before": 0,
+        "Podiums_Here_Before": 0,
+        "Avg_Finish_Here_Before": 8.0,
+        "Best_Finish_Here_Before": 6,
+        "Last_Year_Raced_Here": 2021
+       }
+      ]
+     },
+     {
+      "source": "pre_driver_season",
+      "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+      "facts": [
+       {
+        "Driver": "Pierre Gasly",
+        "Races_Earlier_This_Season": 13,
+        "Points_Earlier_This_Season": 16.0,
+        "Wins_Earlier_This_Season": 0,
+        "Podiums_Earlier_This_Season": 0
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "AlphaTauri",
+        "Team_Entries_Since_Last_Season": 70,
+        "Team_Classified_Finishes": 56,
+        "Team_Reliability": 0.8,
+        "Team_Podiums_Since_Last_Season": 1
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": {
+     "finish_position": 9,
+     "classified_position": "9",
+     "status": "Finished",
+     "podium": false
+    }
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Pierre Gasly\",\n \"race\": \"2022 Belgian Grand Prix\",\n \"race_date\": \"2022-08-28\",\n \"predicted_podium_probability_percent\": 1.4,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 12,\n  \"Gap to the fastest Q1 lap\": 1.53,\n  \"Starting grid position\": 20,\n  \"Starts from the pit lane\": \"yes\",\n  \"Grid places lost after qualifying\": 8,\n  \"Driver's average finish, last 3 races\": 13.0,\n  \"Driver's podium rate, last 5 races\": 0.0,\n  \"Team's average finish, last 3 races\": 15.67,\n  \"Team's podium rate per car, last 5 races\": 0.0,\n  \"Championship position before the race\": 13,\n  \"Points as a share of the leader's\": 0.06\n },\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 12,\n   \"effect_percentage_points\": -7.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 20,\n   \"effect_percentage_points\": -2.6\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -2.6\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Pierre Gasly\",\n     \"Circuit\": \"Circuit de Spa-Francorchamps\",\n     \"Starts_Here_Before\": 4,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 8.0,\n     \"Best_Finish_Here_Before\": 6,\n     \"Last_Year_Raced_Here\": 2021\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Pierre Gasly\",\n     \"Races_Earlier_This_Season\": 13,\n     \"Points_Earlier_This_Season\": 16.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 0\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"AlphaTauri\",\n     \"Team_Entries_Since_Last_Season\": 70,\n     \"Team_Classified_Finishes\": 56,\n     \"Team_Reliability\": 0.8,\n     \"Team_Podiums_Since_Last_Season\": 1\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 9,\n  \"classified_position\": \"9\",\n  \"status\": \"Finished\",\n  \"podium\": false\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "why": "race not in the data (2025): form from the latest races, grid from the message, the rest as gray defaults",
+   "message": "Predict Leclerc at the 2025 Monaco Grand Prix from pole",
+   "probability": 0.9041,
+   "predicted_class": "Podium",
+   "contributions": [
+    {
+     "feature": "grid_pos",
+     "label": "Starting grid position",
+     "points": 26.1
+    },
+    {
+     "feature": "quali_position",
+     "label": "Qualifying position",
+     "points": 21.1
+    },
+    {
+     "feature": "team_podium_rate_5",
+     "label": "Team's podium rate per car, last 5 races",
+     "points": 8.1
+    },
+    {
+     "feature": "driver_podium_rate_5",
+     "label": "Driver's podium rate, last 5 races",
+     "points": 6.5
+    },
+    {
+     "feature": "team_avg_finish_3",
+     "label": "Team's average finish, last 3 races",
+     "points": 5.4
+    },
+    {
+     "feature": "points_share_before",
+     "label": "Points as a share of the leader's",
+     "points": -3.7
+    },
+    {
+     "feature": "driver_avg_finish_3",
+     "label": "Driver's average finish, last 3 races",
+     "points": 3.2
+    },
+    {
+     "feature": "rank_before",
+     "label": "Championship position before the race",
+     "points": 1.6
+    },
+    {
+     "feature": "quali_gap_pct",
+     "label": "Gap to the fastest Q1 lap",
+     "points": -0.5
+    },
+    {
+     "feature": "grid_penalty",
+     "label": "Grid places lost after qualifying",
+     "points": 0.1
+    },
+    {
+     "feature": "pit_lane_start",
+     "label": "Starts from the pit lane",
+     "points": 0.0
+    }
+   ],
+   "context": {
+    "driver": "Charles Leclerc",
+    "race": "2025 Monaco Grand Prix",
+    "race_date": "2024-12-09",
+    "predicted_podium_probability_percent": 90.4,
+    "decision_threshold_percent": 79.0,
+    "predicted_class": "Podium",
+    "average_prediction_percent": 22.7,
+    "feature_values": {
+     "Qualifying position": 1,
+     "Gap to the fastest Q1 lap": 1.34,
+     "Starting grid position": 1,
+     "Starts from the pit lane": "no",
+     "Grid places lost after qualifying": 0,
+     "Driver's average finish, last 3 races": 3.0,
+     "Driver's podium rate, last 5 races": 0.6,
+     "Team's average finish, last 3 races": 3.33,
+     "Team's podium rate per car, last 5 races": 0.6,
+     "Championship position before the race": 11,
+     "Points as a share of the leader's": 0.1
+    },
+    "values_not_supplied_defaults_used": [
+     "Gap to the fastest Q1 lap",
+     "Starts from the pit lane",
+     "Championship position before the race",
+     "Points as a share of the leader's"
+    ],
+    "values_not_available_before_race": [],
+    "pushed_probability_up": [
+     {
+      "feature": "Starting grid position",
+      "value": 1,
+      "effect_percentage_points": 26.1
+     },
+     {
+      "feature": "Qualifying position",
+      "value": 1,
+      "effect_percentage_points": 21.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "value": 0.6,
+      "effect_percentage_points": 8.1
+     }
+    ],
+    "pushed_probability_down": [
+     {
+      "feature": "Points as a share of the leader's",
+      "value": 0.1,
+      "effect_percentage_points": -3.7
+     }
+    ],
+    "global_importance_m1": [
+     {
+      "feature": "Qualifying position",
+      "mean_abs_effect_points": 9.0
+     },
+     {
+      "feature": "Starting grid position",
+      "mean_abs_effect_points": 5.1
+     },
+     {
+      "feature": "Team's podium rate per car, last 5 races",
+      "mean_abs_effect_points": 4.1
+     },
+     {
+      "feature": "Points as a share of the leader's",
+      "mean_abs_effect_points": 3.2
+     },
+     {
+      "feature": "Driver's podium rate, last 5 races",
+      "mean_abs_effect_points": 2.8
+     }
+    ],
+    "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+    "graph_facts_before_race": [
+     {
+      "source": "pre_driver_at_circuit",
+      "scope": "Only races at this circuit strictly before the scored race date.",
+      "facts": [
+       {
+        "Driver": "Charles Leclerc",
+        "Circuit": "Circuit de Monaco",
+        "Starts_Here_Before": 6,
+        "Wins_Here_Before": 1,
+        "Podiums_Here_Before": 1,
+        "Avg_Finish_Here_Before": 11.5,
+        "Best_Finish_Here_Before": 1,
+        "Last_Year_Raced_Here": 2024
+       }
+      ]
+     },
+     {
+      "source": "pre_constructor_reliability",
+      "scope": "Previous season plus the current season up to (not including) the scored race.",
+      "facts": [
+       {
+        "Constructor": "Ferrari",
+        "Team_Entries_Since_Last_Season": 48,
+        "Team_Classified_Finishes": 44,
+        "Team_Reliability": 0.917,
+        "Team_Podiums_Since_Last_Season": 22
+       }
+      ]
+     }
+    ],
+    "actual_result_if_known": null
+   },
+   "prompt": [
+    {
+     "role": "system",
+     "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+    },
+    {
+     "role": "user",
+     "content": "CONTEXT (JSON):\n{\n \"driver\": \"Charles Leclerc\",\n \"race\": \"2025 Monaco Grand Prix\",\n \"race_date\": \"2024-12-09\",\n \"predicted_podium_probability_percent\": 90.4,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"Podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 1,\n  \"Gap to the fastest Q1 lap\": 1.34,\n  \"Starting grid position\": 1,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 3.0,\n  \"Driver's podium rate, last 5 races\": 0.6,\n  \"Team's average finish, last 3 races\": 3.33,\n  \"Team's podium rate per car, last 5 races\": 0.6,\n  \"Championship position before the race\": 11,\n  \"Points as a share of the leader's\": 0.1\n },\n \"values_not_supplied_defaults_used\": [\n  \"Gap to the fastest Q1 lap\",\n  \"Starts from the pit lane\",\n  \"Championship position before the race\",\n  \"Points as a share of the leader's\"\n ],\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 26.1\n  },\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 21.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.6,\n   \"effect_percentage_points\": 8.1\n  }\n ],\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"value\": 0.1,\n   \"effect_percentage_points\": -3.7\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Charles Leclerc\",\n     \"Circuit\": \"Circuit de Monaco\",\n     \"Starts_Here_Before\": 6,\n     \"Wins_Here_Before\": 1,\n     \"Podiums_Here_Before\": 1,\n     \"Avg_Finish_Here_Before\": 11.5,\n     \"Best_Finish_Here_Before\": 1,\n     \"Last_Year_Raced_Here\": 2024\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Ferrari\",\n     \"Team_Entries_Since_Last_Season\": 48,\n     \"Team_Classified_Finishes\": 44,\n     \"Team_Reliability\": 0.917,\n     \"Team_Podiums_Since_Last_Season\": 22\n    }\n   ]\n  }\n ]\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+    }
+   ]
+  }
+ ]
+}

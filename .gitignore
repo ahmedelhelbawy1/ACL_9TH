@@ -3,3 +3,4 @@ config.txt
 data/
 __pycache__/
 evaluation/results/
+logs/
