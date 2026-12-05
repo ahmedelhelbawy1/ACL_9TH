@@ -63,6 +63,8 @@ class RetrievalResult:
             out.append('; '.join(f'{k.replace("_", " ")}: {_fmt(rows[0][k])}' for k in same))
         for row in rows:
             out.append('- ' + '; '.join(f'{k.replace("_", " ")}: {_fmt(v)}' for k, v in row.items() if k not in same))
+        if self.scope:
+            out.append('Scope: ' + self.scope)
         return '\n'.join(out)
 
     # ---- for Member 4 -------------------------------------------------------

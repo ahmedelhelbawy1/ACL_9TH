@@ -99,6 +99,9 @@ def validate(record: dict[str, Any], meta: dict, allow_missing: frozenset | set 
         except (TypeError, ValueError):
             errors[f] = f"{s['label']} must be a number."
             continue
+        if not np.isfinite(v):  # 'inf' / '-inf' parse as floats but are not valid inputs
+            errors[f] = f"{s['label']} must be a finite number."
+            continue
         if s['kind'] in ('int', 'bool') and not float(v).is_integer():
             errors[f] = f"{s['label']} must be a whole number."
         elif not (s['min'] <= v <= s['max']):
@@ -138,10 +141,10 @@ class Prefill:
         return [f for f, s in self.source.items() if s == 'unavailable']
 
 
-_ORD = r'(\d{1,2})(?:st|nd|rd|th)?'
+_ORD = r'(-?\d+)(?:st|nd|rd|th)?'
 
 
-def parse_message_features(message: str) -> dict[str, float]:
+def parse_message_features(message: str) -> dict[str, Any]:
     """Pre-race values the user typed, e.g. 'from P3 on the grid', 'starts 5th', 'from pole'."""
     text = (message or '').lower()
     out: dict[str, float] = {}
@@ -157,7 +160,7 @@ def parse_message_features(message: str) -> dict[str, float]:
         grid = 1
     if grid is None and re.search(r'front row', text):
         grid = 2
-    if grid is not None and 1 <= grid <= 30:
+    if grid is not None:
         out['grid_pos'] = grid
     m = re.search(rf'qualif(?:ied|ies|ying)?\s+(?:in\s+)?(?:p\s?)?{_ORD}', text)
     if m:
@@ -166,6 +169,16 @@ def parse_message_features(message: str) -> dict[str, float]:
         out['quali_position'] = out['grid_pos']
     if re.search(r'pit[- ]?lane start|from the pit ?lane', text):
         out['pit_lane_start'] = 1
+    # Exact saved feature names allow every schema field to be supplied explicitly.
+    # Keep invalid text for field-specific validation; never replace it with a default.
+    for feature in FEATURES:
+        match = re.search(r'\b' + re.escape(feature) + r'\s*[:=]\s*([^\s,;]+)', text)
+        if match:
+            raw = match.group(1)
+            try:
+                out[feature] = float(raw)
+            except ValueError:
+                out[feature] = raw
     return out
 
 
@@ -270,8 +283,7 @@ def prefill(driver_id: int, meta: dict, race_name: str | None = None, year: int 
 
     typed = parse_message_features(message)
     for f, v in typed.items():
-        if source.get(f) != 'data' or race_id is None or f in ('grid_pos', 'quali_position', 'pit_lane_start'):
-            values[f], source[f] = float(v), 'message'
+        values[f], source[f] = v, 'message'
     if source.get('pit_lane_start') == 'message' and values.get('pit_lane_start') == 1:
         # M1 rule: a pit-lane start takes the last grid slot (the race's field size)
         feat = build_feature_table()
@@ -288,8 +300,11 @@ def prefill(driver_id: int, meta: dict, race_name: str | None = None, year: int 
                 values[f], source[f] = float(meta['feature_stats'][f]['median']), 'default'
     if source['pit_lane_start'] == 'default':
         values['pit_lane_start'] = 0.0                   # default: a normal grid start
-    if source['grid_penalty'] not in ('data',) or any(source[f] == 'message' for f in ('grid_pos', 'quali_position')):
-        values['grid_penalty'] = values['grid_pos'] - values['quali_position']
+    if source['grid_penalty'] != 'message' and (source['grid_penalty'] not in ('data',) or any(source[f] == 'message' for f in ('grid_pos', 'quali_position'))):
+        try:
+            values['grid_penalty'] = values['grid_pos'] - values['quali_position']
+        except (TypeError, ValueError):
+            values['grid_penalty'] = None
         source['grid_penalty'] = 'data' if all(source[f] != 'default' for f in ('grid_pos', 'quali_position')) \
             else 'default'
     return Prefill(values=values, source=source, driver_id=int(driver_id), driver_name=name,

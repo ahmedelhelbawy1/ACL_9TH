@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -24,6 +25,12 @@ from .features import FEATURE_INFO, validate
 
 ARTIFACTS = Path(os.environ.get('F1_MODEL_DIR', Path(__file__).resolve().parent / 'artifacts'))
 SEED = 42
+# SHAP's permutation explainer seeds and then draws from NumPy's *global* random
+# generator. In a multi-threaded app (Streamlit runs each session in a thread) a
+# concurrent explanation would interleave draws and change the values. The lock keeps
+# seed + explanation atomic for our explanations, and the previous global state is
+# restored so other code is not affected.
+_SHAP_LOCK = threading.Lock()
 
 
 @dataclass
@@ -106,7 +113,12 @@ class PodiumModel:
         row = pd.DataFrame([{f: (np.nan if record.get(f) in (None, '') else float(record[f]))
                              for f in self.features}])[self.features]
         proba = float(self.model.predict_proba(row)[0, 1])
-        sv = self.shap_explainer()(row, silent=True)
+        with _SHAP_LOCK:
+            saved_state = np.random.get_state()
+            try:
+                sv = self.shap_explainer()(row, silent=True)
+            finally:
+                np.random.set_state(saved_state)
         values = sv.values[0]
         contribs = [Contribution(f, FEATURE_INFO[f]['label'], float(row[f].iloc[0]), float(v),
                                  'up' if v > 0 else 'down') for f, v in zip(self.features, values)]

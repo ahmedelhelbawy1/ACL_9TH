@@ -35,9 +35,11 @@ def _p(name: str, **kw):
     return params
 
 
-def graph_facts(graph, pre: Prefill) -> list[dict[str, Any]]:
+def graph_facts(graph, pre: Prefill, availability_notes=None) -> list[dict[str, Any]]:
     """Pre-race facts from the knowledge graph (all before the scored race date)."""
     if graph is None or pre.race_date is None:
+        if availability_notes is not None:
+            availability_notes.append('Historical graph facts unavailable: connection or verified race date is missing.')
         return []
     facts = []
     jobs = []
@@ -54,7 +56,9 @@ def graph_facts(graph, pre: Prefill) -> list[dict[str, Any]]:
     for tid, params in jobs:
         try:
             rows, _ = run_template(graph, tid, [params])
-        except Exception:                          # graph unavailable: explain without facts
+        except Exception:                          # explain without inventing facts
+            if availability_notes is not None:
+                availability_notes.append('Historical graph facts unavailable for ' + tid + '.')
             continue
         cov = TEMPLATES[tid].coverage_column
         rows = [r for r in rows if not cov or r.get(cov)]
@@ -70,7 +74,10 @@ def build_context(model: PodiumModel, pred: Prediction, pre: Prefill, graph=None
         return {'feature': item.label, 'value': _show(item.feature, item.value),
                 'effect_percentage_points': item.points}
     defaults = [FEATURE_INFO[f]['label'] for f in pre.defaults]
+    availability_notes = []
+    facts = graph_facts(graph, pre, availability_notes)
     return {
+        'availability_notes': availability_notes,
         'driver': pre.driver_name,
         'race': pre.race_label,
         'race_date': pre.race_date,
@@ -88,7 +95,7 @@ def build_context(model: PodiumModel, pred: Prediction, pre: Prefill, graph=None
                                  for g in model.meta['shap_global_importance'][:5]],
         'global_findings_m1': M1_GLOBAL_FINDINGS,
         'graph_facts_before_race': [{'source': f['template'], 'scope': f['scope'], 'facts': f['rows']}
-                                    for f in graph_facts(graph, pre)],
+                                    for f in facts],
         'actual_result_if_known': actual,
     }
 
@@ -141,10 +148,10 @@ def fallback_explanation(context: dict[str, Any]) -> str:
     down = context['pushed_probability_down']
     if up:
         lines.append('Pushed the estimate up: ' + '; '.join(
-            f"{c['feature']} = {c['value']} (+{c['effect_percentage_points']} pts)" for c in up) + '.')
+            f"{c['feature']} = {c['value']} (+{c['effect_percentage_points']} percentage points of probability)" for c in up) + '.')
     if down:
         lines.append('Pushed it down: ' + '; '.join(
-            f"{c['feature']} = {c['value']} ({c['effect_percentage_points']} pts)" for c in down) + '.')
+            f"{c['feature']} = {c['value']} ({c['effect_percentage_points']} percentage points of probability)" for c in down) + '.')
     lines.append('These are what the model relies on for this estimate, not causes of a podium.')
     if context['values_not_supplied_defaults_used']:
         lines.append('Defaults were used for: ' + ', '.join(context['values_not_supplied_defaults_used']) + '.')

@@ -1092,12 +1092,28 @@
    "conversation": null,
    "question": "How many podiums did Verstappen score in 2016?",
    "expected": {
-    "status": "ask",
+    "status": "ok",
     "intent": "driver_performance",
-    "entities": {}
+    "entities": {
+     "drivers": [
+      830
+     ],
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    "template": "driver_stats",
+    "params": {
+     "driver_id": 830,
+     "circuit_id": null,
+     "constructor_id": null,
+     "year_from": 2016,
+     "year_to": 2016
+    }
    },
-   "answer_must_contain": [],
-   "note": "Max and Jos Verstappen -> clarifying question (Member 1 rule: no 5x dominance)."
+   "answer_must_contain": [
+    "Podiums"
+   ],
+   "note": "Max and Jos Verstappen share the surname, but only Max has results in 2016, so the season resolves the name from the data (no guess). Without a year, 'Verstappen' still asks. Changed from 'ask' after the season filter was added to entity extraction."
   },
   {
    "id": "Q39",
