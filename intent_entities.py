@@ -256,29 +256,54 @@ DOMINANCE = 5  # a driver with 5x more races than the others is picked automatic
 def find_years(question):  # returns the list of years in the question
     return [int(y) for y in re.findall(r"\b(19[5-9]\d|20[0-2]\d)\b", question)]  # numbers from 1950 to 2029
 
-def find_drivers(question):  # returns (list of drivers, question to ask the user or None)
-    text = clean(question)  # lowercase and no accents
-    found = []  # (position in the question, driver)
-    for surname, candidates in driver_by_surname.items():  # check every surname
-        if surname in IGNORE_WORDS:  # skip normal words
-            continue  # go to the next surname
-        match = re.search(r"\b" + re.escape(surname) + r"\b", text)  # is the surname a whole word in the question?
-        if not match:  # no
-            continue  # go to the next surname
-        typed_full = [c for c in candidates if c["fullname_clean"] in text]  # did the user type the full name?
-        if typed_full:  # yes, that settles it
-            found.append((match.start(), typed_full[0]))  # save this driver
-        elif len(candidates) == 1:  # only one driver has this surname
-            found.append((match.start(), candidates[0]))  # save this driver
-        else:  # several drivers share the surname
-            ranked = sorted(candidates, key=lambda c: c["races"], reverse=True)  # most races first
-            if ranked[0]["races"] >= DOMINANCE * ranked[1]["races"]:  # one is far more famous
-                found.append((match.start(), ranked[0]))  # pick him
-            else:  # truly ambiguous
-                options = " or ".join(c["name"] + " (born " + c["dob"] + ")" for c in ranked[:4])  # list the options
-                return [], "Which " + surname.title() + " do you mean: " + options + "?"  # ask the user
-    found.sort(key=lambda x: x[0])  # keep the order they appear in the question
-    return [d for _, d in found], None  # drivers only, no question to ask
+def find_drivers(question):
+    """Resolve full-name spans first, then season entries, then the dominance rule; otherwise ask."""
+    text = clean(question)
+    found, occupied = [], []
+    for candidates in driver_by_surname.values():
+        for candidate in candidates:
+            for match in re.finditer(r"\b" + re.escape(candidate["fullname_clean"]) + r"\b", text):
+                found.append((match.start(), candidate))
+                occupied.append(match.span())
+    for surname, candidates in driver_by_surname.items():
+        if surname in IGNORE_WORDS:
+            continue
+        for match in re.finditer(r"\b" + re.escape(surname) + r"\b", text):
+            if any(match.start() < end and start < match.end() for start, end in occupied):
+                continue
+            if len(candidates) > 1:
+                # Explicit season constraints can disambiguate from recorded entries,
+                # unlike choosing a surname's most famous driver.
+                years = find_year_range(question)
+                if years['year_from'] is not None or years['year_to'] is not None:
+                    eligible_races = races
+                    if years['year_from'] is not None:
+                        eligible_races = eligible_races[eligible_races['year'] >= years['year_from']]
+                    if years['year_to'] is not None:
+                        eligible_races = eligible_races[eligible_races['year'] <= years['year_to']]
+                    active = set(results.loc[results['raceId'].isin(eligible_races['raceId']), 'driverId'])
+                    narrowed = [c for c in candidates if c['driverId'] in active]
+                    if len(narrowed) == 1:
+                        found.append((match.start(), narrowed[0]))
+                        continue
+                    # Offer only namesakes who raced in the requested seasons.
+                    if narrowed:
+                        candidates = narrowed
+                # Member 1's original rule: a namesake with DOMINANCE x more races is
+                # the intended driver (Lewis vs Duncan Hamilton, Max vs Jos Verstappen).
+                ranked = sorted(candidates, key=lambda c: c["races"], reverse=True)
+                if ranked[0]["races"] >= DOMINANCE * ranked[1]["races"]:
+                    found.append((match.start(), ranked[0]))
+                    continue
+                options =" or ".join(c["name"] + " (born " + c["dob"] + ")" for c in candidates)
+                return [d for _, d in sorted(found, key=lambda item: item[0])], "Which " + surname.title() + " do you mean: " + options + "?"
+            found.append((match.start(), candidates[0]))
+    result = []
+    for _, candidate in sorted(found, key=lambda item: item[0]):
+        if candidate not in result:
+            result.append(candidate)
+    return result, None
+
 
 MANUAL_TEAM_ALIASES = {  # extra spellings, keyed by the team's short id (constructorRef)
     "red_bull": ["redbull", "red bull racing"],  # Red Bull
@@ -431,6 +456,14 @@ def extract_entities(question):  # runs all the finders and gathers the results
         "races": find_races(question),  # list of Grand Prix names
         "year_from": years["year_from"],  # first year (or None)
         "year_to": years["year_to"],  # last year (or None)
+        "candidates": {
+            slot: [dict(c) for c in pool if c["name"] in question_text]
+            for slot, question_text, pool in [
+                ("drivers", ask_driver or "", [c for group in driver_by_surname.values() for c in group]),
+                ("constructors", ask_team or "", [dict(constructorId=int(r.constructorId), name=r.name) for r in constructors.itertuples(index=False)]),
+                ("circuits", ask_circuit or "", [dict(circuitId=int(r.circuitId), name=r.name, location=r.location) for r in circuits.itertuples(index=False)]),
+            ] if question_text
+        },
         "ask": ask_driver or ask_team or ask_circuit,  # the first question to ask the user (or None)
     }
 
@@ -478,11 +511,24 @@ FOLLOWUP_STARTS = ("and ", "what about", "how about", "also ")  # phrases that s
 def has_any_entity(e):  # does this entities dictionary contain anything?
     return any(len(e[s]) > 0 for s in SLOTS) or e["year_from"] is not None or e["year_to"] is not None  # any slot or year filled
 
+def out_of_scope_confirmed(message, e):  # may an embedding "out_of_scope" become a refusal?
+    # The brief: never refuse by similarity alone. A second, non-similarity signal must agree:
+    # the keyword rules also say out_of_scope, or the message names no F1 driver/team/circuit/race.
+    names_f1 = any(len(e[s]) > 0 for s in SLOTS) or bool(e.get("ask"))  # an ambiguous name also counts
+    return rule_based_intent(message) == "out_of_scope" or not names_f1
+
+def explicit_out_of_scope(message):  # an out-of-scope keyword (weather, poem, earn, ...) is in the message
+    return any(word in message.lower() for word in RULES["out_of_scope"])
+
 def understand(message, cache):  # the whole understanding step for one message
     new = extract_entities(message)  # entities in this message
     text = message.lower().strip()  # lowercase message
     words = text.split()  # list of words
     intent, score = embedding_intent(message)  # the embedding classifier's answer
+    if intent == "out_of_scope" and not out_of_scope_confirmed(message, new):  # never refuse by similarity alone
+        intent = "unsure"  # an F1 topic or name is present, so ask to rephrase instead
+    elif intent == "unsure" and explicit_out_of_scope(message):  # an explicit out-of-scope keyword (not similarity)
+        intent = "out_of_scope"  # refuse, as the app path does
     followup = bool(cache["intent"]) and (text.startswith(FOLLOWUP_STARTS) or (len(words) <= 3 and has_any_entity(new)))  # is it a follow-up?
     pronoun = re.search(r"\b(he|him|his|she|her|they|their|them)\b", text) is not None  # does it say he/his/they?
     person = re.search(r"\b(he|him|his|she|her)\b", text) is not None  # NEW: he/his means one person, so a driver
@@ -524,3 +570,133 @@ if __name__ == "__main__":  # runs only when you start this file directly
     for msg in ["How many podiums did Leclerc get in 2022?", "And in 2020?"]:  # a tiny conversation
         r = understand(msg, cache)  # understand the message
         print(msg, "->", r["status"], r["intent"], r["message"])  # show the result
+
+
+def embedding_ranking(question):
+    """Same scores as embedding_intent, returned as [(intent, best similarity), ...] best first."""
+    q_vec = model.encode([hide_names(question)], normalize_embeddings=True)[0]
+    best = {}
+    for label, sim in zip(example_labels, example_vectors @ q_vec):
+        best[label] = max(best.get(label, -1.0), float(sim))
+    return sorted(best.items(), key=lambda x: x[1], reverse=True)
+
+
+def combined_intent(question, entities=None):
+    """Embedding first; when it is unsure, Member 1's keyword rules may break the tie.
+
+    The rule intent is accepted only if it is in-domain and is also one of the
+    embedding's two best intents, so the rules settle a close call between two
+    plausible intents but never overrule a clear embedding decision. Otherwise the
+    result stays 'unsure' (the app then asks the user to rephrase).
+    """
+    intent, score = embedding_intent(question)
+    rule = rule_based_intent(question)
+    confirmed = rule == "out_of_scope" if entities is None else out_of_scope_confirmed(question, entities)
+    if intent == "out_of_scope" and not confirmed:
+        # The brief: a message must not be refused by similarity alone. The keyword
+        # rules or a named F1 entity point in-domain, so ask the user to rephrase instead.
+        return "unsure", score
+    if intent != "unsure":
+        return intent, score
+    top_two = [label for label, _ in embedding_ranking(question)[:2]]
+    if rule != "out_of_scope" and rule in top_two:
+        return rule, score
+    return "unsure", score
+
+
+TYPO_CUTOFF = 0.85  # difflib similarity needed to suggest a surname for an unknown word
+_KNOWN_WORDS = None
+
+
+def find_driver_typos(question):
+    """Suggest drivers for misspelled surnames ("Hamiltn" -> Hamilton). Never resolves them.
+
+    Only capitalised words of 5+ letters (not the first word of the message, which
+    is capitalised anyway) that are not known vocabulary (example questions,
+    keyword rules, team/race/circuit aliases) are compared with driver surnames,
+    so ordinary words such as "please" are never treated as names.
+    Returns (corrected question, candidate drivers).
+    """
+    import difflib
+    global _KNOWN_WORDS
+    if _KNOWN_WORDS is None:
+        text = " ".join(s for group in list(EXAMPLES.values()) + list(EXTRA_EXAMPLES.values()) for s in group)
+        text += " " + " ".join(k for group in RULES.values() for k in group)
+        text += " " + " ".join(list(TEAM_ALIAS_MAP) + list(RACE_ALIASES) + list(CIRCUIT_ALIASES))
+        _KNOWN_WORDS = set(re.findall(r"[a-z]+", clean(text))) | set(driver_by_surname)
+    corrected, candidates = question, []
+    words = re.findall(r"[A-Za-zÀ-ÿ]+", question)[1:]  # skip the first word
+    for word in {clean(w) for w in words if len(w) >= 5 and w[0].isupper()}:
+        if word in _KNOWN_WORDS:
+            continue
+        match = difflib.get_close_matches(word, list(driver_by_surname), n=1, cutoff=TYPO_CUTOFF)
+        if not match:
+            continue
+        surname = match[0]
+        corrected = re.sub(r"\b" + re.escape(word) + r"\b", surname.title(), corrected, flags=re.I)
+        pool = sorted(driver_by_surname[surname], key=lambda c: c["races"], reverse=True)
+        if len(pool) > 1 and pool[0]["races"] >= DOMINANCE * pool[1]["races"]:
+            pool = pool[:1]
+        candidates += [dict(c) for c in pool]
+    return corrected, candidates
+
+
+_FULL_TO_SURNAME = None
+
+
+def drop_first_names(text):
+    """'Tell me about Fernando Alonso' -> 'Tell me about Alonso' (app path only).
+
+    hide_names() hides surnames, so a first name would otherwise leak into the
+    embedding ("Tell me about Fernando the driver"). Member 1's understand() is left
+    unchanged; this is applied only to the text the app classifies.
+    """
+    global _FULL_TO_SURNAME
+    if _FULL_TO_SURNAME is None:
+        pairs = {f"{r.forename} {r.surname}": r.surname for r in drivers.itertuples() if isinstance(r.forename, str)}
+        _FULL_TO_SURNAME = (pairs, re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(pairs, key=len, reverse=True)) + r")\b"))
+    pairs, pattern = _FULL_TO_SURNAME
+    return pattern.sub(lambda m: pairs[m.group(0)], text)
+
+
+def analyze_message(message):
+    """Stateless Member 4 contract; classification and extraction stay in Member 1.
+
+    explicit_intent is a linguistic signal from the existing rule classifier,
+    not a replacement for the deployed embedding classifier. Entity-only replies
+    bypass embeddings so short follow-ups cannot become similarity-only refusals.
+    A likely misspelled driver surname is offered as a candidate to confirm, and
+    the intent is classified on the corrected wording.
+    """
+    typo_candidates = []
+    entities = extract_entities(message)
+    if not entities['drivers'] and not entities['candidates'].get('drivers'):
+        corrected, typo_candidates = find_driver_typos(message)
+        if typo_candidates:
+            message = corrected
+            entities['candidates']['drivers'] = typo_candidates
+            entities['ask'] = 'Did you mean ' + ' or '.join(c['name'] for c in typo_candidates) + '?'
+    residual = clean(message)
+    aliases = list(RACE_ALIASES) + list(TEAM_ALIAS_MAP) + list(CIRCUIT_ALIASES)
+    aliases += list(driver_by_surname)
+    aliases += [c['fullname_clean'] for group in driver_by_surname.values() for c in group]
+    for alias in sorted(aliases, key=len, reverse=True):
+        residual = re.sub(r"\b" + re.escape(alias) + r"\b", " ", residual)
+    residual = re.sub(r"\b\d{4}\b", " ", residual)
+    residual = re.sub(r"\b(and|in|what|how|about|also|he|him|his|she|her|they|them|their)\b", " ", residual)
+    fragment = not re.sub(r"[^a-z0-9]", "", residual)
+    rule = rule_based_intent(message)
+    explicit = not fragment and rule != 'out_of_scope'
+    intent, score = ('unsure', None) if fragment else combined_intent(drop_first_names(message), entities)
+    # A comparison keyword ("vs", "versus", "compare") with two named drivers is a
+    # head-to-head even when the embedding cannot decide between intents.
+    if intent == 'unsure' and rule == 'head_to_head' and len(entities['drivers']) >= 2:
+        intent = 'head_to_head'
+    # Existing explicit out-of-domain rules override embedding confidence.
+    if not fragment and any(word in message.lower() for word in RULES['out_of_scope']):
+        intent = 'out_of_scope'
+    if re.search(r"\b(he|him|his|she|her)\b", message.lower()) and intent == 'constructor_performance':
+        intent = 'driver_performance'
+    return {'intent': intent, 'score': score, 'entities': entities,
+            'explicit_intent': explicit, 'fragment': fragment,
+            'out_of_scope_explicit': any(word in message.lower() for word in RULES['out_of_scope'])}
