@@ -45,7 +45,7 @@ def generate_answer(question: str, intent: str | None, entities: dict | None, re
     record: dict[str, Any] = {'model': model_id, 'prompt_style': style, 'prompt_version': version,
                               'used_llm': False, 'ok': True, 'error': None, 'error_detail': None,
                               'prompt': None, 'answer': '', 'latency_s': 0.0,
-                              'input_tokens': 0, 'output_tokens': 0}
+                              'input_tokens': None, 'output_tokens': None}
 
     if _status(result) != 'ok':                  # empty / out_of_scope / clarify: no model call
         record['answer'] = _fixed_message(result)
@@ -56,7 +56,7 @@ def generate_answer(question: str, intent: str | None, entities: dict | None, re
     started = time.perf_counter()
     try:
         reply = chat(model_id, messages)
-        record.update(answer=reply['text'], latency_s=reply['latency_s'],
+        record.update(answer=reply['text'], latency_s=round(time.perf_counter() - started, 3),
                       input_tokens=reply['input_tokens'], output_tokens=reply['output_tokens'])
     except (LLMError, ValueError) as exc:
         record.update(ok=False, error=API_ERROR, error_detail=str(exc),
@@ -94,11 +94,11 @@ def explain_prediction(context: dict[str, Any], model_id: str | None = None) -> 
     model_id = model_id or DEFAULT_MODEL
     messages = build_prompt(context)
     record = {'model': model_id, 'used_llm': True, 'ok': True, 'error': None, 'error_detail': None,
-              'prompt': messages, 'answer': '', 'latency_s': 0.0, 'input_tokens': 0, 'output_tokens': 0}
+              'prompt': messages, 'answer': '', 'latency_s': 0.0, 'input_tokens': None, 'output_tokens': None}
     started = time.perf_counter()
     try:
         reply = chat(model_id, messages)
-        record.update(answer=reply['text'], latency_s=reply['latency_s'],
+        record.update(answer=reply['text'], latency_s=round(time.perf_counter() - started, 3),
                       input_tokens=reply['input_tokens'], output_tokens=reply['output_tokens'])
     except (LLMError, ValueError) as exc:
         record.update(ok=False, error=API_ERROR, error_detail=str(exc), answer=fallback_explanation(context),
@@ -131,7 +131,8 @@ def log_entry(message: str, intent: str | None, entities: dict | None, result: A
         'answer': record.get('answer'),
         'model': record.get('model'),
         'error': record.get('error'),
-        'error_detail': record.get('error_detail'),
+        'provider_status': 'error' if record.get('error') else ('ok' if record.get('used_llm') else 'not_applicable'),
+        'fallback_used': bool(record.get('error')),
         'latency_s': record.get('latency_s'),
         'input_tokens': record.get('input_tokens'),
         'output_tokens': record.get('output_tokens'),
