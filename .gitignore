@@ -4,3 +4,10 @@ data/
 __pycache__/
 evaluation/results/
 logs/
+
+# Local environments, preserved data and test/UI caches
+.venv/
+MS2/.venv/
+MS2/*.csv
+.pytest_cache/
+.streamlit/secrets.toml

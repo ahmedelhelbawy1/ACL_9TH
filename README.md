@@ -21,7 +21,7 @@ flowchart LR
 | Intent classification, entity extraction | Member 1 | `intent_entities.py`, `ms3-f1-graphrag-project.ipynb` |
 | Graph retrieval, podium explainer, QA test set, error analysis | Member 2 | `retrieval/`, `prediction/`, `evaluation/`, `tests/` — details in [docs/MEMBER2.md](docs/MEMBER2.md) |
 | LLM layer: grounded answers, model comparison, evaluation | Member 3 | `llm_layer/`, `evaluation/run_llm_eval.py`, `evaluation/capture_llm_contexts.py` — details in [docs/MEMBER3.md](docs/MEMBER3.md) |
-| Session state, integration, Streamlit app | Member 4 | *(to be added)* — see `member2_integration_example.py` for how the parts connect |
+| Session state, integration, Streamlit app | Member 4 | `app.py`, `member4/` — [integration guide](docs/member4_integration.md), [verification](docs/member4_verification.md) |
 
 ---
 
@@ -32,13 +32,13 @@ Use **Python 3.11** (Milestone 2 needs ≥ 3.11). With Anaconda (Windows: open *
 ```bat
 conda create -n f1 python=3.11 -y
 conda activate f1
-python -m pip install -r requirements_member2.txt
+python -m pip install -r requirements.txt
 ```
 
 > **scikit-learn is pinned to 1.7.2 — keep it.** It reproduces the Milestone 1 model exactly (validation PR-AUC 0.716, threshold **0.79**, Verstappen / 2023 Saudi GP = 0.786). scikit-learn 1.9 trains a slightly different model (0.718, threshold 0.80), and a saved model file only loads reliably with the version that saved it. The app warns if the installed version differs.
 
 ### 1.2 Neo4j with the Milestone 2 graph
-1. Start a Neo4j server: **Neo4j Desktop** (create a local instance, set a password, Start) or Docker with `MS2/compose.yaml`. Neo4j 5.26 and 2026.x both work (tested on 2026.10.2 with Cypher 25).
+1. Start a Neo4j server: **Neo4j Desktop** (create a local instance, set a password, Start) or Docker with `MS2/compose.yaml` (that file is in the Milestone 2 repository, not this one). Neo4j 5.26 and 2026.x both work (tested on 2026.10.2 with Cypher 25). If a container with the imported graph already exists, just start it (e.g. `docker start acl-ms2-neo4j`) instead of re-importing, and point `F1_NEO4J_CONFIG` at a config whose URI matches its published Bolt port.
 2. Import the graph with Milestone 2's importer, from the Milestone 2 repository's `MS2` folder:
    ```bat
    python -m pip install -r requirements.txt
@@ -92,7 +92,8 @@ It must end with `OK: identical to the Milestone 1 model (validation PR-AUC 0.71
 | LLM comparison: models, zero vs few-shot, v1 vs v2 (Member 3) | `python -m evaluation.run_llm_eval --styles zero_shot few_shot --versions v1 v2` |
 | Qualitative fluency sheet (Member 3) | `python -m evaluation.run_llm_eval --sheet` |
 | One chat turn + one prediction, end to end | `python member2_integration_example.py` |
-| Streamlit application | *(Member 4 — to be added)* |
+| Streamlit application | `python -m streamlit run app.py` |
+| Member 4 isolated and UI checks | `python -m unittest tests.test_member4 tests.test_member4_ui -v` |
 
 Results are written to `evaluation/results/` (git-ignored; regenerate them anytime). The outputs of the real run used for the report (Neo4j 2026.10.2, Kaggle v24, embedding classifier) are committed in [`evaluation/report_outputs/`](evaluation/report_outputs/): 32/32 tests, 9,940 template checks with 0 mismatches, and the QA error analysis.
 
@@ -140,3 +141,70 @@ The full table, with entities, Cypher path, and the live result of each template
 | Neo4j authentication / connection error | Instance not started, or `config.txt` doesn't match it (URI port, password) |
 | `MATCH (n) RETURN count(n)` returns 0 | The graph isn't imported into this database: run `Create_kg.py` with a `config.txt` pointing to it |
 | Export prints a WARNING (not 0.716 / 0.79) | Wrong scikit-learn: `python -m pip install scikit-learn==1.7.2`, then re-export |
+
+## 6. Member 4 application
+
+From the repository root, using Python 3.11:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export F1_DATA_PATH="MS2/"                 # or your complete Milestone 1 CSV folder
+export F1_NEO4J_CONFIG="MS2/config.txt"    # or your existing Neo4j configuration file
+python -m streamlit run app.py
+```
+
+On Windows activate with `.venv\Scripts\activate`, and use `set F1_DATA_PATH=...`
+and `set F1_NEO4J_CONFIG=...`. The graph must already contain the unchanged
+Milestone 2 schema. The data folder needs `races.csv`, `drivers.csv`,
+`constructors.csv`, `status.csv`, `driver_standings.csv`, `results.csv`,
+`circuits.csv`, and `qualifying.csv`. Use the same version-24 dataset as Milestone 2.
+The saved model, metadata and explainer data are in `prediction/artifacts/`;
+the app never trains or exports a model. The first classifier load downloads
+`sentence-transformers/all-MiniLM-L6-v2` unless it is already cached.
+
+Use `.env.example` for optional local settings/provider keys; never commit `.env`
+or `config.txt`. A provider failure displays exactly **API connection error**,
+then a labeled direct reading of the retrieved facts, including their scope.
+Missing Neo4j, NLP, CSV or model dependencies get distinct unavailable messages.
+A functioning Neo4j connection is needed for real chat answers; manual prediction
+can run without Neo4j and reports that historical graph facts are unavailable.
+
+Chat keeps per-session history, model labels, entity cache, clarification state
+and retrieval snapshots. Choose two distinct compared models in the sidebar.
+Changing models does not regenerate or relabel old answers. Type `cancel` to leave
+clarification, or ask an explicit new question. **New conversation** resets the
+conversation, form and prediction; it leaves disk logs intact.
+
+Prediction handoff only fills the form; it never scores until **Predict** is
+pressed. Defaults are labeled in gray and editable. Input types and limits follow
+saved training metadata; numeric text fields intentionally permit blanks and
+invalid text so validation can explain each error without silently clipping it.
+Binary pit-lane input is 0 (no) or 1 (yes). Chat also accepts exact feature
+assignments, for example `driver_podium_rate_5=0.4`. Grid penalty is derived from
+grid minus qualifying unless explicitly supplied, in which case it remains
+editable and must match that difference. All manual inputs are required; original historical values marked
+unavailable retain the saved pipeline's missing-value semantics. Editing any
+input invalidates the old prediction. Unknown race dates use training defaults
+and omit historical graph facts rather than invent a pre-race cutoff.
+
+Each processed chat/clarification/refusal/prediction turn is saved to
+`logs/turns.jsonl`. Conversation and turn IDs prevent duplicate writes; a file lock
+protects concurrent sessions. Missing token counts are null, raw provider errors
+are excluded, and log write failures are visible with a retry button. Logs contain
+user messages and model prompts; they are local and git-ignored.
+
+Verified checks (see the verification document for evidence and limits):
+
+```bash
+python -m unittest tests.test_member4 tests.test_member4_ui tests.test_db tests.test_templates.StaticChecks tests.test_templates.SelectorRouting tests.test_prediction tests.test_llm_layer -v
+# Optional real MiniLM/extraction regression (requires CSVs and model weights):
+F1_RUN_NLP_TESTS=1 python -m unittest tests.test_member4.RealNLPTests -v
+# Live graph checks, after starting/configuring Neo4j:
+python -m unittest tests.test_templates -v
+```
+
+The initial audit is preserved in [docs/member4_initial_audit.md](docs/member4_initial_audit.md).
+The implementation's interfaces, slot rules and file-by-file rationale are in
+[docs/member4_integration.md](docs/member4_integration.md).
