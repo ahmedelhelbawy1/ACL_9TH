@@ -1,5 +1,5 @@
 {
- "created": "2026-12-03T20:38:28+00:00",
+ "created": "2026-12-05T19:44:32+00:00",
  "note": "Gold retrieved contexts for the LLM comparison (same rows for every model and style).",
  "known_names": [
   "Adams",
@@ -1090,7 +1090,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lewis Hamilton; Race Entries: 13; Starts: 13; Wins: 6; Podiums: 9; Points: 206.0; Avg Finish: 3.46; Best Finish: 1; Classified Finishes: 13; First Year: 2007; Last Year: 2019",
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lewis Hamilton; Race Entries: 13; Starts: 13; Wins: 6; Podiums: 9; Points: 206.0; Avg Finish: 3.46; Best Finish: 1; Classified Finishes: 13; First Year: 2007; Last Year: 2019\nScope: Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
    "answer_must_contain": [
     "Wins"
    ],
@@ -1138,7 +1138,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Charles Leclerc; Race Entries: 22; Starts: 22; Wins: 3; Podiums: 11; Points: 291.0; Avg Finish: 5.5; Best Finish: 1; Classified Finishes: 19; First Year: 2022; Last Year: 2022",
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Charles Leclerc; Race Entries: 22; Starts: 22; Wins: 3; Podiums: 11; Points: 291.0; Avg Finish: 5.5; Best Finish: 1; Classified Finishes: 19; First Year: 2022; Last Year: 2022\nScope: Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
    "answer_must_contain": [
     "Points"
    ],
@@ -1238,7 +1238,7 @@
      }
     ]
    },
-   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\nRace Entries: 21\n- Driver: Lewis Hamilton; Points: 380.0; Wins: 10; Podiums: 17\n- Driver: Nico Rosberg; Points: 385.0; Wins: 9; Podiums: 16\n- Driver: Daniel Ricciardo; Points: 256.0; Wins: 1; Podiums: 8\n- Driver: Sebastian Vettel; Points: 212.0; Wins: 0; Podiums: 7\n- Driver: Max Verstappen; Points: 204.0; Wins: 1; Podiums: 7\n- Driver: Kimi Räikkönen; Points: 186.0; Wins: 0; Podiums: 4\n- Driver: Sergio Pérez; Points: 101.0; Wins: 0; Podiums: 2\n- Driver: Valtteri Bottas; Points: 85.0; Wins: 0; Podiums: 1\n- Driver: Daniil Kvyat; Points: 25.0; Wins: 0; Podiums: 1\n- Driver: Nico Hülkenberg; Points: 72.0; Wins: 0; Podiums: 0",
+   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\nRace Entries: 21\n- Driver: Lewis Hamilton; Points: 380.0; Wins: 10; Podiums: 17\n- Driver: Nico Rosberg; Points: 385.0; Wins: 9; Podiums: 16\n- Driver: Daniel Ricciardo; Points: 256.0; Wins: 1; Podiums: 8\n- Driver: Sebastian Vettel; Points: 212.0; Wins: 0; Podiums: 7\n- Driver: Max Verstappen; Points: 204.0; Wins: 1; Podiums: 7\n- Driver: Kimi Räikkönen; Points: 186.0; Wins: 0; Podiums: 4\n- Driver: Sergio Pérez; Points: 101.0; Wins: 0; Podiums: 2\n- Driver: Valtteri Bottas; Points: 85.0; Wins: 0; Podiums: 1\n- Driver: Daniil Kvyat; Points: 25.0; Wins: 0; Podiums: 1\n- Driver: Nico Hülkenberg; Points: 72.0; Wins: 0; Podiums: 0\nScope: Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied. Top 10 rows only.",
    "answer_must_contain": [
     "Driver",
     "Podiums"
@@ -1287,7 +1287,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lando Norris; Race Entries: 22; Starts: 22; Wins: 0; Podiums: 7; Points: 184.0; Avg Finish: 8.0; Best Finish: 2; Classified Finishes: 21; First Year: 2023; Last Year: 2023",
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lando Norris; Race Entries: 22; Starts: 22; Wins: 0; Podiums: 7; Points: 184.0; Avg Finish: 8.0; Best Finish: 2; Classified Finishes: 21; First Year: 2023; Last Year: 2023\nScope: Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
    "answer_must_contain": [
     "Podiums"
    ],
@@ -1335,7 +1335,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lando Norris; Race Entries: 22; Starts: 22; Wins: 0; Podiums: 4; Points: 160.0; Avg Finish: 7.0; Best Finish: 2; Classified Finishes: 21; First Year: 2021; Last Year: 2021",
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Lando Norris; Race Entries: 22; Starts: 22; Wins: 0; Podiums: 4; Points: 160.0; Avg Finish: 7.0; Best Finish: 2; Classified Finishes: 21; First Year: 2021; Last Year: 2021\nScope: Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
    "answer_must_contain": [
     "Podiums"
    ],
@@ -1435,7 +1435,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Oscar Piastri; Race Entries: 24; Starts: 24; Wins: 2; Podiums: 8; Points: 265.0; Avg Finish: 5.13; Best Finish: 1; Classified Finishes: 24; First Year: 2024; Last Year: 2024",
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Oscar Piastri; Race Entries: 24; Starts: 24; Wins: 2; Podiums: 8; Points: 265.0; Avg Finish: 5.13; Best Finish: 1; Classified Finishes: 24; First Year: 2024; Last Year: 2024\nScope: Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
    "answer_must_contain": [
     "Points"
    ],
@@ -1483,7 +1483,7 @@
      }
     ]
    },
-   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Williams; Races: 160; Entries: 320; Wins: 0; Podiums: 16; Points: 829.0; Classified: 266; Not Classified: 54; Reliability: 0.831; First Year: 2014; Last Year: 2021",
+   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Williams; Races: 160; Entries: 320; Wins: 0; Podiums: 16; Points: 829.0; Classified: 266; Not Classified: 54; Reliability: 0.831; First Year: 2014; Last Year: 2021\nScope: Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status \"Finished\" or \"+n Laps\", same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints). Constructor ids are compared exactly, so renamed teams (e.g. Renault → Alpine) are separate constructors.",
    "answer_must_contain": [
     "Reliability"
    ],
@@ -1531,7 +1531,7 @@
      }
     ]
    },
-   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Ferrari; Races: 21; Entries: 42; Wins: 3; Podiums: 19; Points: 504.0; Classified: 36; Not Classified: 6; Reliability: 0.857; First Year: 2019; Last Year: 2019",
+   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Ferrari; Races: 21; Entries: 42; Wins: 3; Podiums: 19; Points: 504.0; Classified: 36; Not Classified: 6; Reliability: 0.857; First Year: 2019; Last Year: 2019\nScope: Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status \"Finished\" or \"+n Laps\", same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints). Constructor ids are compared exactly, so renamed teams (e.g. Renault → Alpine) are separate constructors.",
    "answer_must_contain": [
     "Wins"
    ],
@@ -1651,7 +1651,7 @@
      }
     ]
    },
-   "direct_reading": "Constructors ranked by points, wins, reliability or number of non-classified entries over a year range.\nEntries: 44\n- Constructor: Alfa Romeo; Points: 53.0; Wins: 0; Classified: 33; Not Classified: 11; Reliability: 0.75\n- Constructor: Williams; Points: 8.0; Wins: 0; Classified: 34; Not Classified: 10; Reliability: 0.773\n- Constructor: Ferrari; Points: 519.0; Wins: 4; Classified: 35; Not Classified: 9; Reliability: 0.795\n- Constructor: AlphaTauri; Points: 35.0; Wins: 0; Classified: 35; Not Classified: 9; Reliability: 0.795\n- Constructor: Alpine F1 Team; Points: 170.0; Wins: 0; Classified: 36; Not Classified: 8; Reliability: 0.818\n- Constructor: Haas F1 Team; Points: 33.0; Wins: 0; Classified: 36; Not Classified: 8; Reliability: 0.818\n- Constructor: Aston Martin; Points: 55.0; Wins: 0; Classified: 38; Not Classified: 6; Reliability: 0.864\n- Constructor: Red Bull; Points: 724.0; Wins: 17; Classified: 39; Not Classified: 5; Reliability: 0.886\n- Constructor: McLaren; Points: 150.0; Wins: 0; Classified: 39; Not Classified: 5; Reliability: 0.886\n- Constructor: Mercedes; Points: 495.0; Wins: 1; Classified: 41; Not Classified: 3; Reliability: 0.932",
+   "direct_reading": "Constructors ranked by points, wins, reliability or number of non-classified entries over a year range.\nEntries: 44\n- Constructor: Alfa Romeo; Points: 53.0; Wins: 0; Classified: 33; Not Classified: 11; Reliability: 0.75\n- Constructor: Williams; Points: 8.0; Wins: 0; Classified: 34; Not Classified: 10; Reliability: 0.773\n- Constructor: Ferrari; Points: 519.0; Wins: 4; Classified: 35; Not Classified: 9; Reliability: 0.795\n- Constructor: AlphaTauri; Points: 35.0; Wins: 0; Classified: 35; Not Classified: 9; Reliability: 0.795\n- Constructor: Alpine F1 Team; Points: 170.0; Wins: 0; Classified: 36; Not Classified: 8; Reliability: 0.818\n- Constructor: Haas F1 Team; Points: 33.0; Wins: 0; Classified: 36; Not Classified: 8; Reliability: 0.818\n- Constructor: Aston Martin; Points: 55.0; Wins: 0; Classified: 38; Not Classified: 6; Reliability: 0.864\n- Constructor: Red Bull; Points: 724.0; Wins: 17; Classified: 39; Not Classified: 5; Reliability: 0.886\n- Constructor: McLaren; Points: 150.0; Wins: 0; Classified: 39; Not Classified: 5; Reliability: 0.886\n- Constructor: Mercedes; Points: 495.0; Wins: 1; Classified: 41; Not Classified: 3; Reliability: 0.932\nScope: Same definitions as constructor_stats. Only constructors with at least the minimum number of entries are listed; top 12 rows only.",
    "answer_must_contain": [
     "Constructor"
    ],
@@ -1699,7 +1699,7 @@
      }
     ]
    },
-   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Red Bull; Races: 22; Entries: 44; Wins: 11; Podiums: 23; Points: 578.5; Classified: 38; Not Classified: 6; Reliability: 0.864; First Year: 2021; Last Year: 2021",
+   "direct_reading": "A constructor's entries, wins, podiums, points and reliability over a year range.\n- Constructor: Red Bull; Races: 22; Entries: 44; Wins: 11; Podiums: 23; Points: 578.5; Classified: 38; Not Classified: 6; Reliability: 0.864; First Year: 2021; Last Year: 2021\nScope: Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status \"Finished\" or \"+n Laps\", same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints). Constructor ids are compared exactly, so renamed teams (e.g. Renault → Alpine) are separate constructors.",
    "answer_must_contain": [
     "Points"
    ],
@@ -1763,7 +1763,7 @@
      }
     ]
    },
-   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Lando Norris; Driver B: Daniel Ricciardo; Shared Races: 44; Driver A Ahead: 32; Driver B Ahead: 12; First Year: 2021; Last Year: 2022\n- Constructor: McLaren\n- Constructor: ALL SHARED TEAMS (total)",
+   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Lando Norris; Driver B: Daniel Ricciardo; Shared Races: 44; Driver A Ahead: 32; Driver B Ahead: 12; First Year: 2021; Last Year: 2022\n- Constructor: McLaren\n- Constructor: ALL SHARED TEAMS (total)\nScope: Only races where both drivers drove for the same constructor. \"Ahead\" compares positionOrder, so it also counts races where one or both retired. If a driver had two results in one race (old shared drives), their best positionOrder is used. The last row is the total over all shared teams.",
    "answer_must_contain": [
     "Driver_A_Ahead",
     "Driver_B_Ahead"
@@ -1828,7 +1828,7 @@
      }
     ]
    },
-   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Lewis Hamilton; Driver B: Nico Rosberg; Shared Races: 78; Driver A Ahead: 45; Driver B Ahead: 33; First Year: 2013; Last Year: 2016\n- Constructor: Mercedes\n- Constructor: ALL SHARED TEAMS (total)",
+   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Lewis Hamilton; Driver B: Nico Rosberg; Shared Races: 78; Driver A Ahead: 45; Driver B Ahead: 33; First Year: 2013; Last Year: 2016\n- Constructor: Mercedes\n- Constructor: ALL SHARED TEAMS (total)\nScope: Only races where both drivers drove for the same constructor. \"Ahead\" compares positionOrder, so it also counts races where one or both retired. If a driver had two results in one race (old shared drives), their best positionOrder is used. The last row is the total over all shared teams.",
    "answer_must_contain": [
     "Driver_A_Ahead",
     "Driver_B_Ahead"
@@ -1877,7 +1877,7 @@
      }
     ]
    },
-   "direct_reading": "Two drivers compared in every race both entered, whatever their teams.\n- Driver A: Lewis Hamilton; Driver B: Max Verstappen; Shared Races: 208; Driver A Ahead: 124; Driver B Ahead: 84; First Year: 2015; Last Year: 2024",
+   "direct_reading": "Two drivers compared in every race both entered, whatever their teams.\n- Driver A: Lewis Hamilton; Driver B: Max Verstappen; Shared Races: 208; Driver A Ahead: 124; Driver B Ahead: 84; First Year: 2015; Last Year: 2024\nScope: The two drivers were never teammates in the requested period, so this compares every race both of them entered, in any team. \"Ahead\" compares positionOrder.",
    "answer_must_contain": [
     "Driver_A_Ahead",
     "Driver_B_Ahead"
@@ -1942,7 +1942,7 @@
      }
     ]
    },
-   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Sebastian Vettel; Driver B: Mark Webber; Shared Races: 77; Driver A Ahead: 59; Driver B Ahead: 18; First Year: 2010; Last Year: 2013\n- Constructor: Red Bull\n- Constructor: ALL SHARED TEAMS (total)",
+   "direct_reading": "Two drivers compared in races where they drove for the same constructor: shared races and who finished ahead (by positionOrder), per team plus a total row.\nDriver A: Sebastian Vettel; Driver B: Mark Webber; Shared Races: 77; Driver A Ahead: 59; Driver B Ahead: 18; First Year: 2010; Last Year: 2013\n- Constructor: Red Bull\n- Constructor: ALL SHARED TEAMS (total)\nScope: Only races where both drivers drove for the same constructor. \"Ahead\" compares positionOrder, so it also counts races where one or both retired. If a driver had two results in one race (old shared drives), their best positionOrder is used. The last row is the total over all shared teams.",
    "answer_must_contain": [
     "Driver_A_Ahead"
    ],
@@ -2010,7 +2010,7 @@
      }
     ]
    },
-   "direct_reading": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.\nRace: German Grand Prix; Year: 2019; Date: 2019-07-28; Circuit: Hockenheimring; Status: Finished\n- Position: 1; Driver: Max Verstappen; Constructor: Red Bull; Grid: 2; Points: 26.0\n- Position: 2; Driver: Sebastian Vettel; Constructor: Ferrari; Grid: 20; Points: 18.0\n- Position: 3; Driver: Daniil Kvyat; Constructor: Toro Rosso; Grid: 14; Points: 15.0",
+   "direct_reading": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.\nRace: German Grand Prix; Year: 2019; Date: 2019-07-28; Circuit: Hockenheimring; Status: Finished\n- Position: 1; Driver: Max Verstappen; Constructor: Red Bull; Grid: 2; Points: 26.0\n- Position: 2; Driver: Sebastian Vettel; Constructor: Ferrari; Grid: 20; Points: 18.0\n- Position: 3; Driver: Daniil Kvyat; Constructor: Toro Rosso; Grid: 14; Points: 15.0\nScope: Podium = classified positions 1–3 of the Grand Prix (sprints excluded). In the 1950s a shared drive can put two drivers on the same position.",
    "answer_must_contain": [
     "Driver"
    ],
@@ -2078,7 +2078,7 @@
      }
     ]
    },
-   "direct_reading": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.\nRace: Brazilian Grand Prix; Year: 2008; Date: 2008-11-02; Circuit: Autódromo José Carlos Pace; Status: Finished\n- Position: 1; Driver: Felipe Massa; Constructor: Ferrari; Grid: 1; Points: 10.0\n- Position: 2; Driver: Fernando Alonso; Constructor: Renault; Grid: 6; Points: 8.0\n- Position: 3; Driver: Kimi Räikkönen; Constructor: Ferrari; Grid: 3; Points: 6.0",
+   "direct_reading": "Winner and podium of a race, identified by Grand Prix name or circuit, and year.\nRace: Brazilian Grand Prix; Year: 2008; Date: 2008-11-02; Circuit: Autódromo José Carlos Pace; Status: Finished\n- Position: 1; Driver: Felipe Massa; Constructor: Ferrari; Grid: 1; Points: 10.0\n- Position: 2; Driver: Fernando Alonso; Constructor: Renault; Grid: 6; Points: 8.0\n- Position: 3; Driver: Kimi Räikkönen; Constructor: Ferrari; Grid: 3; Points: 6.0\nScope: Podium = classified positions 1–3 of the Grand Prix (sprints excluded). In the 1950s a shared drive can put two drivers on the same position.",
    "answer_must_contain": [
     "Driver"
    ],
@@ -2128,7 +2128,7 @@
      }
     ]
    },
-   "direct_reading": "Location of a circuit and the Grands Prix held there.\n- Circuit: Autodromo Enzo e Dino Ferrari; Location: Imola; Country: Italy; Latitude: 44.3439; Longitude: 11.7167; Races Held: 31; First Year: 1980; Last Year: 2024; Grand Prix Names: Italian Grand Prix, San Marino Grand Prix, Emilia Romagna Grand Prix",
+   "direct_reading": "Location of a circuit and the Grands Prix held there.\n- Circuit: Autodromo Enzo e Dino Ferrari; Location: Imola; Country: Italy; Latitude: 44.3439; Longitude: 11.7167; Races Held: 31; First Year: 1980; Last Year: 2024; Grand Prix Names: Italian Grand Prix, San Marino Grand Prix, Emilia Romagna Grand Prix\nScope: Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years. Location and country are as stored on the Circuit node. The trace draws the 10 most recent races.",
    "answer_must_contain": [
     "Races_Held"
    ],
@@ -2176,7 +2176,7 @@
      }
     ]
    },
-   "direct_reading": "Location of a circuit and the Grands Prix held there.\n- Circuit: Suzuka Circuit; Location: Suzuka; Country: Japan; Latitude: 34.8431; Longitude: 136.541; Races Held: 34; First Year: 1987; Last Year: 2024; Grand Prix Names: Japanese Grand Prix",
+   "direct_reading": "Location of a circuit and the Grands Prix held there.\n- Circuit: Suzuka Circuit; Location: Suzuka; Country: Japan; Latitude: 34.8431; Longitude: 136.541; Races Held: 34; First Year: 1987; Last Year: 2024; Grand Prix Names: Japanese Grand Prix\nScope: Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years. Location and country are as stored on the Circuit node. The trace draws the 10 most recent races.",
    "answer_must_contain": [
     "Location",
     "Country"
@@ -2239,7 +2239,7 @@
      }
     ]
    },
-   "direct_reading": "Qualifying order of a race (pole and front positions), or one driver in it.\nRace: Monaco Grand Prix; Year: 2022\n- Qualifying Position: 1; Driver: Charles Leclerc; Constructor: Ferrari; Q1: 1:12.569; Q2: 1:11.864; Q3: 1:11.376\n- Qualifying Position: 2; Driver: Carlos Sainz; Constructor: Ferrari; Q1: 1:12.616; Q2: 1:12.074; Q3: 1:11.601\n- Qualifying Position: 3; Driver: Sergio Pérez; Constructor: Red Bull; Q1: 1:13.004; Q2: 1:11.954; Q3: 1:11.629",
+   "direct_reading": "Qualifying order of a race (pole and front positions), or one driver in it.\nRace: Monaco Grand Prix; Year: 2022\n- Qualifying Position: 1; Driver: Charles Leclerc; Constructor: Ferrari; Q1: 1:12.569; Q2: 1:11.864; Q3: 1:11.376\n- Qualifying Position: 2; Driver: Carlos Sainz; Constructor: Ferrari; Q1: 1:12.616; Q2: 1:12.074; Q3: 1:11.601\n- Qualifying Position: 3; Driver: Sergio Pérez; Constructor: Red Bull; Q1: 1:13.004; Q2: 1:11.954; Q3: 1:11.629\nScope: Qualifying sessions are in the graph from 1994 (complete from 2003). Pole = qualifying position 1; the starting grid can differ because of penalties. Q2/Q3 exist only from 2006.",
    "answer_must_contain": [
     "Driver"
    ],
@@ -2319,7 +2319,7 @@
      }
     ]
    },
-   "direct_reading": "Biggest gains from starting grid to finishing position, for a race, circuit, season or driver.\nRace: Italian Grand Prix; Year: 2021\n- Driver: Valtteri Bottas; Constructor: Mercedes; Grid: 19; Finish: 3; Places Gained: 16\n- Driver: George Russell; Constructor: Williams; Grid: 14; Finish: 9; Places Gained: 5\n- Driver: Sergio Pérez; Constructor: Red Bull; Grid: 8; Finish: 5; Places Gained: 3\n- Driver: Robert Kubica; Constructor: Alfa Romeo; Grid: 17; Finish: 14; Places Gained: 3\n- Driver: Mick Schumacher; Constructor: Haas F1 Team; Grid: 18; Finish: 15; Places Gained: 3",
+   "direct_reading": "Biggest gains from starting grid to finishing position, for a race, circuit, season or driver.\nRace: Italian Grand Prix; Year: 2021\n- Driver: Valtteri Bottas; Constructor: Mercedes; Grid: 19; Finish: 3; Places Gained: 16\n- Driver: George Russell; Constructor: Williams; Grid: 14; Finish: 9; Places Gained: 5\n- Driver: Sergio Pérez; Constructor: Red Bull; Grid: 8; Finish: 5; Places Gained: 3\n- Driver: Robert Kubica; Constructor: Alfa Romeo; Grid: 17; Finish: 14; Places Gained: 3\n- Driver: Mick Schumacher; Constructor: Haas F1 Team; Grid: 18; Finish: 15; Places Gained: 3\nScope: Places gained = grid position − classified finishing position. Pit-lane starts (grid 0) and non-classified finishers are excluded. Top 5 rows only.",
    "answer_must_contain": [
     "Driver",
     "Places_Gained"
@@ -2365,7 +2365,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's qualifying record: sessions, poles, front rows, Q3 appearances and average qualifying position, plus starts from grid 1 in race results.\n- Driver: Fernando Alonso; Qualifying Sessions: 21; Poles: 0; Front Row Qualifying: 0; Q3 Appearances: 2; Avg Qualifying Position: 13.38; Race Entries: 21; Starts From Grid 1: 0",
+   "direct_reading": "A driver's qualifying record: sessions, poles, front rows, Q3 appearances and average qualifying position, plus starts from grid 1 in race results.\n- Driver: Fernando Alonso; Qualifying Sessions: 21; Poles: 0; Front Row Qualifying: 0; Q3 Appearances: 2; Avg Qualifying Position: 13.38; Race Entries: 21; Starts From Grid 1: 0\nScope: Poles, front rows, Q3 appearances and the average come from Qualifying nodes, which exist from 1994 (complete from 2003); Q3 exists only from 2006. Starts_From_Grid_1 comes from race results for all eras and can differ from poles because of grid penalties.",
    "answer_must_contain": [
     "Q3_Appearances"
    ],
@@ -2421,7 +2421,7 @@
      }
     ]
    },
-   "direct_reading": "Front of the starting grid of a race (from race results), used when the race has no qualifying data.\nRace: Monaco Grand Prix; Year: 1988\n- Grid Position: 1; Driver: Ayrton Senna; Constructor: McLaren; Finish: 11\n- Grid Position: 2; Driver: Alain Prost; Constructor: McLaren; Finish: 1\n- Grid Position: 3; Driver: Gerhard Berger; Constructor: Ferrari; Finish: 2",
+   "direct_reading": "Front of the starting grid of a race (from race results), used when the race has no qualifying data.\nRace: Monaco Grand Prix; Year: 1988\n- Grid Position: 1; Driver: Ayrton Senna; Constructor: McLaren; Finish: 11\n- Grid Position: 2; Driver: Alain Prost; Constructor: McLaren; Finish: 1\n- Grid Position: 3; Driver: Gerhard Berger; Constructor: Ferrari; Finish: 2\nScope: No qualifying session is stored for this race, so this is the starting grid from the race results (grid 1 = started first). Grid 0 means a pit-lane start.",
    "answer_must_contain": [
     "Driver"
    ],
@@ -2498,7 +2498,7 @@
      }
     ]
    },
-   "direct_reading": "Fastest (or slowest) pit stops of a race, circuit or season.\nRace: Qatar Grand Prix; Year: 2023\n- Driver: Oscar Piastri; Stop Number: 3; Lap: 43; Duration: 27.489; Duration Seconds: 27.489\n- Driver: Charles Leclerc; Stop Number: 3; Lap: 43; Duration: 27.513; Duration Seconds: 27.513\n- Driver: Yuki Tsunoda; Stop Number: 2; Lap: 22; Duration: 27.596; Duration Seconds: 27.596\n- Driver: Lando Norris; Stop Number: 2; Lap: 27; Duration: 27.611; Duration Seconds: 27.611\n- Driver: Lando Norris; Stop Number: 3; Lap: 44; Duration: 27.677; Duration Seconds: 27.677",
+   "direct_reading": "Fastest (or slowest) pit stops of a race, circuit or season.\nRace: Qatar Grand Prix; Year: 2023\n- Driver: Oscar Piastri; Stop Number: 3; Lap: 43; Duration: 27.489; Duration Seconds: 27.489\n- Driver: Charles Leclerc; Stop Number: 3; Lap: 43; Duration: 27.513; Duration Seconds: 27.513\n- Driver: Yuki Tsunoda; Stop Number: 2; Lap: 22; Duration: 27.596; Duration Seconds: 27.596\n- Driver: Lando Norris; Stop Number: 2; Lap: 27; Duration: 27.611; Duration Seconds: 27.611\n- Driver: Lando Norris; Stop Number: 3; Lap: 44; Duration: 27.677; Duration Seconds: 27.677\nScope: Pit-stop data covers 2011–2024. Duration is the time from pit entry to pit exit (whole pit-lane time), not the stationary tyre change. Very long \"stops\" can be red-flag periods. Top 5 rows only.",
    "answer_must_contain": [
     "Driver",
     "Duration"
@@ -2572,7 +2572,7 @@
      }
     ]
    },
-   "direct_reading": "Every pit stop a driver made in one race.\nDriver: Max Verstappen; Race: Dutch Grand Prix; Year: 2022; Total Stops In Race: 4\n- Stop Number: 1; Lap: 18; Duration: 19.634\n- Stop Number: 2; Lap: 48; Duration: 19.610\n- Stop Number: 3; Lap: 56; Duration: 19.655\n- Stop Number: 4; Lap: 57; Duration: 14.113",
+   "direct_reading": "Every pit stop a driver made in one race.\nDriver: Max Verstappen; Race: Dutch Grand Prix; Year: 2022; Total Stops In Race: 4\n- Stop Number: 1; Lap: 18; Duration: 19.634\n- Stop Number: 2; Lap: 48; Duration: 19.610\n- Stop Number: 3; Lap: 56; Duration: 19.655\n- Stop Number: 4; Lap: 57; Duration: 14.113\nScope: Pit-stop data covers 2011–2024. Duration is pit-lane time (entry to exit).",
    "answer_must_contain": [
     "Total_Stops_In_Race"
    ],
@@ -2611,7 +2611,7 @@
      }
     ]
    },
-   "direct_reading": "Average number of pit stops per driver for a race, circuit or season (optionally for one driver).\n- Races: 1; Driver Race Entries With Stops: 19; Total Stops: 40; Avg Stops Per Driver: 2.11; Max Stops By One Driver: 3",
+   "direct_reading": "Average number of pit stops per driver for a race, circuit or season (optionally for one driver).\n- Races: 1; Driver Race Entries With Stops: 19; Total Stops: 40; Avg Stops Per Driver: 2.11; Max Stops By One Driver: 3\nScope: Pit-stop data covers 2011–2024. The average is over drivers who made at least one stop in a race (drivers with zero stops have no PitStop nodes). Red-flag tyre changes can be recorded as stops.",
    "answer_must_contain": [
     "Avg_Stops_Per_Driver"
    ],
@@ -2724,7 +2724,7 @@
      }
     ]
    },
-   "direct_reading": "Drivers whose main team (primary constructor) changed between two seasons.\nYear Before: 2020; Year After: 2021; Drivers In Both Seasons: 16; Drivers Changed: 6\n- Driver: Esteban Ocon; Team Before: Renault; Team After: Alpine F1 Team\n- Driver: Sergio Pérez; Team Before: Racing Point; Team After: Red Bull\n- Driver: Daniel Ricciardo; Team Before: Renault; Team After: McLaren\n- Driver: Carlos Sainz; Team Before: McLaren; Team After: Ferrari\n- Driver: Lance Stroll; Team Before: Racing Point; Team After: Aston Martin\n- Driver: Sebastian Vettel; Team Before: Ferrari; Team After: Aston Martin",
+   "direct_reading": "Drivers whose main team (primary constructor) changed between two seasons.\nYear Before: 2020; Year After: 2021; Drivers In Both Seasons: 16; Drivers Changed: 6\n- Driver: Esteban Ocon; Team Before: Renault; Team After: Alpine F1 Team\n- Driver: Sergio Pérez; Team Before: Racing Point; Team After: Red Bull\n- Driver: Daniel Ricciardo; Team Before: Renault; Team After: McLaren\n- Driver: Carlos Sainz; Team Before: McLaren; Team After: Ferrari\n- Driver: Lance Stroll; Team Before: Racing Point; Team After: Aston Martin\n- Driver: Sebastian Vettel; Team Before: Ferrari; Team After: Aston Martin\nScope: Primary constructor = the constructor with the most race entries for the driver in that season (ties → lower constructorId), as in Milestone 2. Only drivers with entries in both seasons are compared; renamed teams with a new constructor id count as a change.",
    "answer_must_contain": [
     "Drivers_Changed"
    ],
@@ -2824,7 +2824,7 @@
      }
     ]
    },
-   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\nRace Entries: 21\n- Driver: Lewis Hamilton; Points: 408.0; Wins: 11; Podiums: 17\n- Driver: Sebastian Vettel; Points: 320.0; Wins: 5; Podiums: 12\n- Driver: Kimi Räikkönen; Points: 251.0; Wins: 1; Podiums: 12\n- Driver: Max Verstappen; Points: 249.0; Wins: 2; Podiums: 11\n- Driver: Valtteri Bottas; Points: 247.0; Wins: 0; Podiums: 8\n- Driver: Daniel Ricciardo; Points: 170.0; Wins: 2; Podiums: 2\n- Driver: Nico Hülkenberg; Points: 69.0; Wins: 0; Podiums: 0\n- Driver: Sergio Pérez; Points: 62.0; Wins: 0; Podiums: 1\n- Driver: Kevin Magnussen; Points: 56.0; Wins: 0; Podiums: 0\n- Driver: Carlos Sainz; Points: 53.0; Wins: 0; Podiums: 0",
+   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\nRace Entries: 21\n- Driver: Lewis Hamilton; Points: 408.0; Wins: 11; Podiums: 17\n- Driver: Sebastian Vettel; Points: 320.0; Wins: 5; Podiums: 12\n- Driver: Kimi Räikkönen; Points: 251.0; Wins: 1; Podiums: 12\n- Driver: Max Verstappen; Points: 249.0; Wins: 2; Podiums: 11\n- Driver: Valtteri Bottas; Points: 247.0; Wins: 0; Podiums: 8\n- Driver: Daniel Ricciardo; Points: 170.0; Wins: 2; Podiums: 2\n- Driver: Nico Hülkenberg; Points: 69.0; Wins: 0; Podiums: 0\n- Driver: Sergio Pérez; Points: 62.0; Wins: 0; Podiums: 1\n- Driver: Kevin Magnussen; Points: 56.0; Wins: 0; Podiums: 0\n- Driver: Carlos Sainz; Points: 53.0; Wins: 0; Podiums: 0\nScope: Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied. Top 10 rows only.",
    "answer_must_contain": [
     "Driver",
     "Points"
@@ -2890,7 +2890,7 @@
      }
     ]
    },
-   "direct_reading": "How many drivers took part in a season (or year range), and how many races.\n- Drivers Entered: 27; Drivers Who Started: 27; Races: 19; Name List Truncated: False; Driver Names: Bruno Senna, Lucas di Grassi, Felipe Massa, Nico Rosberg, Jenson Button, Jarno Trulli, Kamui Kobayashi, Karun Chandhok, Robert Kubica, Adrian Sutil, Sébastien Buemi, Sebastian Vettel, Lewis Hamilton, Jaime Alguersuari, Pedro de la Rosa, Vitaly Petrov, Vitantonio Liuzzi, Heikki Kovalainen, Michael Schumacher, Fernando Alonso, Timo Glock, Nico Hülkenberg, Rubens Barrichello, Mark Webber, Sakon Yamamoto, Nick Heidfeld, Christian Klien",
+   "direct_reading": "How many drivers took part in a season (or year range), and how many races.\n- Drivers Entered: 27; Drivers Who Started: 27; Races: 19; Name List Truncated: False; Driver Names: Bruno Senna, Lucas di Grassi, Felipe Massa, Nico Rosberg, Jenson Button, Jarno Trulli, Kamui Kobayashi, Karun Chandhok, Robert Kubica, Adrian Sutil, Sébastien Buemi, Sebastian Vettel, Lewis Hamilton, Jaime Alguersuari, Pedro de la Rosa, Vitaly Petrov, Vitantonio Liuzzi, Heikki Kovalainen, Michael Schumacher, Fernando Alonso, Timo Glock, Nico Hülkenberg, Rubens Barrichello, Mark Webber, Sakon Yamamoto, Nick Heidfeld, Christian Klien\nScope: Drivers_Entered counts drivers with at least one race entry (Result) in the season, including non-qualifiers; Drivers_Who_Started excludes entries that never started. At most 40 names are listed.",
    "answer_must_contain": [
     "Drivers_Entered"
    ],
@@ -2990,7 +2990,7 @@
      }
     ]
    },
-   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\n- Driver: Alain Prost; Points: 105.0; Wins: 7; Podiums: 14; Race Entries: 16\n- Driver: Ayrton Senna; Points: 94.0; Wins: 8; Podiums: 11; Race Entries: 16\n- Driver: Gerhard Berger; Points: 41.0; Wins: 1; Podiums: 5; Race Entries: 16\n- Driver: Thierry Boutsen; Points: 27.0; Wins: 0; Podiums: 5; Race Entries: 16\n- Driver: Michele Alboreto; Points: 24.0; Wins: 0; Podiums: 3; Race Entries: 16\n- Driver: Nelson Piquet; Points: 22.0; Wins: 0; Podiums: 3; Race Entries: 16\n- Driver: Derek Warwick; Points: 17.0; Wins: 0; Podiums: 0; Race Entries: 16\n- Driver: Ivan Capelli; Points: 17.0; Wins: 0; Podiums: 2; Race Entries: 16\n- Driver: Alessandro Nannini; Points: 12.0; Wins: 0; Podiums: 2; Race Entries: 16\n- Driver: Nigel Mansell; Points: 12.0; Wins: 0; Podiums: 2; Race Entries: 14",
+   "direct_reading": "Top drivers by points, wins or podiums over a year range (optionally at one circuit or for one constructor).\n- Driver: Alain Prost; Points: 105.0; Wins: 7; Podiums: 14; Race Entries: 16\n- Driver: Ayrton Senna; Points: 94.0; Wins: 8; Podiums: 11; Race Entries: 16\n- Driver: Gerhard Berger; Points: 41.0; Wins: 1; Podiums: 5; Race Entries: 16\n- Driver: Thierry Boutsen; Points: 27.0; Wins: 0; Podiums: 5; Race Entries: 16\n- Driver: Michele Alboreto; Points: 24.0; Wins: 0; Podiums: 3; Race Entries: 16\n- Driver: Nelson Piquet; Points: 22.0; Wins: 0; Podiums: 3; Race Entries: 16\n- Driver: Derek Warwick; Points: 17.0; Wins: 0; Podiums: 0; Race Entries: 16\n- Driver: Ivan Capelli; Points: 17.0; Wins: 0; Podiums: 2; Race Entries: 16\n- Driver: Alessandro Nannini; Points: 12.0; Wins: 0; Podiums: 2; Race Entries: 16\n- Driver: Nigel Mansell; Points: 12.0; Wins: 0; Podiums: 2; Race Entries: 14\nScope: Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied. Top 10 rows only.",
    "answer_must_contain": [
     "Driver"
    ],
@@ -3042,7 +3042,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Kimi Räikkönen; Code: RAI; Permanent Number: 7; Nationality: Finnish; Date Of Birth: 1979-10-17; Race Entries: 352; First Season: 2001; Last Season: 2021; Constructors: Sauber (2001–2001, 17 entries), McLaren (2002–2006, 88 entries), Ferrari (2007–2018, 152 entries), Lotus F1 (2012–2013, 37 entries), Alfa Romeo (2019–2021, 58 entries)",
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Kimi Räikkönen; Code: RAI; Permanent Number: 7; Nationality: Finnish; Date Of Birth: 1979-10-17; Race Entries: 352; First Season: 2001; Last Season: 2021; Constructors: Sauber (2001–2001, 17 entries), McLaren (2002–2006, 88 entries), Ferrari (2007–2018, 152 entries), Lotus F1 (2012–2013, 37 entries), Alfa Romeo (2019–2021, 58 entries)\nScope: Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
    "answer_must_contain": [
     "Nationality"
    ],
@@ -3091,7 +3091,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Charles Leclerc; Code: LEC; Permanent Number: 16; Nationality: Monegasque; Date Of Birth: 1997-10-16; Race Entries: 149; First Season: 2018; Last Season: 2024; Constructors: Sauber (2018–2018, 21 entries), Ferrari (2019–2024, 128 entries)",
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Charles Leclerc; Code: LEC; Permanent Number: 16; Nationality: Monegasque; Date Of Birth: 1997-10-16; Race Entries: 149; First Season: 2018; Last Season: 2024; Constructors: Sauber (2018–2018, 21 entries), Ferrari (2019–2024, 128 entries)\nScope: Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
    "answer_must_contain": [
     "Date_Of_Birth"
    ],
@@ -3139,7 +3139,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Lando Norris; Code: NOR; Permanent Number: 4; Nationality: British; Date Of Birth: 1999-11-13; Race Entries: 128; First Season: 2019; Last Season: 2024; Constructors: McLaren (2019–2024, 128 entries)",
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Lando Norris; Code: NOR; Permanent Number: 4; Nationality: British; Date Of Birth: 1999-11-13; Race Entries: 128; First Season: 2019; Last Season: 2024; Constructors: McLaren (2019–2024, 128 entries)\nScope: Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
    "answer_must_contain": [
     "Permanent_Number"
    ],
@@ -3192,7 +3192,7 @@
      }
     ]
    },
-   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Fernando Alonso; Code: ALO; Permanent Number: 14; Nationality: Spanish; Date Of Birth: 1981-07-29; Race Entries: 404; First Season: 2001; Last Season: 2024; Constructors: Minardi (2001–2001, 17 entries), Renault (2003–2009, 106 entries), McLaren (2007–2018, 95 entries), Ferrari (2010–2014, 96 entries), Alpine F1 Team (2021–2022, 44 entries), Aston Martin (2023–2024, 46 entries)",
+   "direct_reading": "A driver's personal details (code, number, nationality, date of birth) and the constructors they drove for.\n- Driver: Fernando Alonso; Code: ALO; Permanent Number: 14; Nationality: Spanish; Date Of Birth: 1981-07-29; Race Entries: 404; First Season: 2001; Last Season: 2024; Constructors: Minardi (2001–2001, 17 entries), Renault (2003–2009, 106 entries), McLaren (2007–2018, 95 entries), Ferrari (2010–2014, 96 entries), Alpine F1 Team (2021–2022, 44 entries), Aston Martin (2023–2024, 46 entries)\nScope: Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.",
    "answer_must_contain": [
     "Constructors"
    ],
@@ -3277,6 +3277,54 @@
    "direct_reading": "Sorry, I don't have the knowledge to answer that question.",
    "answer_must_contain": [],
    "note": ""
+  },
+  {
+   "id": "Q38",
+   "group": "driver_performance",
+   "kind": "ambiguous",
+   "question": "How many podiums did Verstappen score in 2016?",
+   "intent": "driver_performance",
+   "entities": {
+    "drivers": [
+     {
+      "driverId": 830,
+      "name": "Max Verstappen"
+     }
+    ],
+    "constructors": [],
+    "circuits": [],
+    "races": [],
+    "year_from": 2016,
+    "year_to": 2016
+   },
+   "status": "ok",
+   "message": "",
+   "context": {
+    "template": "driver_stats",
+    "template_description": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.",
+    "scope_of_figures": "Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+    "status": "ok",
+    "results": [
+     {
+      "Driver": "Max Verstappen",
+      "Race_Entries": 21,
+      "Starts": 21,
+      "Wins": 1,
+      "Podiums": 7,
+      "Points": 204.0,
+      "Avg_Finish": 6.9,
+      "Best_Finish": 1,
+      "Classified_Finishes": 18,
+      "First_Year": 2016,
+      "Last_Year": 2016
+     }
+    ]
+   },
+   "direct_reading": "A driver's entries, starts, wins, podiums, points and average finish, optionally filtered by year range, circuit and constructor.\n- Driver: Max Verstappen; Race Entries: 21; Starts: 21; Wins: 1; Podiums: 7; Points: 204.0; Avg Finish: 6.9; Best Finish: 1; Classified Finishes: 18; First Year: 2016; Last Year: 2016\nScope: Grand Prix results only (sprint races are not in the graph). A win is position 1 and a podium is a classified finish in the top 3. Average and best finish use positionOrder over races the driver started (non-qualifiers excluded).",
+   "answer_must_contain": [
+    "Podiums"
+   ],
+   "note": "Max and Jos Verstappen share the surname, but only Max has results in 2016, so the season resolves the name from the data (no guess). Without a year, 'Verstappen' still asks. Changed from 'ask' after the season filter was added to entity extraction."
   }
  ],
  "explanations": [
@@ -3344,6 +3392,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Charles Leclerc",
     "race": "2024 Monaco Grand Prix",
     "race_date": "2024-05-26",
@@ -3533,6 +3582,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Alexander Albon",
     "race": "2023 Canadian Grand Prix",
     "race_date": "2023-06-18",
@@ -3722,6 +3772,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Lando Norris",
     "race": "2024 Miami Grand Prix",
     "race_date": "2024-05-05",
@@ -3911,6 +3962,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Max Verstappen",
     "race": "2023 Saudi Arabian Grand Prix",
     "race_date": "2023-03-19",
@@ -4111,6 +4163,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Fernando Alonso",
     "race": "2023 Bahrain Grand Prix",
     "race_date": "2023-03-05",
@@ -4300,6 +4353,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Pierre Gasly",
     "race": "2022 Belgian Grand Prix",
     "race_date": "2022-08-28",
@@ -4489,6 +4543,7 @@
     }
    ],
    "context": {
+    "availability_notes": [],
     "driver": "Charles Leclerc",
     "race": "2025 Monaco Grand Prix",
     "race_date": "2024-12-09",

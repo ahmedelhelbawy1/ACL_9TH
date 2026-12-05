@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import statistics
@@ -106,14 +107,21 @@ def save_call(rec: dict) -> None:
         f.write(json.dumps(rec, ensure_ascii=False) + '\n')
 
 
+def prompt_sha(messages: list[dict]) -> str:
+    return hashlib.sha1(json.dumps(messages, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:12]
+
+
 def call(cache: dict, key: str, model_id: str, messages: list[dict], sleep: float) -> dict:
-    """One model call, cached. Failed calls are NOT cached, so a rerun retries them."""
-    if key in cache:
+    """One model call, cached. Failed calls are NOT cached, so a rerun retries them. A cached answer is
+    reused only if it was made from exactly the same prompt (its fingerprint matches); answers saved
+    before fingerprints existed are kept, and capture_llm_contexts removes them if their context changed."""
+    sha = prompt_sha(messages)
+    if key in cache and cache[key].get('prompt_sha') in (None, sha):
         return cache[key]
     try:
         reply = chat(model_id, messages)
         rec = {'key': key, 'model': model_id, 'ok': True, 'answer': reply['text'], 'latency_s': reply['latency_s'],
-               'input_tokens': reply['input_tokens'], 'output_tokens': reply['output_tokens']}
+               'input_tokens': reply['input_tokens'], 'output_tokens': reply['output_tokens'], 'prompt_sha': sha}
         cache[key] = rec
         save_call(rec)
     except LLMError as exc:
@@ -309,11 +317,13 @@ def qualitative_sheet(data, cache, models, style, version, causal_flag) -> None:
     picked: list[tuple[str, str, str, dict | None]] = []      # (intent, id, question, qa item or None)
     by_group: dict[str, list] = {}
     for it in data['qa']:
-        if it['group'] == 'out_of_scope' or it['status'] == 'ok':
-            by_group.setdefault(it['group'], []).append(it)
+        by_group.setdefault(it['group'], []).append(it)
     for group, items in by_group.items():
-        oos = [i for i in items if i['kind'] == 'out_of_scope'] if group == 'out_of_scope' else items
-        for it in (oos or items)[:4]:
+        if group == 'out_of_scope':                    # the 4 standalone out-of-scope questions
+            chosen = [i for i in items if i['kind'] == 'out_of_scope'][:4]
+        else:                                          # answered questions first, then empty-result ones
+            chosen = ([i for i in items if i['status'] == 'ok'] + [i for i in items if i['status'] != 'ok'])[:4]
+        for it in chosen:
             picked.append((group, it['id'], it['question'], it))
     for case in data['explanations'][:4]:
         picked.append(('podium_prediction', case['id'], case['message'], None))

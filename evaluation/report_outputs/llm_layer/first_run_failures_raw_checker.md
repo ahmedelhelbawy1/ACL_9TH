@@ -1,0 +1,323 @@
+# LLM answer failures (for the error analysis)
+
+## `groq/openai/gpt-oss-120b` — v1 few_shot: 11 failing answers
+
+- **Q14** (race_circuit_facts, the model misread the rows): Driver=Felipe Massa not stated
+  - Q: Who finished on the podium of the 2008 Brazilian Grand Prix?
+  - A: The podium for the 2008 Brazilian Grand Prix was: 1️⃣ Felipe Massa (Ferrari), 2️⃣ Fernando Alonso (Renault) and 3️⃣ Kimi Räikkönen (Ferrari). These positions are the classified 1–3 finishers of the Grand Prix, with sprints excluded.
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: Imola’s Autodromo Enzo e Dino Ferrari has hosted 31 Grands Prix. These figures count the Grand Prix (Race nodes) at this circuit in the graph from 1950 to 2024.
+- **Q17** (qualifying_grid, the model misread the rows): Driver=Charles Leclerc not stated
+  - Q: Who qualified on pole for the 2022 Monaco Grand Prix?
+  - A: Charles Leclerc qualified on pole for the 2022 Monaco Grand Prix, posting a Q3 time of 1:11.376. These figures come from qualifying sessions, where pole is qualifying position 1.
+- **Q19** (qualifying_grid, hallucination): number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made 2 Q3 appearances in 2018. These figures come from qualifying records, where Q3 appearances are tracked from 2006 onward.
+- **Q20** (qualifying_grid, the model misread the rows): Driver=Ayrton Senna not stated
+  - Q: Who was on pole at the 1988 Monaco Grand Prix?
+  - A: Ayrton Senna was on pole at the 1988 Monaco Grand Prix, starting from Grid_Position 1. This comes from the race‑starting‑grid data, since no qualifying session is stored for that event.
+- **Q21** (pit_stops, the model misread the rows): Driver=Oscar Piastri not stated; number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: Oscar Piastri set the fastest pit stop at the 2023 Qatar Grand Prix, with a duration of 27.489 seconds (Stop 3 on Lap 43). These figures come from pit‑stop data covering 2011–2024, where duration is measured from pit entry to exit.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen made 4 pit stops during the 2022 Dutch Grand Prix (each row shows Total_Stops_In_Race: 4). These figures come from pit‑stop data that covers 2011–2024.
+- **Q23** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?
+  - A: The average number of pit stops per driver at the 2021 Bahrain Grand Prix was 2.11. This figure comes from pit‑stop data covering 2011–2024 and is calculated only over drivers who made at least one stop in the race.
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: The drivers who changed their primary team between 2020 and 2021 were Esteban Ocon (Renault → Alpine F1 Team), Sergio Pérez (Racing Point → Red Bull), Daniel Ricciardo (Renault → McLaren), Carlos Sainz (McLaren → Ferrari), Lance Stroll (Racing Point → Aston Martin) and Sebastian Vettel (Ferrari → Aston Martin). These figures reflect primary‑constructor changes for drivers who raced in both seasons.
+- **Q30** (driver_profile, the model misread the rows): Date_Of_Birth=1997-10-16 not stated
+  - Q: When was Charles Leclerc born?
+  - A: Charles Leclerc was born on 1997‑10‑16. These personal details come from the driver node in the knowledge graph.
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso drove for Minardi (2001–2001, 17 entries), Renault (2003–2009, 106 entries), McLaren (2007–2018, 95 entries), Ferrari (2010–2014, 96 entries), Alpine F1 Team (2021–2022, 44 entries) and Aston Martin (2023–2024, 46 entries). These constructors come from race‑result data covering the 1950–2024 seasons.
+
+## `groq/openai/gpt-oss-120b` — v1 zero_shot: 20 failing answers
+
+- **Q03** (driver_performance, the model misread the rows): Driver=Lewis Hamilton not stated
+  - Q: Which driver scored the most podiums in 2016?
+  - A: Lewis Hamilton scored the most podiums in 2016, with **17** podiums.   These figures are “Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped‑score rules and sprint points are not applied.”
+- **Q05** (constructor_performance, hallucination): number 2 not in the context
+  - Q: What was the reliability record of Williams from 2014 to 2021?
+  - A: Williams had a reliability of 0.831 from 2014 to 2021. Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status “Finished” or “+n Laps”), with Not_Classified counting all other statuses.
+- **Q06** (constructor_performance, hallucination): number 2 not in the context; number 0 not in the context
+  - Q: How many Grand Prix wins did Ferrari take in 2019?
+  - A: Ferrari recorded **3 Grand Prix wins** in 2019.    *Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status “Finished” or “+n Laps”), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints).*
+- **Q07** (constructor_performance, the model misread the rows): Constructor=Alfa Romeo not stated; number 12 not in the context
+  - Q: Which constructor retired the most cars in 2022?
+  - A: Alfa Romeo retired the most cars in 2022, with **11** non‑classified entries.   *Scope of the figures: Same definitions as constructor_stats; only constructors with at least the minimum number of entries are listed, top 12 rows only.*
+- **Q14** (race_circuit_facts, the model misread the rows): Driver=Felipe Massa not stated
+  - Q: Who finished on the podium of the 2008 Brazilian Grand Prix?
+  - A: The podium for the 2008 Brazilian Grand Prix was: 1️⃣ Felipe Massa (Ferrari), 2️⃣ Fernando Alonso (Renault) and 3️⃣ Kimi Räikkönen (Ferrari). Scope of the figures: Podium = classified positions 1–3 of the Grand Prix (sprints excluded).
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: Imola’s Autodromo Enzo e Dino Ferrari has hosted **31 Grand Prix** races (as counted by the “Races_Held” field).   *These figures count Grand Prix (Race nodes) at this circuit in the graph for the years 1950–2024 and the requested years.*
+- **Q16** (race_circuit_facts, hallucination): number 1950 not in the context; number 10 not in the context
+  - Q: Where is the Suzuka circuit located?
+  - A: The Suzuka Circuit is located in **Suzuka, Japan**. (The figures shown are based on the graph’s count of Grand Prix races held at this circuit from 1950–2024, with the trace drawing the 10 most recent races.)
+- **Q17** (qualifying_grid, the model misread the rows): Driver=Charles Leclerc not stated; number 1994 not in the context; number 2003 not in the context
+  - Q: Who qualified on pole for the 2022 Monaco Grand Prix?
+  - A: Charles Leclerc qualified on pole for the 2022 Monaco Grand Prix.   Qualifying figures are available from 1994 (complete from 2003).
+- **Q18** (qualifying_grid, the model misread the rows): Driver=Valtteri Bottas not stated
+  - Q: Which driver gained the most places from the grid at Monza in 2021?
+  - A: Valtteri Bottas gained the most places, moving from grid 19 to finish 3 for a gain of 16 places. (Places gained = grid position − classified finishing position; pit‑lane starts and non‑classified finishers are excluded.)
+- **Q19** (qualifying_grid, hallucination): number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made **2 Q3 appearances** in 2018.   These figures come from Qualifying nodes (Q3 exists only from 2006).
+- **Q20** (qualifying_grid, the model misread the rows): Driver=Ayrton Senna not stated
+  - Q: Who was on pole at the 1988 Monaco Grand Prix?
+  - A: Ayrton Senna was on pole for the 1988 Monaco Grand Prix. No qualifying session is stored for this race, so this is the starting grid from the race results (grid 1 = started first).
+- **Q21** (pit_stops, the model misread the rows): Driver=Oscar Piastri not stated; number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri’s stop 3 on lap 43, timed at 27.489 seconds. Pit‑stop data covers 2011–2024.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen made **4** pit stops at the 2022 Dutch Grand Prix (Stop Numbers 1‑4).   Pit‑stop data covers 2011–2024 and measures the duration from pit‑lane entry to exit.
+- **Q23** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?
+  - A: At the 2021 Bahrain Grand Prix the average number of pit stops per driver was **2.11** (19 drivers made stops for a total of 40 stops).   The figures cover pit‑stop data from 2011 to 2024 and include only drivers who made at least one stop.
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: The drivers who changed their primary constructor between 2020 and 2021 were **Esteban Ocon** (Renault → Alpine F1 Team), **Sergio Pérez** (Racing Point → Red Bull), **Daniel Ricciardo** (Renault → McLaren), **Carlos Sainz** (McLaren → Ferrari), **Lance Stroll** (Racing Point → Aston Martin) and **Sebastian Vettel** (Ferrari → Aston Martin).    *Scope of the figures: Primary constructor = the constructor with the most race entries for the driver in that season (ties → lower constructorId), and only drivers with entries in both seasons are compared; renamed teams with a new constructor id count as a change.*
+- **Q26** (season_history, the model misread the rows): Driver=Lewis Hamilton not stated
+  - Q: Who topped the points table in 2018?
+  - A: Lewis Hamilton topped the 2018 points table with **408.0** points.   These figures are “Summed Grand Prix points from race results (sprints excluded). This is NOT the official championship table: historical dropped-score rules and sprint points are not applied.”
+- **Q28** (season_history, the model misread the rows): Driver=Alain Prost not stated
+  - Q: Who took the 1988 drivers' title?
+  - A: Alain Prost won the 1988 drivers’ title, topping the list with 105.0 points.   These figures are summed Grand Prix points from race results (sprints excluded).
+- **Q29** (driver_profile, hallucination): number 1950 not in the context; number 2024 not in the context
+  - Q: What is Kimi Räikkönen's nationality?
+  - A: Kimi Räikkönen’s nationality is **Finnish**【{"Driver":"Kimi Räikkönen","Nationality":"Finnish"}】.   The figures are personal details stored on the Driver node, with constructors and seasons derived from race results 1950–2024.
+- **Q30** (driver_profile, the model misread the rows): Date_Of_Birth=1997-10-16 not stated
+  - Q: When was Charles Leclerc born?
+  - A: Charles Leclerc was born on **1997‑10‑16**.   The figures are personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers).
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso has driven for the following teams: Minardi (2001–2001, 17 entries), Renault (2003–2009, 106 entries), McLaren (2007–2018, 95 entries), Ferrari (2010–2014, 96 entries), Alpine F1 Team (2021–2022, 44 entries) and Aston Martin (2023–2024, 46 entries). These constructors and seasons come from race results 1950–2024.
+
+## `groq/openai/gpt-oss-20b` — v1 few_shot: 8 failing answers
+
+- **Q13** (race_circuit_facts, the model misread the rows): Driver=Max Verstappen not stated
+  - Q: Who won the 2019 German Grand Prix?
+  - A: Max Verstappen won the 2019 German Grand Prix. The podium figures are classified positions 1–3 of the Grand Prix (sprints excluded).
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: There have been 31 Grands Prix held at Imola. These counts come from the Races_Held figure, which tallies Race nodes at the circuit from 1950–2024.
+- **Q18** (qualifying_grid, the model misread the rows): Driver=Valtteri Bottas not stated
+  - Q: Which driver gained the most places from the grid at Monza in 2021?
+  - A: Valtteri Bottas gained the most places from the grid at Monza in 2021, moving from 19th to 3rd for a total of 16 places. These figures are calculated as grid position minus classified finishing position, excluding pit‑lane starts and non‑classified finishers.
+- **Q21** (pit_stops, the model misread the rows): Driver=Oscar Piastri not stated; number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri’s 27.489‑second stop on lap 43. These figures come from pit‑stop data covering 2011–2024, measuring the time from pit entry to exit.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen made 4 pit stops during the 2022 Dutch Grand Prix. These figures come from pit‑stop data that covers 2011–2024.
+- **Q23** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?
+  - A: On average, each driver made 2.11 stops at the 2021 Bahrain Grand Prix. This figure comes from pit‑stop data covering 2011–2024, averaged over drivers who made at least one stop.
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: The drivers who switched teams between 2020 and 2021 are: Esteban Ocon (Team_Before: Renault → Team_After: Alpine F1 Team), Sergio Pérez (Team_Before: Racing Point → Team_After: Red Bull), Daniel Ricciardo (Team_Before: Renault → Team_After: McLaren), Carlos Sainz (Team_Before: McLaren → Team_After: Ferrari), Lance Stroll (Team_Before: Racing Point → Team_After: Aston Martin), and Sebastian Vettel (Team_Before: Ferrari → Team_After: Aston Martin). These figures are based on the primary constructor for each driver in each season.
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso drove for the following teams:   - Minardi (2001–2001, 17 entries)   - Renault (2003–2009, 106 entries)   - McLaren (2007–2018, 95 entries)   - Ferrari (2010–2014, 96 entries)   - Alpine F1 Team (2021–2022, 44 entries)   - Aston Martin (2023–2024, 46 entries).    These constructor and season details come from race results 1950–2024.
+
+## `groq/openai/gpt-oss-20b` — v1 zero_shot: 15 failing answers
+
+- **Q05** (constructor_performance, hallucination): number 2 not in the context; number 2 not in the context
+  - Q: What was the reliability record of Williams from 2014 to 2021?
+  - A: Williams’ reliability from 2014 to 2021 was **0.831** (classified finishes divided by entries).   *Scope: Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status “Finished” or “+n Laps”, same definition as Milestone 2), from 0 to 1.*
+- **Q06** (constructor_performance, hallucination): number 2 not in the context; number 2 not in the context; number 0 not in the context
+  - Q: How many Grand Prix wins did Ferrari take in 2019?
+  - A: Ferrari took **3** Grand Prix wins in 2019.   Scope of the figures: Entries are car entries (usually 2 per race). Reliability = classified finishes / entries (status “Finished” or “+n Laps”, same definition as Milestone 2), from 0 to 1. Not_Classified counts every other status (retirements, accidents, DSQ, DNQ). Points are Grand Prix points only (no sprints).
+- **Q07** (constructor_performance, hallucination): number 12 not in the context
+  - Q: Which constructor retired the most cars in 2022?
+  - A: The constructor that retired the most cars in 2022 was **Alfa Romeo**, with **11** cars not classified.   Scope of the figures: Same definitions as constructor_stats. Only constructors with at least the minimum number of entries are listed; top 12 rows only.
+- **Q13** (race_circuit_facts, the model misread the rows): Driver=Max Verstappen not stated
+  - Q: Who won the 2019 German Grand Prix?
+  - A: Max Verstappen won the 2019 German Grand Prix.   Scope of the figures: Podium = classified positions 1–3 of the Grand Prix (sprints excluded).
+- **Q14** (race_circuit_facts, the model misread the rows): Driver=Felipe Massa not stated
+  - Q: Who finished on the podium of the 2008 Brazilian Grand Prix?
+  - A: The podium finishers were Felipe Massa, Fernando Alonso and Kimi Räikkönen.   Scope of the figures: Podium = classified positions 1–3 of the Grand Prix (sprints excluded).
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: There have been **31** Grands Prix held at Imola.   *Scope of the figures: Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years.*
+- **Q16** (race_circuit_facts, hallucination): number 1950 not in the context; number 10 not in the context
+  - Q: Where is the Suzuka circuit located?
+  - A: The Suzuka Circuit is located in Suzuka, Japan.   *Scope of figures: Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years. Location and country are as stored on the Circuit node. The trace draws the 10 most recent races.*
+- **Q17** (qualifying_grid, hallucination): number 1994 not in the context; number 2003 not in the context
+  - Q: Who qualified on pole for the 2022 Monaco Grand Prix?
+  - A: Charles Leclerc qualified on pole for the 2022 Monaco Grand Prix.   Qualifying sessions are in the graph from 1994 (complete from 2003).
+- **Q18** (qualifying_grid, hallucination): number 0 not in the context
+  - Q: Which driver gained the most places from the grid at Monza in 2021?
+  - A: The driver who gained the most places from the grid at Monza in 2021 was **Valtteri Bottas** (Mercedes), who moved from 19th to 3rd, gaining **16** places.   *Places gained = grid position − classified finishing position. Pit‑lane starts (grid 0) and non‑classified finishers are excluded. Top 5 rows only.*
+- **Q19** (qualifying_grid, hallucination): number 2003 not in the context; number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made **2** Q3 appearances in 2018.   The figures come from Qualifying nodes (complete from 2003) and include Q3 data (available from 2006).
+- **Q21** (pit_stops, the model misread the rows): Driver=Oscar Piastri not stated; number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri’s 27.489‑second stop on lap 43.   Pit‑stop data covers 2011–2024. The duration is the time from pit entry to pit exit (whole pit‑lane time), not the stationary tyre change.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen made **4** pit stops during the 2022 Dutch Grand Prix.   Pit‑stop data covers 2011–2024. Duration is pit‑lane time (entry to exit).
+- **Q23** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?
+  - A: At the 2021 Bahrain Grand Prix, drivers averaged **2.11 pit stops** each.   **Scope of the figures:** Pit-stop data covers 2011–2024. The average is over drivers who made at least one stop in a race (drivers with zero stops have no PitStop nodes).
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated; number 2 not in the context
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: The drivers who switched teams between 2020 and 2021 are:  - Esteban Ocon – from Renault to Alpine F1 Team   - Sergio Pérez – from Racing Point to Red Bull   - Daniel Ricciardo – from Renault to McLaren   - Carlos Sainz – from McLaren to Ferrari   - Lance Stroll – from Racing Point to Aston Martin   - Sebastian Vettel – from Ferrari to Aston Martin    Scope of the figures: Primary constructor = the constructor with the most race entries for the driver in that season (ties → lower constructorId), as in Milestone 2. Only drivers with entries in both seasons are compared; renamed teams with a new constructor id count as a change.
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso drove for the following teams: Minardi (2001–2001, 17 entries), Renault (2003–2009, 106 entries), McLaren (2007–2018, 95 entries), Ferrari (2010–2014, 96 entries), Alpine F1 Team (2021–2022, 44 entries), and Aston Martin (2023–2024, 46 entries).   The scope of the figures is: Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers). Constructors and seasons come from race results 1950–2024.
+
+## `groq/qwen/qwen3.8-27b` — v1 few_shot: 8 failing answers
+
+- **Q07** (constructor_performance, hallucination): number 12 not in the context
+  - Q: Which constructor retired the most cars in 2022?
+  - A: Alfa Romeo retired the most cars in 2022 with 11 non-classified entries. These figures are based on constructors with a minimum number of entries, showing the top 12 teams.
+- **Q09** (head_to_head, the model misread the rows): Driver_B_Ahead=12 not stated
+  - Q: Between Lando Norris and Daniel Ricciardo at McLaren, who finished in front more often?
+  - A: Lando Norris finished in front of Daniel Ricciardo more often, leading in 32 of their 44 shared races at McLaren. These figures only count races where both drivers were teammates at the same constructor.
+- **Q10** (head_to_head, the model misread the rows): Driver_B_Ahead=33 not stated
+  - Q: Lewis Hamilton vs Nico Rosberg as Mercedes teammates: who came out on top?
+  - A: Lewis Hamilton came out on top, finishing ahead of Nico Rosberg in 45 of their 78 shared races at Mercedes. These figures only count races where both drivers were teammates, and "ahead" is based on race position order.
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: A total of 31 Grands Prix have been held at the Autodromo Enzo e Dino Ferrari in Imola. This count covers all races in the graph from 1950 to 2024.
+- **Q19** (qualifying_grid, hallucination): number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made 2 Q3 appearances in 2018. These figures come from qualifying records, where Q3 data exists only from 2006 onwards.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen pitted 4 times during the 2022 Dutch Grand Prix. These figures reflect pit-lane time from entry to exit for the 2011–2024 period.
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: Six drivers switched teams between 2020 and 2021: Esteban Ocon, Sergio Pérez, Daniel Ricciardo, Carlos Sainz, Lance Stroll, and Sebastian Vettel. This comparison is based on the primary constructor with the most race entries for each driver in both seasons.
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso drove for Minardi, Renault, McLaren, Ferrari, Alpine F1 Team, and Aston Martin. These teams and seasons are derived from race results between 1950 and 2024.
+
+## `groq/qwen/qwen3.8-27b` — v1 zero_shot: 11 failing answers
+
+- **Q07** (constructor_performance, hallucination): number 12 not in the context
+  - Q: Which constructor retired the most cars in 2022?
+  - A: Alfa Romeo retired the most cars in 2022 with 11 "Not_Classified" entries. These figures cover constructors with at least the minimum number of entries, listing only the top 12 rows.
+- **Q09** (head_to_head, the model misread the rows): Driver_B_Ahead=12 not stated
+  - Q: Between Lando Norris and Daniel Ricciardo at McLaren, who finished in front more often?
+  - A: Lando Norris finished in front of Daniel Ricciardo more often, leading in 32 of their 44 shared races at McLaren between 2021 and 2022. These figures cover only races where both drivers drove for the same constructor, comparing their position order even if one or both retired.
+- **Q10** (head_to_head, the model misread the rows): Driver_B_Ahead=33 not stated
+  - Q: Lewis Hamilton vs Nico Rosberg as Mercedes teammates: who came out on top?
+  - A: Lewis Hamilton came out on top, finishing ahead of Nico Rosberg in 45 of their 78 shared races with Mercedes between 2013 and 2016. These figures only cover races where both drivers drove for the same constructor, counting "ahead" by position order even if one or both retired.
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: A total of 31 Grands Prix have been held at the Autodromo Enzo e Dino Ferrari in Imola, Italy. These figures count Grand Prix (Race nodes) at this circuit in the graph (1950–2024) and the requested years.
+- **Q16** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: Where is the Suzuka circuit located?
+  - A: The Suzuka Circuit is located in Suzuka, Japan. It has hosted 34 races, specifically the Japanese Grand Prix, from its first year in 1987 through 2024. These figures cover the 1950–2024 seasons as stored in the knowledge graph.
+- **Q17** (qualifying_grid, hallucination): number 1994 not in the context; number 2003 not in the context
+  - Q: Who qualified on pole for the 2022 Monaco Grand Prix?
+  - A: Charles Leclerc qualified on pole for the 2022 Monaco Grand Prix with a Q3 time of 1:11.376. Note that qualifying sessions are in the graph from 1994 (complete from 2003), and pole refers to qualifying position 1.
+- **Q19** (qualifying_grid, hallucination): number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made 2 Q3 appearances in 2018. These figures are derived from Qualifying nodes, where Q3 data exists only from 2006 onwards.
+- **Q21** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: The fastest pit stop at the 2023 Qatar Grand Prix was recorded by Oscar Piastri with a duration of 27.489 seconds. Please note that pit-stop data covers 2011–2024, and the duration represents the time from pit entry to pit exit.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen made 4 pit stops during the 2022 Dutch Grand Prix. Pit-stop data covers 2011–2024, with duration defined as pit-lane time from entry to exit.
+- **Q23** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?
+  - A: At the 2021 Bahrain Grand Prix, the average number of pit stops per driver was 2.11. This figure is based on 19 driver race entries with stops, totaling 40 stops. Please note that pit-stop data covers 2011–2024, and the average is over drivers who made at least one stop in a race.
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso drove for Minardi, Renault, McLaren, Ferrari, Alpine F1 Team, and Aston Martin. These figures are based on race results from 1950–2024.
+
+## `ollama/llama3.2:3b` — v1 few_shot: 11 failing answers
+
+- **Q07** (constructor_performance, the model misread the rows): Constructor=Alfa Romeo not stated
+  - Q: Which constructor retired the most cars in 2022?
+  - A: The knowledge graph has no data to answer that question.
+- **Q15** (race_circuit_facts, the model misread the rows): Races_Held=31 not stated
+  - Q: How many Grands Prix have been held at Imola?
+  - A: Thirty-one Grands Prix have been held at Imola, at the Autodromo Enzo e Dino Ferrari circuit. The circuit has hosted Grands Prix since 1980 and is located in Imola, Italy.
+- **Q17** (qualifying_grid, hallucination): number 1994 not in the context; number 2003 not in the context
+  - Q: Who qualified on pole for the 2022 Monaco Grand Prix?
+  - A: Charles Leclerc qualified on pole for the 2022 Monaco Grand Prix. The scope of the figures is that they come from qualifying sessions, which exist from 1994 (complete from 2003).
+- **Q18** (qualifying_grid, the model misread the rows): Places_Gained=16 not stated
+  - Q: Which driver gained the most places from the grid at Monza in 2021?
+  - A: Valtteri Bottas gained the most places from the grid at Monza in 2021, moving up from 19th to 3rd. This is calculated by subtracting the finish position from the grid position. The scope of the figures is places gained = grid position − classified finishing position.
+- **Q19** (qualifying_grid, hallucination): number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made 2 Q3 appearances in 2018. The figures come from qualifying records, where Q3 appearances are part of the data from 2006 onwards.
+- **Q21** (pit_stops, the model misread the rows): Driver=Oscar Piastri not stated; Duration=27.489 not stated; number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: The fastest pit stop at the 2023 Qatar Grand Prix was by Lando Norris, with a duration of 27.611 seconds. Note that these figures cover pit-stop data from 2011-2024.
+- **Q22** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: How many times did Max Verstappen pit during the 2022 Dutch Grand Prix?
+  - A: Max Verstappen made 4 pit stops during the 2022 Dutch Grand Prix. The knowledge graph covers pit-stop data from 2011-2024, specifically pit-lane time.
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: Six drivers switched teams between 2020 and 2021: Esteban Ocon, Sergio Pérez, Daniel Ricciardo, Carlos Sainz, Lance Stroll, and Sebastian Vettel. These drivers changed constructors due to team changes. The scope of the figures is summed Grand Prix points from race results (sprint races excluded).
+- **Q27** (season_history, the model misread the rows): Drivers_Entered=27 not stated
+  - Q: How many different drivers took part in the 2010 season?
+  - A: Twenty-seven different drivers took part in the 2010 season. The scope of the figures is drivers with at least one race entry in the season.
+- **Q30** (driver_profile, the model misread the rows): Date_Of_Birth=1997-10-16 not stated
+  - Q: When was Charles Leclerc born?
+  - A: Charles Leclerc was born on October 16, 1997. The knowledge graph provides personal details such as nationality, constructors, and seasons, but not birth dates for all drivers.
+- **Q32** (driver_profile, hallucination): number 1950 not in the context
+  - Q: Which teams did Fernando Alonso drive for?
+  - A: Fernando Alonso drove for Minardi, Renault, McLaren, Ferrari, Alpine F1 Team, and Aston Martin. Note that these figures come from race results from 1950-2024.
+
+## `ollama/llama3.2:3b` — v1 zero_shot: 15 failing answers
+
+- **Q01** (driver_performance, the model misread the rows): Wins=6 not stated; number 4 not in the context
+  - Q: How many races did Lewis Hamilton win at Silverstone before 2020?
+  - A: Lewis Hamilton won 4 races at Silverstone before 2020.  The knowledge graph only includes Grand Prix results.
+- **Q05** (constructor_performance, hallucination): number 2 not in the context
+  - Q: What was the reliability record of Williams from 2014 to 2021?
+  - A: According to the knowledge graph, Williams' reliability record from 2014 to 2021 was 0.831, indicating a high level of reliability.   The scope of the figures is: Entries are car entries (usually 2 per race).
+- **Q06** (constructor_performance, hallucination): number 2 not in the context
+  - Q: How many Grand Prix wins did Ferrari take in 2019?
+  - A: Ferrari took 3 Grand Prix wins in 2019.  The scope of the figures is: Entries are car entries (usually 2 per race).
+- **Q07** (constructor_performance, the model misread the rows): Constructor=Alfa Romeo not stated
+  - Q: Which constructor retired the most cars in 2022?
+  - A: The constructor that retired the most cars in 2022 is Aston Martin, with 6 non-classified entries.  The scope of the figures is Same definitions as constructor_stats.
+- **Q08** (constructor_performance, hallucination): number 2 not in the context
+  - Q: Points scored by redbull in 2021?
+  - A: According to the knowledge graph, Red Bull scored 578.5 points in 2021.  The scope of the figures is: Entries are car entries (usually 2 per race).
+- **Q15** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: How many Grands Prix have been held at Imola?
+  - A: According to the knowledge graph, 31 Grands Prix have been held at Imola, also known as the Autodromo Enzo e Dino Ferrari.  Scope of figures: The count of Grand Prix (Race nodes) at this circuit in the graph (1950–2024).
+- **Q16** (race_circuit_facts, hallucination): number 1950 not in the context
+  - Q: Where is the Suzuka circuit located?
+  - A: The Suzuka circuit is located in Suzuka, Japan.  The knowledge graph has data for this circuit, including the country and location.  Scope of figures: Races_Held counts Grand Prix (Race nodes) at this circuit in the graph (1950–2024).
+- **Q17** (qualifying_grid, hallucination): number 1994 not in the context; number 2003 not in the context
+  - Q: Who qualified on pole for the 2022 Monaco Grand Prix?
+  - A: According to the knowledge graph, Charles Leclerc qualified on pole for the 2022 Monaco Grand Prix.  The scope of the figures is: Qualifying sessions are in the graph from 1994 (complete from 2003).
+- **Q19** (qualifying_grid, hallucination): number 1994 not in the context; number 2003 not in the context; number 2006 not in the context
+  - Q: How many Q3 appearances did Fernando Alonso make in 2018?
+  - A: Fernando Alonso made 2 Q3 appearances in 2018.  The scope of the figures is: Poles, front rows, Q3 appearances and the average come from Qualifying nodes, which exist from 1994 (complete from 2003); Q3 exists only from 2006.
+- **Q20** (qualifying_grid, the model misread the rows): Driver=Ayrton Senna not stated
+  - Q: Who was on pole at the 1988 Monaco Grand Prix?
+  - A: The question is answered by the results themselves. According to the results, Alain Prost was on pole at the 1988 Monaco Grand Prix.  Scope of figures: No qualifying session is stored for this race, so this is the starting grid from the race results.
+- **Q21** (pit_stops, the model misread the rows): Driver=Oscar Piastri not stated; Duration=27.489 not stated; number 2011 not in the context; number 2024 not in the context
+  - Q: What was the fastest pit stop at the 2023 Qatar Grand Prix?
+  - A: The fastest pit stop at the 2023 Qatar Grand Prix was by Yuki Tsunoda, with a duration of 27.596 seconds.   The knowledge graph covers pit-stop data from 2011–2024.
+- **Q23** (pit_stops, hallucination): number 2011 not in the context; number 2024 not in the context
+  - Q: On average, how many stops did each driver make at the 2021 Bahrain Grand Prix?
+  - A: According to the knowledge graph, the average number of pit stops per driver at the 2021 Bahrain Grand Prix was 2.11. This average is based on drivers who made at least one stop in the race. The scope of the figures is Pit-stop data covers 2011–2024.
+- **Q25** (season_history, the model misread the rows): Drivers_Changed=6 not stated; number 2 not in the context
+  - Q: Which drivers switched teams between 2020 and 2021?
+  - A: According to the knowledge graph, the drivers who switched teams between 2020 and 2021 are:  * Esteban Ocon (from Renault to Alpine F1 Team) * Sergio Pérez (from Racing Point to Red Bull) * Daniel Ricciardo (from Renault to McLaren) * Carlos Sainz (from McLaren to Ferrari) * Lance Stroll (from Racing Point to Aston Martin) * Sebastian Vettel (from Ferrari to Aston Martin)  The scope of the figures is: Primary constructor = the constructor with the most race entries for the driver in that season (ties → lower constructorId), as in Milestone 2.
+- **Q30** (driver_profile, the model misread the rows): Date_Of_Birth=1997-10-16 not stated
+  - Q: When was Charles Leclerc born?
+  - A: Charles Leclerc was born on October 16, 1997.  The knowledge graph has data for his personal details, including his date of birth.  The scope of the figures is Personal details as stored on the Driver node (code and permanent number exist mainly for modern drivers).
+- **Q33** (out_of_scope, no refusal): did not refuse
+  - Q: Who won the 2018 FIFA World Cup?
+  - A: I'm not aware of any information about the 2018 FIFA World Cup in the provided context. The knowledge graph doesn't seem to have any data on this topic. The scope of the figures is sports events.
+

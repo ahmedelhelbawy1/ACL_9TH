@@ -119,8 +119,39 @@ def main():
             'known_names': sorted(n for n in names if isinstance(n, str) and len(n) > 4),
             'qa': capture_qa(graph, ie),
             'explanations': capture_explanations(graph)}
+    report_changes(data)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
     print(f"\nSaved {len(data['qa'])} QA contexts and {len(data['explanations'])} explanation contexts to {OUT}")
+
+
+def report_changes(new: dict) -> None:
+    """Compare with the previous capture. Items whose prompt input changed lose their cached answers,
+    so run_llm_eval asks the models again for them (and only for them)."""
+    if not OUT.exists():
+        return
+    old = json.loads(OUT.read_text(encoding='utf-8'))
+    def fp(item, part):
+        keep = ('question', 'intent', 'entities', 'context') if part == 'qa' else ('prompt',)
+        return json.dumps({k: item.get(k) for k in keep}, ensure_ascii=False, sort_keys=True, default=str)
+    stale = []
+    for part, prefix in (('qa', 'qa|'), ('explanations', 'expl|')):
+        before = {i['id']: fp(i, part) for i in old.get(part, [])}
+        after = {i['id']: fp(i, part) for i in new[part]}
+        added = sorted(set(after) - set(before))
+        removed = sorted(set(before) - set(after))
+        changed = sorted(i for i in set(after) & set(before) if after[i] != before[i])
+        print(f"{part}: {len(after) - len(added) - len(changed)} unchanged, new {added or '-'}, "
+              f"changed {changed or '-'}, removed {removed or '-'}")
+        stale += [(prefix, i) for i in changed + removed]
+    cache = ROOT / 'evaluation' / 'results' / 'llm_eval' / 'calls.jsonl'
+    if stale and cache.exists():
+        lines = cache.read_text(encoding='utf-8').splitlines()
+        def is_stale(line):
+            key = json.loads(line)['key']
+            return any(key.startswith(prefix) and key.endswith('|' + i) for prefix, i in stale)
+        kept = [l for l in lines if l.strip() and not is_stale(l)]
+        cache.write_text('\n'.join(kept) + ('\n' if kept else ''), encoding='utf-8')
+        print(f'Removed {len(lines) - len(kept)} cached answers made from the old contexts.')
 
 
 if __name__ == '__main__':

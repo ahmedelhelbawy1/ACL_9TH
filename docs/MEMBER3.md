@@ -12,7 +12,8 @@ llm_layer/
   check.py      python -m llm_layer.check  -> which models answer
 evaluation/
   capture_llm_contexts.py   saves the gold retrieved context of every test item once (needs Neo4j)
-  llm_contexts.json         those contexts: 40 QA items + 7 explanation cases
+  llm_contexts.json         those contexts: 41 QA items + 7 explanation cases
+  report_outputs/llm_layer/ the committed results of the real run (tables, failures, sheet, raw answers)
   run_llm_eval.py           model comparison, zero vs few-shot, v1 vs v2, metrics, failures, qualitative sheet
 tests/test_llm_layer.py     offline tests (fake model server, no key, no Neo4j)
 .env.example                copy to .env and paste your own key
@@ -58,9 +59,11 @@ What the records guarantee:
 - `status` other than `ok` (empty, out of scope, clarify) is **never sent to a model**: `rec['answer']` is
   Member 2's fixed message, `rec['used_llm']` is False. Show the refusal without a retrieval trace.
 - A failed call never raises in the app: `rec['error'] == "API connection error"`, `rec['answer']` is the
-  LLM-free reading of the rows, and the technical reason is in `rec['error_detail']` (log only).
-- Every record carries `model`, `prompt` (the exact messages sent), `answer`, `latency_s`,
-  `input_tokens`, `output_tokens`, `prompt_style`, `prompt_version`. `log_entry()` adds the user message,
+  LLM-free reading of the rows. The technical reason stays in `rec['error_detail']`; Member 4 chose not to
+  write it to the log (the log records `provider_status` and `fallback_used` instead).
+- Every record carries `model`, `prompt` (the exact messages sent), `answer`, `latency_s` (measured around
+  the whole call, retries included), `input_tokens`, `output_tokens` (None when no model was called),
+  `prompt_style`, `prompt_version`. `log_entry()` adds the user message,
   intent, entities, template, Cypher, parameters and retrieved rows: every field the brief asks to log.
 - The deployed prompt is **v2, few-shot** and the default model is `groq/openai/gpt-oss-120b`
   (see section 5). Both can be changed in `llm_layer/config.py` / `prompts.py` without touching the app.
@@ -98,7 +101,9 @@ token limit (the app itself never waits: it shows "API connection error" and the
   (no number or driver/team name outside the context), refusal (out-of-scope and empty items, sent to the
   model only in the evaluation as a stress test), explanation fidelity (top-3 SHAP features mentioned;
   Member 2's `explanation_fidelity`), causal wording (`causal_flag`), mean latency, mean input/output tokens.
-- **Answers are cached** in `evaluation/results/llm_eval/calls.jsonl`; re-running only calls what is missing.
+- **Answers are cached** in `evaluation/results/llm_eval/calls.jsonl` with a fingerprint of their prompt; re-running
+  only calls what is missing or what was made from a different prompt. Re-capturing reports which contexts changed
+  (5 Dec, after Members 1, 2 and 4 updated their code: 40 unchanged, Q38 new) and drops only their stale answers.
 - Outputs (git-ignored, regenerated anytime): `summary.md`, `summary.json`, `failures.md`, `answers.csv`,
   `qualitative_sheet.csv`, plus `first_run_summary_raw_checker.md` (see 6).
 
@@ -114,7 +119,7 @@ token limit (the app itself never waits: it shows "API connection error" and the
 Groq retired `llama-3.3-70b-versatile` and `llama-3.1-8b-instant` for free accounts in August 2026, so the
 Meta model runs locally. Temperature 0 and the same token limit for every model.
 
-Correctness (33 answerable items), prompt v1 → v2:
+Correctness (34 answerable items), prompt v1 → v2:
 
 | Model | Few-shot | Zero-shot |
 |---|---|---|
@@ -125,6 +130,16 @@ Correctness (33 answerable items), prompt v1 → v2:
 
 Faithfulness and refusal are 100% for the three hosted models in every setting. Few-shot costs about 3x the
 input tokens (about 1.6k / 2.6k vs 0.5k / 0.8k for v1 / v2) at the same latency (about 0.6 s on Groq).
+
+**End to end** (Member 2's `run_qa_eval --answer llm_layer:answer`, deployed model and prompt, 47 items): 31 answers
+written by the model, 3 fixed messages, 0 API errors. Member 2's checker, unchanged: 36/47 (intent 6, misread 2,
+hallucination 3). Four of the five answer-stage flags are the measurement artefacts of section 6 (a narrow no-break
+space in "Felipe Massa"; years and "top-3" from the required scope sentence); re-scored like `run_llm_eval` they pass,
+giving 40/47. The one real miss is Q25, "Six drivers" instead of 6. The 7 explanation cases: fidelity 100%, no causal
+wording. Details: `evaluation/report_outputs/llm_layer/README.md`.
+
+**Qualitative sheet:** `qualitative_sheet.csv`, 40 questions (4 per intent, including the out-of-scope and
+podium-prediction intents) x 4 models with the deployed prompt. Two raters fill in fluency 1-5 by hand.
 
 **Deployed: gpt-oss-120b, v2, few-shot.** It is the only setting with 100% correctness, faithfulness and
 refusal and 0% causal wording in the prediction explanations, at about 0.6 s per answer. Few-shot is kept for

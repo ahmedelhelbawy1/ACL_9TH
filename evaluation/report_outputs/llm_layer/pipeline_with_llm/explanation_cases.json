@@ -1,0 +1,2000 @@
+[
+ {
+  "case": {
+   "id": "E1",
+   "why": "clear predicted podium (from pole, strong form)",
+   "driver_id": 844,
+   "race_name": "Monaco Grand Prix",
+   "year": 2024,
+   "message": "Predict Leclerc at the 2024 Monaco Grand Prix"
+  },
+  "features": {
+   "quali_position": 1.0,
+   "quali_gap_pct": 0.12868572707435622,
+   "grid_pos": 1.0,
+   "pit_lane_start": 0.0,
+   "grid_penalty": 0.0,
+   "driver_avg_finish_3": 3.3333333333333335,
+   "driver_podium_rate_5": 0.6,
+   "team_avg_finish_3": 4.166666666666664,
+   "team_podium_rate_5": 0.5,
+   "rank_before": 2.0,
+   "points_share_before": 0.7018633540372671
+  },
+  "feature_source": {
+   "quali_position": "data",
+   "quali_gap_pct": "data",
+   "grid_pos": "data",
+   "pit_lane_start": "data",
+   "grid_penalty": "data",
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "rank_before": "data",
+   "points_share_before": "data"
+  },
+  "notes": [
+   "Features computed from the Milestone 1 CSVs for this exact entry (qualifying, grid, and form/standings from earlier races only)."
+  ],
+  "probability": 0.9501,
+  "threshold": 0.79,
+  "predicted_class": "Podium",
+  "actual": {
+   "finish_position": 1,
+   "classified_position": "1",
+   "status": "Finished",
+   "podium": true
+  },
+  "contributions": [
+   [
+    "grid_pos",
+    1.0,
+    22.2
+   ],
+   [
+    "quali_position",
+    1.0,
+    16.4
+   ],
+   [
+    "team_podium_rate_5",
+    0.5,
+    8.7
+   ],
+   [
+    "driver_podium_rate_5",
+    0.6,
+    5.9
+   ],
+   [
+    "points_share_before",
+    0.7018633540372671,
+    5.6
+   ],
+   [
+    "team_avg_finish_3",
+    4.166666666666664,
+    4.4
+   ],
+   [
+    "driver_avg_finish_3",
+    3.3333333333333335,
+    3.2
+   ],
+   [
+    "rank_before",
+    2.0,
+    3.1
+   ],
+   [
+    "quali_gap_pct",
+    0.12868572707435622,
+    2.7
+   ],
+   [
+    "grid_penalty",
+    0.0,
+    0.1
+   ],
+   [
+    "pit_lane_start",
+    0.0,
+    0.0
+   ]
+  ],
+  "lime": [
+   [
+    "quali_position <= 6.00",
+    0.25461926140278357
+   ],
+   [
+    "grid_pos <= 6.00",
+    0.12035608358722781
+   ],
+   [
+    "team_podium_rate_5 > 0.20",
+    0.11585059374372651
+   ],
+   [
+    "points_share_before > 0.37",
+    0.08771718147517776
+   ],
+   [
+    "driver_podium_rate_5 > 0.20",
+    0.0858776759998639
+   ],
+   [
+    "driver_avg_finish_3 <= 7.67",
+    0.04843584288276365
+   ],
+   [
+    "team_avg_finish_3 <= 8.00",
+    0.046799032204314875
+   ],
+   [
+    "quali_gap_pct <= 0.72",
+    0.033744948009594475
+   ],
+   [
+    "rank_before <= 6.00",
+    0.032140080040691875
+   ],
+   [
+    "pit_lane_start <= 0.00",
+    0.011639685241602143
+   ],
+   [
+    "grid_penalty <= 0.00",
+    0.009713412103565909
+   ]
+  ],
+  "context": {
+   "availability_notes": [],
+   "driver": "Charles Leclerc",
+   "race": "2024 Monaco Grand Prix",
+   "race_date": "2024-05-26",
+   "predicted_podium_probability_percent": 95.0,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "Podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 1,
+    "Gap to the fastest Q1 lap": 0.13,
+    "Starting grid position": 1,
+    "Starts from the pit lane": "no",
+    "Grid places lost after qualifying": 0,
+    "Driver's average finish, last 3 races": 3.33,
+    "Driver's podium rate, last 5 races": 0.6,
+    "Team's average finish, last 3 races": 4.17,
+    "Team's podium rate per car, last 5 races": 0.5,
+    "Championship position before the race": 2,
+    "Points as a share of the leader's": 0.7
+   },
+   "values_not_supplied_defaults_used": [],
+   "values_not_available_before_race": [],
+   "pushed_probability_up": [
+    {
+     "feature": "Starting grid position",
+     "value": 1,
+     "effect_percentage_points": 22.2
+    },
+    {
+     "feature": "Qualifying position",
+     "value": 1,
+     "effect_percentage_points": 16.4
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.5,
+     "effect_percentage_points": 8.7
+    }
+   ],
+   "pushed_probability_down": [],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Charles Leclerc",
+       "Circuit": "Circuit de Monaco",
+       "Starts_Here_Before": 5,
+       "Wins_Here_Before": 0,
+       "Podiums_Here_Before": 0,
+       "Avg_Finish_Here_Before": 13.6,
+       "Best_Finish_Here_Before": 4,
+       "Last_Year_Raced_Here": 2023
+      }
+     ]
+    },
+    {
+     "source": "pre_driver_season",
+     "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+     "facts": [
+      {
+       "Driver": "Charles Leclerc",
+       "Races_Earlier_This_Season": 7,
+       "Points_Earlier_This_Season": 101.0,
+       "Wins_Earlier_This_Season": 0,
+       "Podiums_Earlier_This_Season": 4
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "Ferrari",
+       "Team_Entries_Since_Last_Season": 58,
+       "Team_Classified_Finishes": 50,
+       "Team_Reliability": 0.862,
+       "Team_Podiums_Since_Last_Season": 16
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": {
+    "finish_position": 1,
+    "classified_position": "1",
+    "status": "Finished",
+    "podium": true
+   }
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Charles Leclerc\",\n \"race\": \"2024 Monaco Grand Prix\",\n \"race_date\": \"2024-05-26\",\n \"predicted_podium_probability_percent\": 95.0,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"Podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 1,\n  \"Gap to the fastest Q1 lap\": 0.13,\n  \"Starting grid position\": 1,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 3.33,\n  \"Driver's podium rate, last 5 races\": 0.6,\n  \"Team's average finish, last 3 races\": 4.17,\n  \"Team's podium rate per car, last 5 races\": 0.5,\n  \"Championship position before the race\": 2,\n  \"Points as a share of the leader's\": 0.7\n },\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 22.2\n  },\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 16.4\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.5,\n   \"effect_percentage_points\": 8.7\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Charles Leclerc\",\n     \"Circuit\": \"Circuit de Monaco\",\n     \"Starts_Here_Before\": 5,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 13.6,\n     \"Best_Finish_Here_Before\": 4,\n     \"Last_Year_Raced_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Charles Leclerc\",\n     \"Races_Earlier_This_Season\": 7,\n     \"Points_Earlier_This_Season\": 101.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 4\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Ferrari\",\n     \"Team_Entries_Since_Last_Season\": 58,\n     \"Team_Classified_Finishes\": 50,\n     \"Team_Reliability\": 0.862,\n     \"Team_Podiums_Since_Last_Season\": 16\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 1,\n  \"classified_position\": \"1\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model gave Charles Leclerc a **95 % chance of finishing on the podium** for the 2024 Monaco Grand Prix, which is well above the **79 % decision threshold**, so it classified the outcome as “Podium”. The biggest upward pushes came from his **starting‑grid position (1st) adding about 22.2 percentage points** and his **qualifying position (also 1st) adding about 16.4 points**, with the **team’s recent podium rate (0.5) contributing another 8.7 points**; no feature in the data pulled the probability down. The model gives weight to recent form (driver and team podium rates), qualifying and grid positions, and championship standing, which together lifted the estimate. Historically at Monaco Leclerc has started there five times, with an average finish of 13.6 and a best finish of 4th, and this season he has already scored 101 points and four podiums in seven races. Ferrari’s reliability so far is 86.2 % and the team has logged 16 podiums since last season. In reality, Leclerc **won the race**, finishing 1st.",
+  "fidelity": {
+   "top_features": [
+    "grid_pos",
+    "quali_position",
+    "team_podium_rate_5"
+   ],
+   "mentioned": [
+    "grid_pos",
+    "quali_position",
+    "team_podium_rate_5"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ },
+ {
+  "case": {
+   "id": "E2",
+   "why": "clear predicted non-podium (midfield team)",
+   "driver_id": 848,
+   "race_name": "Canadian Grand Prix",
+   "year": 2023,
+   "message": "What are Albon's podium chances at the 2023 Canadian Grand Prix?"
+  },
+  "features": {
+   "quali_position": 10.0,
+   "quali_gap_pct": 1.3444484298277117,
+   "grid_pos": 9.0,
+   "pit_lane_start": 0.0,
+   "grid_penalty": -1.0,
+   "driver_avg_finish_3": 14.666666666666666,
+   "driver_podium_rate_5": 0.0,
+   "team_avg_finish_3": 17.0,
+   "team_podium_rate_5": 0.0,
+   "rank_before": 18.0,
+   "points_share_before": 0.0058823529411764705
+  },
+  "feature_source": {
+   "quali_position": "data",
+   "quali_gap_pct": "data",
+   "grid_pos": "data",
+   "pit_lane_start": "data",
+   "grid_penalty": "data",
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "rank_before": "data",
+   "points_share_before": "data"
+  },
+  "notes": [
+   "Features computed from the Milestone 1 CSVs for this exact entry (qualifying, grid, and form/standings from earlier races only)."
+  ],
+  "probability": 0.0221,
+  "threshold": 0.79,
+  "predicted_class": "No podium",
+  "actual": {
+   "finish_position": 7,
+   "classified_position": "7",
+   "status": "Finished",
+   "podium": false
+  },
+  "contributions": [
+   [
+    "driver_avg_finish_3",
+    14.666666666666666,
+    -4.8
+   ],
+   [
+    "quali_position",
+    10.0,
+    -4.4
+   ],
+   [
+    "team_podium_rate_5",
+    0.0,
+    -3.2
+   ],
+   [
+    "team_avg_finish_3",
+    17.0,
+    -2.4
+   ],
+   [
+    "grid_pos",
+    9.0,
+    -2.2
+   ],
+   [
+    "driver_podium_rate_5",
+    0.0,
+    -1.5
+   ],
+   [
+    "quali_gap_pct",
+    1.3444484298277117,
+    -1.1
+   ],
+   [
+    "rank_before",
+    18.0,
+    -0.7
+   ],
+   [
+    "points_share_before",
+    0.0058823529411764705,
+    -0.3
+   ],
+   [
+    "grid_penalty",
+    -1.0,
+    0.1
+   ],
+   [
+    "pit_lane_start",
+    0.0,
+    0.0
+   ]
+  ],
+  "lime": [
+   [
+    "team_podium_rate_5 <= 0.00",
+    -0.1016191550236171
+   ],
+   [
+    "driver_podium_rate_5 <= 0.00",
+    -0.07109239316341054
+   ],
+   [
+    "6.00 < quali_position <= 11.00",
+    -0.05929115601455762
+   ],
+   [
+    "rank_before > 16.00",
+    -0.054414729759129025
+   ],
+   [
+    "0.00 < points_share_before <= 0.10",
+    -0.05248835830203635
+   ],
+   [
+    "team_avg_finish_3 > 14.50",
+    -0.03547496370863709
+   ],
+   [
+    "11.33 < driver_avg_finish_3 <= 14.67",
+    -0.02992787222504326
+   ],
+   [
+    "pit_lane_start <= 0.00",
+    0.02048612124959598
+   ],
+   [
+    "6.00 < grid_pos <= 11.00",
+    -0.017573545223875334
+   ],
+   [
+    "1.34 < quali_gap_pct <= 2.20",
+    -0.01674190007547582
+   ],
+   [
+    "grid_penalty <= 0.00",
+    0.0013847439334779344
+   ]
+  ],
+  "context": {
+   "availability_notes": [],
+   "driver": "Alexander Albon",
+   "race": "2023 Canadian Grand Prix",
+   "race_date": "2023-06-18",
+   "predicted_podium_probability_percent": 2.2,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "No podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 10,
+    "Gap to the fastest Q1 lap": 1.34,
+    "Starting grid position": 9,
+    "Starts from the pit lane": "no",
+    "Grid places lost after qualifying": -1,
+    "Driver's average finish, last 3 races": 14.67,
+    "Driver's podium rate, last 5 races": 0.0,
+    "Team's average finish, last 3 races": 17.0,
+    "Team's podium rate per car, last 5 races": 0.0,
+    "Championship position before the race": 18,
+    "Points as a share of the leader's": 0.01
+   },
+   "values_not_supplied_defaults_used": [],
+   "values_not_available_before_race": [],
+   "pushed_probability_up": [],
+   "pushed_probability_down": [
+    {
+     "feature": "Driver's average finish, last 3 races",
+     "value": 14.67,
+     "effect_percentage_points": -4.8
+    },
+    {
+     "feature": "Qualifying position",
+     "value": 10,
+     "effect_percentage_points": -4.4
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.0,
+     "effect_percentage_points": -3.2
+    }
+   ],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Alexander Albon",
+       "Circuit": "Circuit Gilles Villeneuve",
+       "Starts_Here_Before": 2,
+       "Wins_Here_Before": 0,
+       "Podiums_Here_Before": 0,
+       "Avg_Finish_Here_Before": 16.0,
+       "Best_Finish_Here_Before": 13,
+       "Last_Year_Raced_Here": 2022
+      }
+     ]
+    },
+    {
+     "source": "pre_driver_season",
+     "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+     "facts": [
+      {
+       "Driver": "Alexander Albon",
+       "Races_Earlier_This_Season": 7,
+       "Points_Earlier_This_Season": 1.0,
+       "Wins_Earlier_This_Season": 0,
+       "Podiums_Earlier_This_Season": 0
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "Williams",
+       "Team_Entries_Since_Last_Season": 58,
+       "Team_Classified_Finishes": 45,
+       "Team_Reliability": 0.776,
+       "Team_Podiums_Since_Last_Season": 0
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": {
+    "finish_position": 7,
+    "classified_position": "7",
+    "status": "Finished",
+    "podium": false
+   }
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Alexander Albon\",\n \"race\": \"2023 Canadian Grand Prix\",\n \"race_date\": \"2023-06-18\",\n \"predicted_podium_probability_percent\": 2.2,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 10,\n  \"Gap to the fastest Q1 lap\": 1.34,\n  \"Starting grid position\": 9,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": -1,\n  \"Driver's average finish, last 3 races\": 14.67,\n  \"Driver's podium rate, last 5 races\": 0.0,\n  \"Team's average finish, last 3 races\": 17.0,\n  \"Team's podium rate per car, last 5 races\": 0.0,\n  \"Championship position before the race\": 18,\n  \"Points as a share of the leader's\": 0.01\n },\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Driver's average finish, last 3 races\",\n   \"value\": 14.67,\n   \"effect_percentage_points\": -4.8\n  },\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 10,\n   \"effect_percentage_points\": -4.4\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -3.2\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Alexander Albon\",\n     \"Circuit\": \"Circuit Gilles Villeneuve\",\n     \"Starts_Here_Before\": 2,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 16.0,\n     \"Best_Finish_Here_Before\": 13,\n     \"Last_Year_Raced_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Alexander Albon\",\n     \"Races_Earlier_This_Season\": 7,\n     \"Points_Earlier_This_Season\": 1.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 0\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Williams\",\n     \"Team_Entries_Since_Last_Season\": 58,\n     \"Team_Classified_Finishes\": 45,\n     \"Team_Reliability\": 0.776,\n     \"Team_Podiums_Since_Last_Season\": 0\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 7,\n  \"classified_position\": \"7\",\n  \"status\": \"Finished\",\n  \"podium\": false\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model gave Alexander Albon a 2.2 % chance of reaching the podium at the 2023 Canadian Grand Prix, which is far below the 79 % decision threshold, so it classified the outcome as “No podium”. The biggest pulls that drove the probability down were his recent average finish (14.67 over the last three races, –4.8 percentage points) and his qualifying position (10th, –4.4 percentage points); the team’s zero podium rate over the last five races also knocked another –3.2 percentage points. The model gives weight to recent form (driver and team podium rates), qualifying and grid positions, and championship standing, so the lack of strong recent results and a mid‑grid start pushed the estimate lower. Historically, Albon has never stood on the podium at the Circuit Gilles Villeneuve (average finish 16th, best 13th) and entered the weekend with just one point from the season so far, while Williams has a reliability of about 78 % and no podiums since last season. In reality Albon finished 7th and did not make the podium.",
+  "fidelity": {
+   "top_features": [
+    "driver_avg_finish_3",
+    "quali_position",
+    "team_podium_rate_5"
+   ],
+   "mentioned": [
+    "driver_avg_finish_3",
+    "quali_position",
+    "team_podium_rate_5"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ },
+ {
+  "case": {
+   "id": "E3",
+   "why": "assignment example; the model says no podium but Norris won (a miss to discuss honestly)",
+   "driver_id": 846,
+   "race_name": "Miami Grand Prix",
+   "year": 2024,
+   "message": "Predict Norris at the 2024 Miami Grand Prix"
+  },
+  "features": {
+   "quali_position": 5.0,
+   "quali_gap_pct": 0.2554482318192747,
+   "grid_pos": 5.0,
+   "pit_lane_start": 0.0,
+   "grid_penalty": 0.0,
+   "driver_avg_finish_3": 3.3333333333333335,
+   "driver_podium_rate_5": 0.4,
+   "team_avg_finish_3": 5.0,
+   "team_podium_rate_5": 0.2,
+   "rank_before": 5.0,
+   "points_share_before": 0.5272727272727272
+  },
+  "feature_source": {
+   "quali_position": "data",
+   "quali_gap_pct": "data",
+   "grid_pos": "data",
+   "pit_lane_start": "data",
+   "grid_penalty": "data",
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "rank_before": "data",
+   "points_share_before": "data"
+  },
+  "notes": [
+   "Features computed from the Milestone 1 CSVs for this exact entry (qualifying, grid, and form/standings from earlier races only)."
+  ],
+  "probability": 0.7383,
+  "threshold": 0.79,
+  "predicted_class": "No podium",
+  "actual": {
+   "finish_position": 1,
+   "classified_position": "1",
+   "status": "Finished",
+   "podium": true
+  },
+  "contributions": [
+   [
+    "quali_position",
+    5.0,
+    15.5
+   ],
+   [
+    "driver_podium_rate_5",
+    0.4,
+    9.9
+   ],
+   [
+    "team_podium_rate_5",
+    0.2,
+    5.9
+   ],
+   [
+    "points_share_before",
+    0.5272727272727272,
+    5.3
+   ],
+   [
+    "team_avg_finish_3",
+    5.0,
+    4.3
+   ],
+   [
+    "driver_avg_finish_3",
+    3.3333333333333335,
+    3.4
+   ],
+   [
+    "quali_gap_pct",
+    0.2554482318192747,
+    3.0
+   ],
+   [
+    "rank_before",
+    5.0,
+    2.6
+   ],
+   [
+    "grid_pos",
+    5.0,
+    1.3
+   ],
+   [
+    "grid_penalty",
+    0.0,
+    0.1
+   ],
+   [
+    "pit_lane_start",
+    0.0,
+    0.0
+   ]
+  ],
+  "lime": [
+   [
+    "quali_position <= 6.00",
+    0.2598179619267598
+   ],
+   [
+    "grid_pos <= 6.00",
+    0.12309757901824438
+   ],
+   [
+    "driver_podium_rate_5 > 0.20",
+    0.08921957707205944
+   ],
+   [
+    "points_share_before > 0.37",
+    0.08498980787170725
+   ],
+   [
+    "driver_avg_finish_3 <= 7.67",
+    0.047868476588465
+   ],
+   [
+    "team_avg_finish_3 <= 8.00",
+    0.04738757451294263
+   ],
+   [
+    "quali_gap_pct <= 0.72",
+    0.03316111447444593
+   ],
+   [
+    "rank_before <= 6.00",
+    0.03289294201561138
+   ],
+   [
+    "0.00 < team_podium_rate_5 <= 0.20",
+    0.025105282381535643
+   ],
+   [
+    "pit_lane_start <= 0.00",
+    0.01852894905072045
+   ],
+   [
+    "grid_penalty <= 0.00",
+    0.013729726042405991
+   ]
+  ],
+  "context": {
+   "availability_notes": [],
+   "driver": "Lando Norris",
+   "race": "2024 Miami Grand Prix",
+   "race_date": "2024-05-05",
+   "predicted_podium_probability_percent": 73.8,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "No podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 5,
+    "Gap to the fastest Q1 lap": 0.26,
+    "Starting grid position": 5,
+    "Starts from the pit lane": "no",
+    "Grid places lost after qualifying": 0,
+    "Driver's average finish, last 3 races": 3.33,
+    "Driver's podium rate, last 5 races": 0.4,
+    "Team's average finish, last 3 races": 5.0,
+    "Team's podium rate per car, last 5 races": 0.2,
+    "Championship position before the race": 5,
+    "Points as a share of the leader's": 0.53
+   },
+   "values_not_supplied_defaults_used": [],
+   "values_not_available_before_race": [],
+   "pushed_probability_up": [
+    {
+     "feature": "Qualifying position",
+     "value": 5,
+     "effect_percentage_points": 15.5
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "value": 0.4,
+     "effect_percentage_points": 9.9
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.2,
+     "effect_percentage_points": 5.9
+    }
+   ],
+   "pushed_probability_down": [],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Lando Norris",
+       "Circuit": "Miami International Autodrome",
+       "Starts_Here_Before": 2,
+       "Wins_Here_Before": 0,
+       "Podiums_Here_Before": 0,
+       "Avg_Finish_Here_Before": 18.0,
+       "Best_Finish_Here_Before": 17,
+       "Last_Year_Raced_Here": 2023
+      }
+     ]
+    },
+    {
+     "source": "pre_driver_season",
+     "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+     "facts": [
+      {
+       "Driver": "Lando Norris",
+       "Races_Earlier_This_Season": 5,
+       "Points_Earlier_This_Season": 55.0,
+       "Wins_Earlier_This_Season": 0,
+       "Podiums_Earlier_This_Season": 2
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "McLaren",
+       "Team_Entries_Since_Last_Season": 54,
+       "Team_Classified_Finishes": 50,
+       "Team_Reliability": 0.926,
+       "Team_Podiums_Since_Last_Season": 11
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": {
+    "finish_position": 1,
+    "classified_position": "1",
+    "status": "Finished",
+    "podium": true
+   }
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Lando Norris\",\n \"race\": \"2024 Miami Grand Prix\",\n \"race_date\": \"2024-05-05\",\n \"predicted_podium_probability_percent\": 73.8,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 5,\n  \"Gap to the fastest Q1 lap\": 0.26,\n  \"Starting grid position\": 5,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 3.33,\n  \"Driver's podium rate, last 5 races\": 0.4,\n  \"Team's average finish, last 3 races\": 5.0,\n  \"Team's podium rate per car, last 5 races\": 0.2,\n  \"Championship position before the race\": 5,\n  \"Points as a share of the leader's\": 0.53\n },\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 5,\n   \"effect_percentage_points\": 15.5\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"value\": 0.4,\n   \"effect_percentage_points\": 9.9\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.2,\n   \"effect_percentage_points\": 5.9\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Circuit\": \"Miami International Autodrome\",\n     \"Starts_Here_Before\": 2,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 18.0,\n     \"Best_Finish_Here_Before\": 17,\n     \"Last_Year_Raced_Here\": 2023\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Lando Norris\",\n     \"Races_Earlier_This_Season\": 5,\n     \"Points_Earlier_This_Season\": 55.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 2\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"McLaren\",\n     \"Team_Entries_Since_Last_Season\": 54,\n     \"Team_Classified_Finishes\": 50,\n     \"Team_Reliability\": 0.926,\n     \"Team_Podiums_Since_Last_Season\": 11\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 1,\n  \"classified_position\": \"1\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model gave Lando Norris a 73.8 % chance of reaching the podium, which is below the 79 % decision threshold, so it classified the outcome as **No podium**. The biggest positive pushes came from his qualifying position (5th) adding about +15.5 percentage points, his recent podium rate (0.4 over the last 5 races) adding +9.9 points, and McLaren’s recent podium rate per car (0.2) adding +5.9 points. No feature in the input produced a noticeable negative push, so the probability was not pulled down by any specific factor. The model gives weight to recent form (driver and team podium rates), qualifying/grid position and championship standing, which together lifted the estimate. Historically, Norris has never stood on the Miami podium (average finish 18th in his two previous starts) and entered the race with two season podiums from five races. In reality, Norris defied the prediction and won the 2024 Miami Grand Prix.",
+  "fidelity": {
+   "top_features": [
+    "quali_position",
+    "driver_podium_rate_5",
+    "team_podium_rate_5"
+   ],
+   "mentioned": [
+    "quali_position",
+    "driver_podium_rate_5",
+    "team_podium_rate_5"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ },
+ {
+  "case": {
+   "id": "E4",
+   "why": "borderline: probability right at the threshold; form pushes up, P15 start pushes down (M1's local-explanation row)",
+   "driver_id": 830,
+   "race_name": "Saudi Arabian Grand Prix",
+   "year": 2023,
+   "message": "Will Verstappen get a podium at the 2023 Saudi Arabian Grand Prix?"
+  },
+  "features": {
+   "quali_position": 15.0,
+   "quali_gap_pct": 0.0,
+   "grid_pos": 15.0,
+   "pit_lane_start": 0.0,
+   "grid_penalty": 0.0,
+   "driver_avg_finish_3": 2.6666666666666665,
+   "driver_podium_rate_5": 0.8,
+   "team_avg_finish_3": 3.3333333333333335,
+   "team_podium_rate_5": 0.7,
+   "rank_before": 1.0,
+   "points_share_before": 1.0
+  },
+  "feature_source": {
+   "quali_position": "data",
+   "quali_gap_pct": "data",
+   "grid_pos": "data",
+   "pit_lane_start": "data",
+   "grid_penalty": "data",
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "rank_before": "data",
+   "points_share_before": "data"
+  },
+  "notes": [
+   "Features computed from the Milestone 1 CSVs for this exact entry (qualifying, grid, and form/standings from earlier races only)."
+  ],
+  "probability": 0.7864,
+  "threshold": 0.79,
+  "predicted_class": "No podium",
+  "actual": {
+   "finish_position": 2,
+   "classified_position": "2",
+   "status": "Finished",
+   "podium": true
+  },
+  "contributions": [
+   [
+    "team_podium_rate_5",
+    0.7,
+    16.4
+   ],
+   [
+    "driver_podium_rate_5",
+    0.8,
+    10.8
+   ],
+   [
+    "points_share_before",
+    1.0,
+    9.9
+   ],
+   [
+    "team_avg_finish_3",
+    3.3333333333333335,
+    8.3
+   ],
+   [
+    "driver_avg_finish_3",
+    2.6666666666666665,
+    5.9
+   ],
+   [
+    "quali_gap_pct",
+    0.0,
+    5.7
+   ],
+   [
+    "rank_before",
+    1.0,
+    4.8
+   ],
+   [
+    "quali_position",
+    15.0,
+    -3.6
+   ],
+   [
+    "grid_pos",
+    15.0,
+    -2.4
+   ],
+   [
+    "grid_penalty",
+    0.0,
+    0.1
+   ],
+   [
+    "pit_lane_start",
+    0.0,
+    0.0
+   ]
+  ],
+  "lime": [
+   [
+    "team_podium_rate_5 > 0.20",
+    0.12946639450385392
+   ],
+   [
+    "11.00 < quali_position <= 16.00",
+    -0.11110076239084977
+   ],
+   [
+    "points_share_before > 0.37",
+    0.09099833184230066
+   ],
+   [
+    "driver_podium_rate_5 > 0.20",
+    0.08804956277906362
+   ],
+   [
+    "11.00 < grid_pos <= 16.00",
+    -0.05505426579943932
+   ],
+   [
+    "driver_avg_finish_3 <= 7.67",
+    0.05208289875512134
+   ],
+   [
+    "team_avg_finish_3 <= 8.00",
+    0.051960759575860584
+   ],
+   [
+    "rank_before <= 6.00",
+    0.031666101669290014
+   ],
+   [
+    "quali_gap_pct <= 0.72",
+    0.030320908625687946
+   ],
+   [
+    "pit_lane_start <= 0.00",
+    -0.005765729903454163
+   ],
+   [
+    "grid_penalty <= 0.00",
+    -0.0034845581687362507
+   ]
+  ],
+  "context": {
+   "availability_notes": [],
+   "driver": "Max Verstappen",
+   "race": "2023 Saudi Arabian Grand Prix",
+   "race_date": "2023-03-19",
+   "predicted_podium_probability_percent": 78.6,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "No podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 15,
+    "Gap to the fastest Q1 lap": 0.0,
+    "Starting grid position": 15,
+    "Starts from the pit lane": "no",
+    "Grid places lost after qualifying": 0,
+    "Driver's average finish, last 3 races": 2.67,
+    "Driver's podium rate, last 5 races": 0.8,
+    "Team's average finish, last 3 races": 3.33,
+    "Team's podium rate per car, last 5 races": 0.7,
+    "Championship position before the race": 1,
+    "Points as a share of the leader's": 1.0
+   },
+   "values_not_supplied_defaults_used": [],
+   "values_not_available_before_race": [],
+   "pushed_probability_up": [
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.7,
+     "effect_percentage_points": 16.4
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "value": 0.8,
+     "effect_percentage_points": 10.8
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "value": 1.0,
+     "effect_percentage_points": 9.9
+    }
+   ],
+   "pushed_probability_down": [
+    {
+     "feature": "Qualifying position",
+     "value": 15,
+     "effect_percentage_points": -3.6
+    },
+    {
+     "feature": "Starting grid position",
+     "value": 15,
+     "effect_percentage_points": -2.4
+    }
+   ],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Max Verstappen",
+       "Circuit": "Jeddah Corniche Circuit",
+       "Starts_Here_Before": 2,
+       "Wins_Here_Before": 1,
+       "Podiums_Here_Before": 2,
+       "Avg_Finish_Here_Before": 1.5,
+       "Best_Finish_Here_Before": 1,
+       "Last_Year_Raced_Here": 2022
+      }
+     ]
+    },
+    {
+     "source": "pre_driver_season",
+     "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+     "facts": [
+      {
+       "Driver": "Max Verstappen",
+       "Races_Earlier_This_Season": 1,
+       "Points_Earlier_This_Season": 25.0,
+       "Wins_Earlier_This_Season": 1,
+       "Podiums_Earlier_This_Season": 1
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "Red Bull",
+       "Team_Entries_Since_Last_Season": 46,
+       "Team_Classified_Finishes": 41,
+       "Team_Reliability": 0.891,
+       "Team_Podiums_Since_Last_Season": 30
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": {
+    "finish_position": 2,
+    "classified_position": "2",
+    "status": "Finished",
+    "podium": true
+   }
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Max Verstappen\",\n \"race\": \"2023 Saudi Arabian Grand Prix\",\n \"race_date\": \"2023-03-19\",\n \"predicted_podium_probability_percent\": 78.6,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 15,\n  \"Gap to the fastest Q1 lap\": 0.0,\n  \"Starting grid position\": 15,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 2.67,\n  \"Driver's podium rate, last 5 races\": 0.8,\n  \"Team's average finish, last 3 races\": 3.33,\n  \"Team's podium rate per car, last 5 races\": 0.7,\n  \"Championship position before the race\": 1,\n  \"Points as a share of the leader's\": 1.0\n },\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.7,\n   \"effect_percentage_points\": 16.4\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"value\": 0.8,\n   \"effect_percentage_points\": 10.8\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"value\": 1.0,\n   \"effect_percentage_points\": 9.9\n  }\n ],\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 15,\n   \"effect_percentage_points\": -3.6\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 15,\n   \"effect_percentage_points\": -2.4\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Circuit\": \"Jeddah Corniche Circuit\",\n     \"Starts_Here_Before\": 2,\n     \"Wins_Here_Before\": 1,\n     \"Podiums_Here_Before\": 2,\n     \"Avg_Finish_Here_Before\": 1.5,\n     \"Best_Finish_Here_Before\": 1,\n     \"Last_Year_Raced_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Max Verstappen\",\n     \"Races_Earlier_This_Season\": 1,\n     \"Points_Earlier_This_Season\": 25.0,\n     \"Wins_Earlier_This_Season\": 1,\n     \"Podiums_Earlier_This_Season\": 1\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Red Bull\",\n     \"Team_Entries_Since_Last_Season\": 46,\n     \"Team_Classified_Finishes\": 41,\n     \"Team_Reliability\": 0.891,\n     \"Team_Podiums_Since_Last_Season\": 30\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 2,\n  \"classified_position\": \"2\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model gave Max Verstappen a **78.6 % chance of finishing on the podium**, which is just below the **79.0 % decision threshold**, so it classified the outcome as **“No podium.”** The biggest upward pushes came from Red Bull’s strong recent team podium rate (‑ +16.4 percentage points) and Verstappen’s own recent podium rate (‑ +10.8 pp), while the fact that he was sharing the full points lead with the championship leader added another +9.9 pp. The biggest downward influences were his low qualifying position (15th) and the same starting‑grid position, which together knocked the estimate down by about ‑3.6 pp and ‑2.4 pp respectively. In other words, **the model gives weight to recent form (team and driver podium rates) and to qualifying/grid position**, with the former lifting the estimate and the latter pulling it down. Historically, Verstappen had already won once and stood on the podium twice at Jeddah, and he entered the race leading the championship with a perfect points share. In reality, he finished **second**, so he did make the podium despite the model’s “no podium” prediction.",
+  "fidelity": {
+   "top_features": [
+    "team_podium_rate_5",
+    "driver_podium_rate_5",
+    "points_share_before"
+   ],
+   "mentioned": [
+    "team_podium_rate_5",
+    "driver_podium_rate_5",
+    "points_share_before"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ },
+ {
+  "case": {
+   "id": "E5",
+   "why": "round 1: no standings yet, so championship position uses the default (gray)",
+   "driver_id": 4,
+   "race_name": "Bahrain Grand Prix",
+   "year": 2023,
+   "message": "Could Alonso finish on the podium in Bahrain in 2023?"
+  },
+  "features": {
+   "quali_position": 5.0,
+   "quali_gap_pct": 0.181332629982533,
+   "grid_pos": 5.0,
+   "pit_lane_start": 0.0,
+   "grid_penalty": 0.0,
+   "driver_avg_finish_3": 14.666666666666666,
+   "driver_podium_rate_5": 0.0,
+   "team_avg_finish_3": 11.333333333333334,
+   "team_podium_rate_5": 0.0,
+   "rank_before": NaN,
+   "points_share_before": 0.0
+  },
+  "feature_source": {
+   "quali_position": "data",
+   "quali_gap_pct": "data",
+   "grid_pos": "data",
+   "pit_lane_start": "data",
+   "grid_penalty": "data",
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "rank_before": "unavailable",
+   "points_share_before": "data"
+  },
+  "notes": [
+   "Features computed from the Milestone 1 CSVs for this exact entry (qualifying, grid, and form/standings from earlier races only)."
+  ],
+  "probability": 0.5076,
+  "threshold": 0.79,
+  "predicted_class": "No podium",
+  "actual": {
+   "finish_position": 3,
+   "classified_position": "3",
+   "status": "Finished",
+   "podium": true
+  },
+  "contributions": [
+   [
+    "quali_position",
+    5.0,
+    19.2
+   ],
+   [
+    "quali_gap_pct",
+    0.181332629982533,
+    6.2
+   ],
+   [
+    "rank_before",
+    NaN,
+    3.3
+   ],
+   [
+    "driver_podium_rate_5",
+    0.0,
+    -3.2
+   ],
+   [
+    "points_share_before",
+    0.0,
+    2.2
+   ],
+   [
+    "team_podium_rate_5",
+    0.0,
+    -1.2
+   ],
+   [
+    "team_avg_finish_3",
+    11.333333333333334,
+    1.1
+   ],
+   [
+    "grid_pos",
+    5.0,
+    0.5
+   ],
+   [
+    "driver_avg_finish_3",
+    14.666666666666666,
+    -0.1
+   ],
+   [
+    "grid_penalty",
+    0.0,
+    0.1
+   ],
+   [
+    "pit_lane_start",
+    0.0,
+    0.0
+   ]
+  ],
+  "lime": null,
+  "context": {
+   "availability_notes": [],
+   "driver": "Fernando Alonso",
+   "race": "2023 Bahrain Grand Prix",
+   "race_date": "2023-03-05",
+   "predicted_podium_probability_percent": 50.8,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "No podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 5,
+    "Gap to the fastest Q1 lap": 0.18,
+    "Starting grid position": 5,
+    "Starts from the pit lane": "no",
+    "Grid places lost after qualifying": 0,
+    "Driver's average finish, last 3 races": 14.67,
+    "Driver's podium rate, last 5 races": 0.0,
+    "Team's average finish, last 3 races": 11.33,
+    "Team's podium rate per car, last 5 races": 0.0,
+    "Championship position before the race": "not available before this race",
+    "Points as a share of the leader's": 0.0
+   },
+   "values_not_supplied_defaults_used": [],
+   "values_not_available_before_race": [
+    "Championship position before the race"
+   ],
+   "pushed_probability_up": [
+    {
+     "feature": "Qualifying position",
+     "value": 5,
+     "effect_percentage_points": 19.2
+    },
+    {
+     "feature": "Gap to the fastest Q1 lap",
+     "value": 0.18,
+     "effect_percentage_points": 6.2
+    },
+    {
+     "feature": "Championship position before the race",
+     "value": "not available before this race",
+     "effect_percentage_points": 3.3
+    }
+   ],
+   "pushed_probability_down": [
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "value": 0.0,
+     "effect_percentage_points": -3.2
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.0,
+     "effect_percentage_points": -1.2
+    }
+   ],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Fernando Alonso",
+       "Circuit": "Bahrain International Circuit",
+       "Starts_Here_Before": 15,
+       "Wins_Here_Before": 3,
+       "Podiums_Here_Before": 3,
+       "Avg_Finish_Here_Before": 7.73,
+       "Best_Finish_Here_Before": 1,
+       "Last_Year_Raced_Here": 2022
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "Aston Martin",
+       "Team_Entries_Since_Last_Season": 44,
+       "Team_Classified_Finishes": 38,
+       "Team_Reliability": 0.864,
+       "Team_Podiums_Since_Last_Season": 0
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": {
+    "finish_position": 3,
+    "classified_position": "3",
+    "status": "Finished",
+    "podium": true
+   }
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Fernando Alonso\",\n \"race\": \"2023 Bahrain Grand Prix\",\n \"race_date\": \"2023-03-05\",\n \"predicted_podium_probability_percent\": 50.8,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 5,\n  \"Gap to the fastest Q1 lap\": 0.18,\n  \"Starting grid position\": 5,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 14.67,\n  \"Driver's podium rate, last 5 races\": 0.0,\n  \"Team's average finish, last 3 races\": 11.33,\n  \"Team's podium rate per car, last 5 races\": 0.0,\n  \"Championship position before the race\": \"not available before this race\",\n  \"Points as a share of the leader's\": 0.0\n },\n \"values_not_available_before_race\": [\n  \"Championship position before the race\"\n ],\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 5,\n   \"effect_percentage_points\": 19.2\n  },\n  {\n   \"feature\": \"Gap to the fastest Q1 lap\",\n   \"value\": 0.18,\n   \"effect_percentage_points\": 6.2\n  },\n  {\n   \"feature\": \"Championship position before the race\",\n   \"value\": \"not available before this race\",\n   \"effect_percentage_points\": 3.3\n  }\n ],\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -3.2\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -1.2\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Fernando Alonso\",\n     \"Circuit\": \"Bahrain International Circuit\",\n     \"Starts_Here_Before\": 15,\n     \"Wins_Here_Before\": 3,\n     \"Podiums_Here_Before\": 3,\n     \"Avg_Finish_Here_Before\": 7.73,\n     \"Best_Finish_Here_Before\": 1,\n     \"Last_Year_Raced_Here\": 2022\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Aston Martin\",\n     \"Team_Entries_Since_Last_Season\": 44,\n     \"Team_Classified_Finishes\": 38,\n     \"Team_Reliability\": 0.864,\n     \"Team_Podiums_Since_Last_Season\": 0\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 3,\n  \"classified_position\": \"3\",\n  \"status\": \"Finished\",\n  \"podium\": true\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model gave Fernando Alonso a 50.8 % chance of reaching the podium at the 2023 Bahrain Grand Prix, which is below the 79 % decision threshold, so it classified the outcome as “No podium.” The estimate was pushed up most by his strong qualifying performance – starting 5th – which added about 19.2 percentage points, and also by his very small 0.18‑second gap to the fastest Q1 lap (+ 6.2 pp); the lack of a championship standing before the race contributed a modest + 3.3 pp. It was pulled down by his recent podium drought (0 % podium rate in the last five races, – 3.2 pp) and the team’s similar recent podium rate (– 1.2 pp). The model gives weight to qualifying and grid position, recent form of driver and team, and championship standing, so those factors together shaped the prediction. Note that the championship position was not available before this opening race, so a default value was used. In reality, Alonso defied the forecast and finished 3rd, earning a podium.",
+  "fidelity": {
+   "top_features": [
+    "quali_position",
+    "quali_gap_pct",
+    "rank_before"
+   ],
+   "mentioned": [
+    "quali_position",
+    "quali_gap_pct",
+    "rank_before"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ },
+ {
+  "case": {
+   "id": "E6",
+   "why": "pit-lane start (grid = last slot, as in M1)",
+   "driver_id": 842,
+   "race_name": "Belgian Grand Prix",
+   "year": 2022,
+   "message": "Predict Gasly at the 2022 Belgian Grand Prix"
+  },
+  "features": {
+   "quali_position": 12.0,
+   "quali_gap_pct": 1.531827004905279,
+   "grid_pos": 20.0,
+   "pit_lane_start": 1.0,
+   "grid_penalty": 8.0,
+   "driver_avg_finish_3": 13.0,
+   "driver_podium_rate_5": 0.0,
+   "team_avg_finish_3": 15.666666666666666,
+   "team_podium_rate_5": 0.0,
+   "rank_before": 13.0,
+   "points_share_before": 0.06201550387596899
+  },
+  "feature_source": {
+   "quali_position": "data",
+   "quali_gap_pct": "data",
+   "grid_pos": "data",
+   "pit_lane_start": "data",
+   "grid_penalty": "data",
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "rank_before": "data",
+   "points_share_before": "data"
+  },
+  "notes": [
+   "Features computed from the Milestone 1 CSVs for this exact entry (qualifying, grid, and form/standings from earlier races only)."
+  ],
+  "probability": 0.0135,
+  "threshold": 0.79,
+  "predicted_class": "No podium",
+  "actual": {
+   "finish_position": 9,
+   "classified_position": "9",
+   "status": "Finished",
+   "podium": false
+  },
+  "contributions": [
+   [
+    "quali_position",
+    12.0,
+    -7.0
+   ],
+   [
+    "grid_pos",
+    20.0,
+    -2.6
+   ],
+   [
+    "team_podium_rate_5",
+    0.0,
+    -2.6
+   ],
+   [
+    "team_avg_finish_3",
+    15.666666666666666,
+    -2.6
+   ],
+   [
+    "driver_avg_finish_3",
+    13.0,
+    -2.4
+   ],
+   [
+    "points_share_before",
+    0.06201550387596899,
+    -1.5
+   ],
+   [
+    "driver_podium_rate_5",
+    0.0,
+    -1.4
+   ],
+   [
+    "rank_before",
+    13.0,
+    -0.6
+   ],
+   [
+    "quali_gap_pct",
+    1.531827004905279,
+    -0.5
+   ],
+   [
+    "grid_penalty",
+    8.0,
+    -0.2
+   ],
+   [
+    "pit_lane_start",
+    1.0,
+    0.0
+   ]
+  ],
+  "lime": [
+   [
+    "11.00 < quali_position <= 16.00",
+    -0.11272860818627752
+   ],
+   [
+    "team_podium_rate_5 <= 0.00",
+    -0.10165978999461486
+   ],
+   [
+    "driver_podium_rate_5 <= 0.00",
+    -0.07302465019035788
+   ],
+   [
+    "grid_pos > 16.00",
+    -0.054745977420894786
+   ],
+   [
+    "0.00 < points_share_before <= 0.10",
+    -0.053021583223239244
+   ],
+   [
+    "team_avg_finish_3 > 14.50",
+    -0.04210541185642951
+   ],
+   [
+    "11.33 < driver_avg_finish_3 <= 14.67",
+    -0.030981365224666626
+   ],
+   [
+    "pit_lane_start > 0.00",
+    0.019438519261385342
+   ],
+   [
+    "1.34 < quali_gap_pct <= 2.20",
+    -0.015172632288533022
+   ],
+   [
+    "11.00 < rank_before <= 16.00",
+    -0.011044300477756536
+   ],
+   [
+    "grid_penalty > 0.00",
+    0.0022686614932666024
+   ]
+  ],
+  "context": {
+   "availability_notes": [],
+   "driver": "Pierre Gasly",
+   "race": "2022 Belgian Grand Prix",
+   "race_date": "2022-08-28",
+   "predicted_podium_probability_percent": 1.4,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "No podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 12,
+    "Gap to the fastest Q1 lap": 1.53,
+    "Starting grid position": 20,
+    "Starts from the pit lane": "yes",
+    "Grid places lost after qualifying": 8,
+    "Driver's average finish, last 3 races": 13.0,
+    "Driver's podium rate, last 5 races": 0.0,
+    "Team's average finish, last 3 races": 15.67,
+    "Team's podium rate per car, last 5 races": 0.0,
+    "Championship position before the race": 13,
+    "Points as a share of the leader's": 0.06
+   },
+   "values_not_supplied_defaults_used": [],
+   "values_not_available_before_race": [],
+   "pushed_probability_up": [],
+   "pushed_probability_down": [
+    {
+     "feature": "Qualifying position",
+     "value": 12,
+     "effect_percentage_points": -7.0
+    },
+    {
+     "feature": "Starting grid position",
+     "value": 20,
+     "effect_percentage_points": -2.6
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.0,
+     "effect_percentage_points": -2.6
+    }
+   ],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Pierre Gasly",
+       "Circuit": "Circuit de Spa-Francorchamps",
+       "Starts_Here_Before": 4,
+       "Wins_Here_Before": 0,
+       "Podiums_Here_Before": 0,
+       "Avg_Finish_Here_Before": 8.0,
+       "Best_Finish_Here_Before": 6,
+       "Last_Year_Raced_Here": 2021
+      }
+     ]
+    },
+    {
+     "source": "pre_driver_season",
+     "scope": "Same season, races strictly before the scored race. Grand Prix points only.",
+     "facts": [
+      {
+       "Driver": "Pierre Gasly",
+       "Races_Earlier_This_Season": 13,
+       "Points_Earlier_This_Season": 16.0,
+       "Wins_Earlier_This_Season": 0,
+       "Podiums_Earlier_This_Season": 0
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "AlphaTauri",
+       "Team_Entries_Since_Last_Season": 70,
+       "Team_Classified_Finishes": 56,
+       "Team_Reliability": 0.8,
+       "Team_Podiums_Since_Last_Season": 1
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": {
+    "finish_position": 9,
+    "classified_position": "9",
+    "status": "Finished",
+    "podium": false
+   }
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Pierre Gasly\",\n \"race\": \"2022 Belgian Grand Prix\",\n \"race_date\": \"2022-08-28\",\n \"predicted_podium_probability_percent\": 1.4,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"No podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 12,\n  \"Gap to the fastest Q1 lap\": 1.53,\n  \"Starting grid position\": 20,\n  \"Starts from the pit lane\": \"yes\",\n  \"Grid places lost after qualifying\": 8,\n  \"Driver's average finish, last 3 races\": 13.0,\n  \"Driver's podium rate, last 5 races\": 0.0,\n  \"Team's average finish, last 3 races\": 15.67,\n  \"Team's podium rate per car, last 5 races\": 0.0,\n  \"Championship position before the race\": 13,\n  \"Points as a share of the leader's\": 0.06\n },\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 12,\n   \"effect_percentage_points\": -7.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 20,\n   \"effect_percentage_points\": -2.6\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.0,\n   \"effect_percentage_points\": -2.6\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Pierre Gasly\",\n     \"Circuit\": \"Circuit de Spa-Francorchamps\",\n     \"Starts_Here_Before\": 4,\n     \"Wins_Here_Before\": 0,\n     \"Podiums_Here_Before\": 0,\n     \"Avg_Finish_Here_Before\": 8.0,\n     \"Best_Finish_Here_Before\": 6,\n     \"Last_Year_Raced_Here\": 2021\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_driver_season\",\n   \"scope\": \"Same season, races strictly before the scored race. Grand Prix points only.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Pierre Gasly\",\n     \"Races_Earlier_This_Season\": 13,\n     \"Points_Earlier_This_Season\": 16.0,\n     \"Wins_Earlier_This_Season\": 0,\n     \"Podiums_Earlier_This_Season\": 0\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"AlphaTauri\",\n     \"Team_Entries_Since_Last_Season\": 70,\n     \"Team_Classified_Finishes\": 56,\n     \"Team_Reliability\": 0.8,\n     \"Team_Podiums_Since_Last_Season\": 1\n    }\n   ]\n  }\n ],\n \"actual_result_if_known\": {\n  \"finish_position\": 9,\n  \"classified_position\": \"9\",\n  \"status\": \"Finished\",\n  \"podium\": false\n }\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model gave Pierre Gasly a 1.4 % chance of reaching the podium at the 2022 Belgian Grand Prix, which is far below the 79 % decision threshold, so it classified the outcome as “No podium”. The biggest factor pulling the probability down was his qualifying position of 12th, which reduced the estimate by about 7 percentage‑points; his starting grid slot of 20th and AlphaTauri’s zero podium rate in the last five races each shaved off another roughly 2.6 percentage‑points. No feature provided a noticeable upward lift – the model mainly relies on recent form (driver and team podium rates), qualifying/grid positions and championship standing, and in this case those inputs all worked against a podium. Supporting the model’s view, Gasly had never stood on the podium at Spa in his four previous starts (average finish 8th, best 6th) and entered the race with zero podiums in the season and only 16 points overall, while AlphaTauri’s reliability was 0.8 and the team had secured just one podium since the previous season. In reality, Gasly finished ninth and did not make the podium.",
+  "fidelity": {
+   "top_features": [
+    "quali_position",
+    "grid_pos",
+    "team_podium_rate_5"
+   ],
+   "mentioned": [
+    "quali_position",
+    "grid_pos",
+    "team_podium_rate_5"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ },
+ {
+  "case": {
+   "id": "E7",
+   "why": "race not in the data (2025): form from the latest races, grid from the message, the rest as gray defaults",
+   "driver_id": 844,
+   "race_name": "Monaco Grand Prix",
+   "year": 2025,
+   "message": "Predict Leclerc at the 2025 Monaco Grand Prix from pole"
+  },
+  "features": {
+   "driver_avg_finish_3": 3.0,
+   "driver_podium_rate_5": 0.6,
+   "team_avg_finish_3": 3.3333333333333335,
+   "team_podium_rate_5": 0.6,
+   "grid_pos": 1,
+   "quali_position": 1,
+   "quali_gap_pct": 1.3429858490124256,
+   "pit_lane_start": 0.0,
+   "grid_penalty": 0,
+   "rank_before": 11.0,
+   "points_share_before": 0.10331143951833607
+  },
+  "feature_source": {
+   "driver_avg_finish_3": "data",
+   "driver_podium_rate_5": "data",
+   "team_avg_finish_3": "data",
+   "team_podium_rate_5": "data",
+   "grid_pos": "message",
+   "quali_position": "message",
+   "quali_gap_pct": "default",
+   "pit_lane_start": "default",
+   "grid_penalty": "data",
+   "rank_before": "default",
+   "points_share_before": "default"
+  },
+  "notes": [
+   "This race is not in the data (it ends 2024-12-08); form is taken from the most recent races available."
+  ],
+  "probability": 0.9041,
+  "threshold": 0.79,
+  "predicted_class": "Podium",
+  "actual": null,
+  "contributions": [
+   [
+    "grid_pos",
+    1.0,
+    26.1
+   ],
+   [
+    "quali_position",
+    1.0,
+    21.1
+   ],
+   [
+    "team_podium_rate_5",
+    0.6,
+    8.1
+   ],
+   [
+    "driver_podium_rate_5",
+    0.6,
+    6.5
+   ],
+   [
+    "team_avg_finish_3",
+    3.3333333333333335,
+    5.4
+   ],
+   [
+    "points_share_before",
+    0.10331143951833607,
+    -3.7
+   ],
+   [
+    "driver_avg_finish_3",
+    3.0,
+    3.2
+   ],
+   [
+    "rank_before",
+    11.0,
+    1.6
+   ],
+   [
+    "quali_gap_pct",
+    1.3429858490124256,
+    -0.5
+   ],
+   [
+    "grid_penalty",
+    0.0,
+    0.1
+   ],
+   [
+    "pit_lane_start",
+    0.0,
+    0.0
+   ]
+  ],
+  "lime": [
+   [
+    "quali_position <= 6.00",
+    0.25601368402092245
+   ],
+   [
+    "grid_pos <= 6.00",
+    0.11850348417003119
+   ],
+   [
+    "team_podium_rate_5 > 0.20",
+    0.11205133738063518
+   ],
+   [
+    "driver_podium_rate_5 > 0.20",
+    0.0859580537045579
+   ],
+   [
+    "0.00 < points_share_before <= 0.10",
+    -0.05812916327353929
+   ],
+   [
+    "driver_avg_finish_3 <= 7.67",
+    0.04796087366813092
+   ],
+   [
+    "team_avg_finish_3 <= 8.00",
+    0.047641252990219714
+   ],
+   [
+    "pit_lane_start <= 0.00",
+    0.029151389047891055
+   ],
+   [
+    "6.00 < rank_before <= 11.00",
+    0.025044925889167746
+   ],
+   [
+    "grid_penalty <= 0.00",
+    0.01084676049795031
+   ],
+   [
+    "0.72 < quali_gap_pct <= 1.34",
+    -0.0030086823335375473
+   ]
+  ],
+  "context": {
+   "availability_notes": [],
+   "driver": "Charles Leclerc",
+   "race": "2025 Monaco Grand Prix",
+   "race_date": "2024-12-09",
+   "predicted_podium_probability_percent": 90.4,
+   "decision_threshold_percent": 79.0,
+   "predicted_class": "Podium",
+   "average_prediction_percent": 22.7,
+   "feature_values": {
+    "Qualifying position": 1,
+    "Gap to the fastest Q1 lap": 1.34,
+    "Starting grid position": 1,
+    "Starts from the pit lane": "no",
+    "Grid places lost after qualifying": 0,
+    "Driver's average finish, last 3 races": 3.0,
+    "Driver's podium rate, last 5 races": 0.6,
+    "Team's average finish, last 3 races": 3.33,
+    "Team's podium rate per car, last 5 races": 0.6,
+    "Championship position before the race": 11,
+    "Points as a share of the leader's": 0.1
+   },
+   "values_not_supplied_defaults_used": [
+    "Gap to the fastest Q1 lap",
+    "Starts from the pit lane",
+    "Championship position before the race",
+    "Points as a share of the leader's"
+   ],
+   "values_not_available_before_race": [],
+   "pushed_probability_up": [
+    {
+     "feature": "Starting grid position",
+     "value": 1,
+     "effect_percentage_points": 26.1
+    },
+    {
+     "feature": "Qualifying position",
+     "value": 1,
+     "effect_percentage_points": 21.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "value": 0.6,
+     "effect_percentage_points": 8.1
+    }
+   ],
+   "pushed_probability_down": [
+    {
+     "feature": "Points as a share of the leader's",
+     "value": 0.1,
+     "effect_percentage_points": -3.7
+    }
+   ],
+   "global_importance_m1": [
+    {
+     "feature": "Qualifying position",
+     "mean_abs_effect_points": 9.0
+    },
+    {
+     "feature": "Starting grid position",
+     "mean_abs_effect_points": 5.1
+    },
+    {
+     "feature": "Team's podium rate per car, last 5 races",
+     "mean_abs_effect_points": 4.1
+    },
+    {
+     "feature": "Points as a share of the leader's",
+     "mean_abs_effect_points": 3.2
+    },
+    {
+     "feature": "Driver's podium rate, last 5 races",
+     "mean_abs_effect_points": 2.8
+    }
+   ],
+   "global_findings_m1": "Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.",
+   "graph_facts_before_race": [
+    {
+     "source": "pre_driver_at_circuit",
+     "scope": "Only races at this circuit strictly before the scored race date.",
+     "facts": [
+      {
+       "Driver": "Charles Leclerc",
+       "Circuit": "Circuit de Monaco",
+       "Starts_Here_Before": 6,
+       "Wins_Here_Before": 1,
+       "Podiums_Here_Before": 1,
+       "Avg_Finish_Here_Before": 11.5,
+       "Best_Finish_Here_Before": 1,
+       "Last_Year_Raced_Here": 2024
+      }
+     ]
+    },
+    {
+     "source": "pre_constructor_reliability",
+     "scope": "Previous season plus the current season up to (not including) the scored race.",
+     "facts": [
+      {
+       "Constructor": "Ferrari",
+       "Team_Entries_Since_Last_Season": 48,
+       "Team_Classified_Finishes": 44,
+       "Team_Reliability": 0.917,
+       "Team_Podiums_Since_Last_Season": 22
+      }
+     ]
+    }
+   ],
+   "actual_result_if_known": null
+  },
+  "prompt": [
+   {
+    "role": "system",
+    "content": "You are a Formula 1 race-strategy analyst who explains a statistical podium model to fans in plain, friendly language. You are careful with numbers and never overstate what a model can know."
+   },
+   {
+    "role": "user",
+    "content": "CONTEXT (JSON):\n{\n \"driver\": \"Charles Leclerc\",\n \"race\": \"2025 Monaco Grand Prix\",\n \"race_date\": \"2024-12-09\",\n \"predicted_podium_probability_percent\": 90.4,\n \"decision_threshold_percent\": 79.0,\n \"predicted_class\": \"Podium\",\n \"average_prediction_percent\": 22.7,\n \"feature_values\": {\n  \"Qualifying position\": 1,\n  \"Gap to the fastest Q1 lap\": 1.34,\n  \"Starting grid position\": 1,\n  \"Starts from the pit lane\": \"no\",\n  \"Grid places lost after qualifying\": 0,\n  \"Driver's average finish, last 3 races\": 3.0,\n  \"Driver's podium rate, last 5 races\": 0.6,\n  \"Team's average finish, last 3 races\": 3.33,\n  \"Team's podium rate per car, last 5 races\": 0.6,\n  \"Championship position before the race\": 11,\n  \"Points as a share of the leader's\": 0.1\n },\n \"values_not_supplied_defaults_used\": [\n  \"Gap to the fastest Q1 lap\",\n  \"Starts from the pit lane\",\n  \"Championship position before the race\",\n  \"Points as a share of the leader's\"\n ],\n \"pushed_probability_up\": [\n  {\n   \"feature\": \"Starting grid position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 26.1\n  },\n  {\n   \"feature\": \"Qualifying position\",\n   \"value\": 1,\n   \"effect_percentage_points\": 21.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"value\": 0.6,\n   \"effect_percentage_points\": 8.1\n  }\n ],\n \"pushed_probability_down\": [\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"value\": 0.1,\n   \"effect_percentage_points\": -3.7\n  }\n ],\n \"global_importance_m1\": [\n  {\n   \"feature\": \"Qualifying position\",\n   \"mean_abs_effect_points\": 9.0\n  },\n  {\n   \"feature\": \"Starting grid position\",\n   \"mean_abs_effect_points\": 5.1\n  },\n  {\n   \"feature\": \"Team's podium rate per car, last 5 races\",\n   \"mean_abs_effect_points\": 4.1\n  },\n  {\n   \"feature\": \"Points as a share of the leader's\",\n   \"mean_abs_effect_points\": 3.2\n  },\n  {\n   \"feature\": \"Driver's podium rate, last 5 races\",\n   \"mean_abs_effect_points\": 2.8\n  }\n ],\n \"global_findings_m1\": \"Across many test races (Milestone 1 SHAP global importance), the model leans most on recent form (team and driver podium rates), on qualifying/grid position and on championship standing; pit-lane starts and grid penalties are rare and matter little on average.\",\n \"graph_facts_before_race\": [\n  {\n   \"source\": \"pre_driver_at_circuit\",\n   \"scope\": \"Only races at this circuit strictly before the scored race date.\",\n   \"facts\": [\n    {\n     \"Driver\": \"Charles Leclerc\",\n     \"Circuit\": \"Circuit de Monaco\",\n     \"Starts_Here_Before\": 6,\n     \"Wins_Here_Before\": 1,\n     \"Podiums_Here_Before\": 1,\n     \"Avg_Finish_Here_Before\": 11.5,\n     \"Best_Finish_Here_Before\": 1,\n     \"Last_Year_Raced_Here\": 2024\n    }\n   ]\n  },\n  {\n   \"source\": \"pre_constructor_reliability\",\n   \"scope\": \"Previous season plus the current season up to (not including) the scored race.\",\n   \"facts\": [\n    {\n     \"Constructor\": \"Ferrari\",\n     \"Team_Entries_Since_Last_Season\": 48,\n     \"Team_Classified_Finishes\": 44,\n     \"Team_Reliability\": 0.917,\n     \"Team_Podiums_Since_Last_Season\": 22\n    }\n   ]\n  }\n ]\n}\n\nTASK:\nWrite a short explanation (4–7 sentences) for a non-technical Formula 1 fan.\nRules:\n1. Start with the predicted podium probability and the decision (podium / no podium) using the threshold.\n2. Say which features pushed the probability UP and which pushed it DOWN, and roughly by how much,\n   using the percentage points given. Mention at least the largest one in each direction if present.\n3. Describe contributions as what the model relies on (\"the model gives weight to…\", \"this pushed the\n   estimate up\"). NEVER say a feature causes, guarantees or leads to a podium.\n4. You may add the graph facts as supporting context (they are from races before this one).\n5. If some values were not supplied and defaults were used, or were not available before the race\n   (e.g. no standings before round 1), say so in one short sentence.\n6. Use ONLY the context. Do not invent any feature, value, race result or fact. Quote numbers as given.\n7. If an actual result is given, you may state it at the end, without claiming the model \"knew\" it."
+   }
+  ],
+  "explanation": "The model predicts a **90.4 % chance** that Charles Leclerc will finish on the podium at the 2025 Monaco Grand Prix, which is above the **79 % decision threshold**, so it classifies the outcome as **“Podium.”** The biggest positive pushes come from his **pole‑position start (grid 1)** + **26.1 percentage points** and his **qualifying position (also 1)** + **21.1 percentage points**, while the team’s recent **podium rate (0.6)** adds another **8.1 points**; the only factor pulling the estimate down is his **low points share (0.1 of the leader’s)**, which reduces the probability by **‑3.7 points**. The model gives weight to recent form (team and driver podium rates), qualifying and grid position, and championship standing, so the strong qualifying performance and Ferrari’s solid reliability (**0.917**) helped lift the estimate. Leclerc has raced at Monaco six times before, with **one win and one podium** and an average finish of **11.5**, while Ferrari has recorded **22 podiums** since last season. Some inputs (gap to the fastest Q1 lap, pit‑lane start flag, championship position, and points share) were not supplied and default values were used.",
+  "fidelity": {
+   "top_features": [
+    "grid_pos",
+    "quali_position",
+    "team_podium_rate_5"
+   ],
+   "mentioned": [
+    "grid_pos",
+    "quali_position",
+    "team_podium_rate_5"
+   ],
+   "fidelity": 1.0
+  },
+  "causal_language": false
+ }
+]
