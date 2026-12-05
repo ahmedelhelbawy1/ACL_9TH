@@ -318,5 +318,74 @@ class RealNLPTests(unittest.TestCase):
             self.assertTrue(ie.extract_entities(question)['candidates'])
         self.assertEqual([d['driverId'] for d in ie.extract_entities('How many wins did Verstappen get in 2021?')['drivers']],[830])
 
+    def test_classifier_fixes(self):
+        import intent_entities as ie
+        # Comparison keyword + two named drivers -> head_to_head when the embedding is unsure.
+        for question in ('Compare Hamilton and Verstappen in 2021','Hamilton vs Verstappen 2021','Leclerc versus Sainz in 2022'):
+            self.assertEqual(ie.analyze_message(question)['intent'],'head_to_head',question)
+        # The app path drops first names before Member 1's hide_names, so they no longer leak in.
+        self.assertEqual(ie.hide_names(ie.drop_first_names('Tell me about Fernando Alonso')),'Tell me about the driver')
+        self.assertEqual(ie.analyze_message('Tell me about Fernando Alonso')['intent'],'driver_profile')
+        # A misspelled surname is suggested, never silently resolved; ordinary words are not names.
+        typo=ie.analyze_message('How many wins did Hamiltn get in 2019?')
+        self.assertEqual(typo['intent'],'driver_performance'); self.assertEqual(typo['entities']['drivers'],[])
+        self.assertEqual([c['driverId'] for c in typo['entities']['candidates']['drivers']],[1])
+        self.assertEqual(ie.analyze_message('Total points for Renault in 2018, please.')['intent'],'constructor_performance')
+
+    def test_never_out_of_scope_by_similarity_alone(self):
+        import intent_entities as ie
+        # Embedding says out_of_scope, but an F1 driver is named and the rules see an F1 topic -> rephrase.
+        q='How many wins did Hamilton get in 2019?'
+        with patch.object(ie,'embedding_intent',return_value=('out_of_scope',0.9)):
+            self.assertEqual(ie.analyze_message(q)['intent'],'unsure')
+            self.assertEqual(ie.understand(q,ie.new_cache())['status'],'rephrase')
+        # No F1 entity named: the second signal agrees, so a non-F1 question is refused.
+        self.assertEqual(ie.analyze_message('Who won the 2018 FIFA World Cup?')['intent'],'out_of_scope')
+        self.assertEqual(ie.understand('Who won the 2018 FIFA World Cup?',ie.new_cache())['status'],'refuse')
+
+    def test_typo_confirmation_dialogue(self):
+        import intent_entities as ie
+        services=FakeServices(); services.analyze=ie.analyze_message
+        state=new_session(['a','b'])
+        ask=process_message(state,'How many wins did Hamiltn get in 2019?',services,logger=lambda _:None)
+        self.assertEqual(ask['status'],'clarification'); self.assertIn('Did you mean Lewis Hamilton',ask['message'])
+        self.assertEqual(services.calls,[])
+        done=process_message(state,'yes',services,logger=lambda _:None)
+        self.assertEqual(done['status'],'ok'); self.assertEqual(state['cache']['drivers'][0]['driverId'],1)
+        self.assertEqual(state['cache']['year_to'],2019)
+        # Answering the suggestion with another, fully named driver uses that driver instead.
+        process_message(state,'How many wins did Hamiltn get in 2019?',services,logger=lambda _:None)
+        other=process_message(state,'Lando Norris',services,logger=lambda _:None)
+        self.assertEqual(other['status'],'ok'); self.assertEqual(state['cache']['drivers'][0]['driverId'],846)
+
+
+class SavedModelTests(unittest.TestCase):
+    def test_concurrent_explanations_are_identical(self):
+        try:
+            from prediction import load_model
+            model=load_model()
+        except Exception as exc:  # artifacts/dependencies missing: blocked, not passed
+            self.skipTest(f'saved model unavailable: {type(exc).__name__}')
+        from concurrent.futures import ThreadPoolExecutor
+        row={s['feature']:s['default'] for s in __import__('prediction').form_spec(model.meta)}
+        row['grid_penalty']=row['grid_pos']-row['quali_position']
+        explain=lambda _: tuple(round(c.shap,9) for c in model.predict(row).contributions)
+        with ThreadPoolExecutor(4) as pool:
+            self.assertEqual(len(set(pool.map(explain,range(8)))),1)
+
+    def test_fallback_explanation_units_are_not_pts(self):
+        from prediction import fallback_explanation
+        context={'driver':'Fixture','race':'Fixture race','predicted_podium_probability_percent':50.0,
+                 'decision_threshold_percent':79.0,'predicted_class':'No podium',
+                 'pushed_probability_up':[{'feature':'Grid','value':1,'effect_percentage_points':5.0}],
+                 'pushed_probability_down':[{'feature':'Form','value':0,'effect_percentage_points':-2.0}],
+                 'values_not_supplied_defaults_used':[],'values_not_available_before_race':[],
+                 'graph_facts_before_race':[],'actual_result_if_known':None}
+        try:
+            text=fallback_explanation(context)
+        except KeyError as exc:
+            self.fail(f'fixture missing context key {exc}')
+        self.assertIn('percentage points of probability',text); self.assertNotIn(' pts)',text)
+
 
 if __name__=='__main__': unittest.main()

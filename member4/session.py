@@ -26,6 +26,8 @@ RELEVANT = {
 
 # Whole-message cancellation only, so a real question containing "stop" is unaffected.
 CANCEL = re.compile(r"^/?(cancel( that| it| this)?|never ?mind|forget (it|that)|skip( it)?)[.!]*$")
+# Confirms a single suggested candidate (e.g. a corrected misspelling).
+YES = re.compile(r"^(yes|yeah|yep|y|correct|right|that one|exactly)[.!]*$")
 # Intents whose results are about one driver; a team-only follow-up switches to the team.
 DRIVER_CENTRIC = {'driver_performance', 'driver_profile'}
 
@@ -116,6 +118,8 @@ def process_message(state, message, services, submission_id=None, logger=None):
         tokens = set(re.findall(r'\w+', normalize(message)))
         for slot, options in pending_before.get('candidates', {}).items():
             matches = [c for c in options if tokens and tokens <= set(re.findall(r'\w+', normalize(c['name'])))]
+            if len(options) == 1 and YES.match(normalize(message).strip()):
+                matches = list(options)  # "Did you mean Lewis Hamilton?" -> "yes"
             if len(matches) == 1:
                 candidate_updates[slot] = matches
         analysis = ({'intent': 'unsure', 'entities': dict(empty_entities(), **candidate_updates),
@@ -148,6 +152,9 @@ def process_message(state, message, services, submission_id=None, logger=None):
             supplied = updates.get(slot) or []
             if len(supplied) == 1:
                 matches = [c for c in options if c == supplied[0] or c.get('name') == supplied[0].get('name')]
+                if not matches:
+                    # An explicitly named, fully resolved entity replaces the suggestions.
+                    matches = [supplied[0]]
             if len(matches) == 1:
                 effective[slot] = [deepcopy(matches[0])]
                 if slot == 'drivers' and intent == 'head_to_head':
@@ -194,7 +201,11 @@ def process_message(state, message, services, submission_id=None, logger=None):
 
     ask = None
     if candidates:
-        ask = 'Please choose: ' + '; '.join(slot + ': ' + ' or '.join(c['name'] for c in values) for slot, values in candidates.items())
+        only = [values for values in candidates.values()]
+        if len(only) == 1 and len(only[0]) == 1:
+            ask = 'Did you mean ' + only[0][0]['name'] + '? Reply "yes", or type the name you meant.'
+        else:
+            ask = 'Please choose: ' + '; '.join(slot + ': ' + ' or '.join(c['name'] for c in values) for slot, values in candidates.items())
     elif not intent:
         named = [x['name'] for slot in ('drivers', 'constructors') for x in effective[slot]] + list(effective['races'])
         if named:

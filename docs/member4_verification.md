@@ -51,8 +51,8 @@ export F1_NEO4J_CONFIG=MS2/config.txt   # needs the running graph (see "Live ver
 /private/tmp/acl-member4-venv/bin/python -m unittest tests.test_member4 tests.test_member4_ui tests.test_db tests.test_templates tests.test_prediction tests.test_llm_layer -v
 ```
 
-**Final combined run: 80 tests, all passed** (9.2 s; 74 before the bug-fix pass
-below), with the real MiniLM/CSV
+**Final combined run: 85 tests, all passed** (9.7 s; 74 before the bug-fix pass
+and 80 before the teammate-module fixes below), with the real MiniLM/CSV
 NLP test opted in and the full `tests.test_templates` class running against the
 live Neo4j graph (templates vs. the pandas CSV reference). Without the graph, run
 `tests.test_templates.StaticChecks tests.test_templates.SelectorRouting` instead
@@ -172,12 +172,91 @@ conversations found the problems below. Fixed items have tests in
 | Retriever `clarify` status was not stored as a pending clarification and left the cache changed | Member 4 | **Fixed** — pending stored, previous context restored |
 | Graph-query failure trace showed "Raw named results: []" | Member 4 (`views.py`) | **Fixed** — shows that the query failed; no row list |
 | `inf` reported as "must be a whole number"; error also shown on the disabled derived grid-penalty field | Member 2 `validate` (one-line finite check) / Member 4 `app.py` | **Fixed** |
-| "Compare Hamilton and Verstappen in 2021", "Hamilton vs Verstappen 2021", "Tell me about Fernando Alonso" → embedding classifier `unsure` (≈0.59–0.66) although the rule classifier says `head_to_head` | Member 1 | **Open** — needs Member 1 examples/thresholds; app now asks for a rephrase instead of failing silently |
-| Typo "Hamiltn" classified as `constructor_performance` and answered with the 2019 constructors table | Member 1 | **Open** |
-| Prediction fallback text writes probability effects as "pts" (reads like championship points) | Member 2 | **Open** |
-| Local SHAP values vary slightly between identical predictions | Member 2 | **Open** (noted above) |
+| "Compare Hamilton and Verstappen in 2021", "Hamilton vs Verstappen 2021", "Tell me about Fernando Alonso" → embedding classifier `unsure` (≈0.59–0.66) although the rule classifier says `head_to_head` | Member 1 | **Fixed** (app path) — see "Teammate-module fixes" |
+| Typo "Hamiltn" classified as `constructor_performance` and answered with the 2019 constructors table | Member 1 | **Fixed** — "Did you mean Lewis Hamilton?" |
+| Prediction fallback text writes probability effects as "pts" (reads like championship points) | Member 2 | **Fixed** — "percentage points of probability" |
+| Local SHAP values vary slightly between identical predictions | Member 2 | **Fixed** — cause found and locked (see below) |
 | Hosted-LLM answers | — | **Verified live** (next section) |
 | Actual finish rendered as raw JSON in the prediction view | Member 4 (`app.py`) | **Fixed** — e.g. "P1 — Finished (podium)", labelled as an outcome not used by the model |
+
+## Teammate-module fixes (requested by Member 4's owner; for teammates to review)
+
+Each change is small, keeps the teammate's method, and was measured against the
+teammates' own evaluations before and after. Their committed report outputs were not
+overwritten (`evaluation/results/` is git-ignored).
+
+**Member 1 — `intent_entities.py`** (only the app's `analyze_message` path changes;
+Member 1's `embedding_intent()` and `understand()` behave as before):
+
+- `combined_intent()`: if the embedding is unsure, Member 1's keyword rule may break
+  the tie, but only when the rule intent is in-domain and is one of the embedding's
+  top two intents (`embedding_ranking()` exposes the same scores). Otherwise it stays
+  `unsure` and the app asks for a rephrase.
+- Comparison keyword (`vs`, `versus`, `compare`) + two named drivers → `head_to_head`
+  when the embedding is unsure (the embedding never ranked head-to-head in its top two
+  for these short phrasings).
+- `drop_first_names()`: “Fernando Alonso” → “Alonso” before classification, because
+  `hide_names()` hides surnames only and the first name leaked into the embedding.
+  An earlier attempt to change `hide_names()` itself was **reverted**: it broke
+  Member 3's QA item Q12 through `understand()`.
+- `find_driver_typos()`: capitalised, unknown words of 5+ letters close to a driver
+  surname (difflib ≥ 0.85) become *candidates*, never resolved drivers; the app asks
+  “Did you mean Lewis Hamilton? Reply "yes", or type the name you meant.”
+- `find_drivers`: Member 1's original 5× dominance rule restored (it had been dropped by
+  the earlier adapter rewrite); season narrowing still applies first.
+
+**Member 2 — `prediction/`**:
+
+- `explain.fallback_explanation`: “(+5.0 pts)” → “(+5.0 percentage points of probability)”.
+- `predictor.PodiumModel.predict`: SHAP 0.51's permutation explainer seeds and then
+  draws from NumPy's *global* random generator, so a concurrent thread (Streamlit runs
+  each session in a thread) changed the values: reproduced with a thread drawing
+  `np.random` → three different explanations for one row. Now the seeded explanation
+  runs under a process-wide lock and the previous global random state is restored.
+  12 concurrent predictions → one identical explanation, equal to the seed-42 values.
+  Limit: a foreign library drawing from `np.random` at that moment is not covered.
+
+**Member 4 — `session.py`**: “yes” confirms a single suggested candidate; an explicitly
+named, fully resolved driver replaces pending suggestions.
+
+| Evaluation (teammates' own data) | Original code (HEAD `424e212`) | After |
+|---|---|---|
+| Member 1's 70 labelled questions, `embedding_intent` | 49/70 | 49/70 (unchanged) |
+| Same questions, app path `analyze_message` | 53/70 (with earlier adapter) | **55/70**, nothing that passed now fails |
+| `evaluation.run_qa_eval` (47 items, live graph, `understand()`), embedding | 37/47 (78.7 %) | **41/47 (87.2 %)**, entity-stage failures 3 → 0 |
+| Same, `--intent rule` | 37/47 (78.7 %) | 38/47 (80.9 %) |
+| Probe phrasings above (8) | 3/8 | **8/8** |
+
+QA items that changed: Q01, Q10, Q42 pass (full-name matching); Q36 passes (explicit
+out-of-scope keyword); Q38 passes after its expectation was corrected (below).
+
+### Remaining-requirement pass (checked against the brief)
+
+- **“Never out of scope by similarity alone”** was not met: both `understand()` and the app
+  refused whenever the embedding's nearest intent was `out_of_scope`. Now an embedding
+  `out_of_scope` is accepted only with a second signal (`out_of_scope_confirmed`: the keyword
+  rules agree, or no F1 driver/team/circuit/race is named); otherwise the user is asked to
+  rephrase. Test: `test_never_out_of_scope_by_similarity_alone`.
+- **Intent comparison for the deployed classifier** was missing (only rule vs embedding in the
+  notebook). `python -m evaluation.run_intent_eval` reads Member 1's 70 labelled questions from
+  the notebook and writes accuracy + confusion matrices for rule (82.9 %), embedding (70.0 %)
+  and the deployed `analyze_message` (78.6 %; 55 % vs the rules' 40 % on the 20 fresh hard
+  questions). Committed copy: `evaluation/report_outputs/intent/`; justification in README §2.
+- **QA test set Q38** expectation changed from “ask” to the `driver_stats` answer for Max
+  Verstappen (only Max has 2016 results); “Verstappen” without a year still asks. The note in
+  the item says why. Q37 (Schumacher 2004) still asks between Michael and Ralf.
+- **Before/after outputs**: `evaluation/report_outputs/after_fixes/` (the original 1 Dec run is
+  unchanged next to it).
+- Checked and already complete: ≥10 intents and templates, 47 QA items (≥30), 7 explanation
+  cases (≥5), Member 3's model comparison / zero- vs few-shot / before-after (docs/MEMBER3.md),
+  and the README statements on pre-race features, unchanged schema and refused questions.
+- **Not code, still for the team**: the qualitative fluency sheet must be scored by hand by two
+  raters (`python -m evaluation.run_llm_eval --sheet`), and the written report itself.
+
+Live (real Groq, live graph): “How many wins did Hamiltn get in 2019?” → “Did you mean
+Lewis Hamilton?” → “yes” → 11 wins; “Compare Hamilton and Verstappen in 2021” →
+`h2h_all_races`, 22 shared races, 11–11; “Tell me about Fernando Alonso” →
+`driver_profile` (Spanish, #14, 404 entries 2001–2024). Answers matched returned rows.
 
 ## Live hosted-LLM verification
 

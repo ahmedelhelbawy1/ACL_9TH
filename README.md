@@ -85,6 +85,7 @@ It must end with `OK: identical to the Milestone 1 model (validation PR-AUC 0.71
 | All unit tests (needs Neo4j) | `python -m unittest tests.test_db tests.test_templates tests.test_prediction -v` |
 | Exhaustive template check (~10k queries vs pandas) | `python -m tests.sweep_templates` |
 | Question-type table for the report | `python -m evaluation.make_intent_table` |
+| Intent comparison: rule vs embedding vs deployed, accuracy + confusion matrices (Member 1's 70 labelled questions) | `python -m evaluation.run_intent_eval` |
 | QA evaluation + error analysis | `python -m evaluation.run_qa_eval` (embedding classifier) and `--intent rule` |
 | … with an answer function (Member 3) | `python -m evaluation.run_qa_eval --answer module:function` |
 | Explanation cases (+ SHAP plots) | `python -m evaluation.run_explanation_cases` |
@@ -95,7 +96,22 @@ It must end with `OK: identical to the Milestone 1 model (validation PR-AUC 0.71
 | Streamlit application | `python -m streamlit run app.py` |
 | Member 4 isolated and UI checks | `python -m unittest tests.test_member4 tests.test_member4_ui -v` |
 
-Results are written to `evaluation/results/` (git-ignored; regenerate them anytime). The outputs of the real run used for the report (Neo4j 2026.10.2, Kaggle v24, embedding classifier) are committed in [`evaluation/report_outputs/`](evaluation/report_outputs/): 32/32 tests, 9,940 template checks with 0 mismatches, and the QA error analysis.
+Results are written to `evaluation/results/` (git-ignored; regenerate them anytime). The outputs of the real run used for the report (Neo4j 2026.10.2, Kaggle v24, embedding classifier) are committed in [`evaluation/report_outputs/`](evaluation/report_outputs/): 32/32 tests, 9,940 template checks with 0 mismatches, and the QA error analysis. The intent comparison is in [`evaluation/report_outputs/intent/`](evaluation/report_outputs/intent/).
+
+**Which intent classifier is deployed, and why.** On Member 1's 70 labelled questions (50 test + 20 hard, phrased differently from the classifier examples):
+
+| Classifier | Test (50) | Hard (20) | All (70) | Unsure |
+|---|---|---|---|---|
+| Rule-based (`rule_based_intent`) | 100% | 40% | 82.9% | 0 |
+| Embedding, MiniLM (`embedding_intent`) | 76% | 55% | 70.0% | 9 |
+| **Deployed** (`analyze_message`) | 88% | 55% | 78.6% | 5 |
+
+The keyword rules score 100% on the test questions but only 40% on the fresh hard questions, and they always guess. The deployed classifier is the embedding classifier, with its minimum score and margin (unsure → "please rephrase"), plus three additions:
+- The keyword rules break a tie only between the embedding's two best intents.
+- A comparison word with two named drivers is a head-to-head.
+- An embedding "out of scope" becomes a refusal only when a second signal agrees: the keyword rules also say out of scope, or the message names no F1 driver, team, circuit or race. A message is therefore never refused by similarity alone, as the brief requires.
+
+The same out-of-scope check is applied in `understand()`, which the QA evaluation uses.
 
 ## 3. Statements required by the assignment
 
